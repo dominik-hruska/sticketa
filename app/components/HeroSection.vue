@@ -1,6 +1,9 @@
 <template>
   <div class="container">
-    <h1>Custom stickers & labels made for your brand.</h1>
+    <h1>
+      Custom stickers & labels<br />
+      made for your brand.
+    </h1>
 
     <div class="labels">
       <span>Made in EU</span>

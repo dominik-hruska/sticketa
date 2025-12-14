@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<script lang="ts">
+<script lang="ts" setup>
 import HeroSection from "~/components/HeroSection.vue";
 import CtaSection from "~/components/CtaSection.vue";
 </script>

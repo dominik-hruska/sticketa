@@ -5,3 +5,32 @@
     @content;
   }
 }
+
+// Accessible focus styles with :focus-visible support and a :focus fallback
+@mixin focus-ring(
+  $color: fn.color(black-800),
+  $width: fn.pxToRem(2),
+  $style: solid,
+  $offset: fn.pxToRem(2)
+) {
+  $outline: #{$width} #{$style} #{$color};
+
+  @supports selector(:focus-visible) {
+    &:focus-visible {
+      outline: $outline;
+      outline-offset: $offset;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+      outline-offset: 0;
+    }
+  }
+
+  @supports not selector(:focus-visible) {
+    &:focus {
+      outline: $outline;
+      outline-offset: $offset;
+    }
+  }
+}
