@@ -4,7 +4,7 @@
 
     <ProductsNav />
 
-    <div>how it works</div>
+    <HowItWorks />
 
     <CallToAction v-bind="primaryCta" />
 
@@ -21,6 +21,7 @@
 import HeroSection from "~/components/HeroSection.vue";
 import CallToAction from "~/components/CallToAction.vue";
 import FAQs from "~/components/FAQs.vue";
+import HowItWorks from "~/components/HowItWorks.vue";
 
 import type { CallToActionProps } from "~/types/components";
 

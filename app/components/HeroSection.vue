@@ -6,12 +6,19 @@
     </h1>
 
     <div class="labels">
-      <span>Made in EU</span>
-      <span>Free shiping</span>
-      <span>100% Custom design</span>
+      <div v-for="item in badges" :key="item" class="label">
+        <img :src="IconCheck" alt="Check icon" />
+        <span>{{ item }}</span>
+      </div>
     </div>
   </div>
 </template>
+
+<script lang="ts" setup>
+import IconCheck from "~/assets/images/icons/check.svg";
+
+const badges = ["Made in EU", "Free shiping", "100% Custom design"];
+</script>
 
 <style lang="scss" scoped>
 h1 {
@@ -23,11 +30,17 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: space(32);
+  gap: space(16) space(32);
   font-weight: $font-weight-semibold;
 
   @include media-up(lg) {
     font-size: pxToRem(18);
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: space(8);
   }
 }
 </style>
