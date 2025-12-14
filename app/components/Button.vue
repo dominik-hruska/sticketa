@@ -1,10 +1,10 @@
 <template>
-  <NuxtLink v-if="isLink" :to="props.to" class="btn">
+  <NuxtLink v-if="isLink" :to="props.to" :class="buttonClasses">
     <span>
       <slot />
     </span>
   </NuxtLink>
-  <button v-else :type="props.type" class="btn">
+  <button v-else :type="props.type" :class="buttonClasses">
     <span>
       <slot />
     </span>
@@ -17,9 +17,11 @@ import type { ButtonProps } from "~/types/components";
 
 const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
+  secondary: false,
 });
 
 const isLink = computed(() => props.to !== undefined);
+const buttonClasses = computed(() => ["btn", { "btn--secondary": props.secondary }]);
 </script>
 
 <style lang="scss" scoped>
@@ -31,6 +33,7 @@ const isLink = computed(() => props.to !== undefined);
   font-size: pxToRem(20);
   font-weight: $font-weight-bold;
   background: color(white);
+  color: color(black-800);
   width: fit-content;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -41,5 +44,10 @@ const isLink = computed(() => props.to !== undefined);
   }
 
   @include focus-ring($color: color(orange-200));
+}
+
+.btn--secondary {
+  background: color(orange-200);
+  color: color(white);
 }
 </style>

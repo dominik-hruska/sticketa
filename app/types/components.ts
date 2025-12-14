@@ -3,6 +3,7 @@ import type { RouteLocationRaw } from "vue-router";
 export type ButtonProps = {
   to?: RouteLocationRaw;
   type?: "button" | "submit" | "reset";
+  secondary?: boolean;
 };
 
 export type CallToActionProps = {

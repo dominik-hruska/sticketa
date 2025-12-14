@@ -22,12 +22,16 @@
           <span class="progress" aria-hidden="true" />
         </div>
 
-        <Button>Start designing</Button>
+        <Button class="btn-start-desktop" secondary>Start designing</Button>
       </div>
 
       <div class="preview">
         <img :src="currentStep.image" :alt="currentStep.title" />
       </div>
+    </div>
+
+    <div class="btn-start-mobile container">
+      <Button secondary>Start designing</Button>
     </div>
   </div>
 </template>
@@ -222,6 +226,24 @@ onBeforeUnmount(clearTimer);
         border-radius: space(16);
       }
     }
+  }
+}
+
+.btn-start-mobile {
+  display: block;
+  margin-top: space(64);
+
+  @include media-up(md) {
+    display: none;
+    margin-top: 0;
+  }
+}
+
+.btn-start-desktop {
+  display: none;
+
+  @include media-up(md) {
+    display: block;
   }
 }
 
