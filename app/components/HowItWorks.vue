@@ -1,9 +1,9 @@
 <template>
   <div class="how-it-works">
     <div class="how-it-works-wrapper container">
-      <h4>Create your stickers in 3 easy steps</h4>
-
       <div class="steps">
+        <h4>Create your stickers in 3 easy steps</h4>
+
         <div v-for="(step, index) in steps" :key="step.title" class="step">
           <span class="number">{{ index + 1 }}</span>
           <div>
@@ -11,10 +11,10 @@
             <p>{{ step.description }}</p>
           </div>
         </div>
+      </div>
 
-        <div>
-          <img src="./../assets/images/how-it-works-1.png" alt="" />
-        </div>
+      <div>
+        <img src="./../assets/images/how-it-works-1.png" alt="" />
       </div>
     </div>
   </div>
@@ -50,15 +50,24 @@ const steps = [
   }
 
   .how-it-works-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: space(64);
+
     h4 {
       font-weight: $font-weight-bold;
+      margin-bottom: 0;
     }
 
     .steps {
+      display: grid;
+      gap: space(32);
+
       .step {
         display: flex;
         gap: space(32);
         padding-bottom: space(24);
+        border-bottom: pxToRem(1) solid color(black-50);
 
         .number {
           padding-top: space(4);
