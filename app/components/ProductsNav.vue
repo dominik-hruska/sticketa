@@ -11,9 +11,15 @@
       </button>
     </div>
 
-    <div class="nav">
-      <div>
-        <p>Guides & Tutorials</p>
+    <div class="guides">
+      <div class="guide">
+        <h6>Guides & Tutorials</h6>
+      </div>
+      <div class="guide">
+        <h6>Material Guide</h6>
+      </div>
+      <div class="guide">
+        <h6>FAQ</h6>
       </div>
     </div>
   </div>
@@ -54,6 +60,7 @@ const products = [
   @include media-up(lg) {
     grid-template-columns: repeat(4, 1fr);
     gap: space(24);
+    margin-bottom: space(32);
   }
 
   .product {
@@ -68,6 +75,7 @@ const products = [
     width: 100%;
     cursor: pointer;
     transition: all 0.2s ease;
+    position: relative;
 
     @include media-up(lg) {
       flex-direction: column;
@@ -93,9 +101,47 @@ const products = [
 
     .image {
       height: space(64);
+      position: absolute;
+      right: space(32);
+
+      @include media-up(lg) {
+        position: relative;
+        right: 0;
+      }
 
       @include media-up(xxl) {
         height: auto;
+      }
+    }
+  }
+}
+
+.guides {
+  display: grid;
+  gap: space(8);
+  grid-template-columns: repeat(3, 1fr);
+
+  @include media-up(lg) {
+    gap: space(24);
+  }
+
+  .guide {
+    padding: space(32) space(24);
+    background: color(black-0);
+    border-radius: space(24);
+    border: pxToRem(2) solid color(black-50);
+    text-align: center;
+    cursor: pointer;
+
+    @include media-up(lg) {
+      box-shadow: space(8) space(8) 0 0 color(black-100);
+      transition: all 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        box-shadow: space(8) space(8) 0 0 color(orange-200);
+        transform: translateY(-#{pxToRem(2)});
+        outline: none;
       }
     }
   }
