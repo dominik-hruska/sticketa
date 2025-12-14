@@ -1,0 +1,134 @@
+@use "sass:math";
+@use "sass:map";
+
+/// ----------------------------------------------------------------------------
+/// Design tokens shared across the project.
+/// ----------------------------------------------------------------------------
+
+// Color palette
+$colors: (
+  "black-0": #f5f5f5,
+  "black-50": #e7e7e7,
+  "black-100": #b4b4b4,
+  "black-200": #8f8f8f,
+  "black-300": #5c5c5c,
+  "black-400": #3d3d3d,
+  "black-500": #0c0c0c,
+  "black-600": #0b0b0b,
+  "black-700": #090909,
+  "black-800": #070707,
+  "orange-0": #ffeee6,
+  "orange-50": #ffe6d9,
+  "orange-100": #ffcab0,
+  "orange-200": #ff5500,
+  "orange-300": #e64d00,
+  "orange-400": #cc4400,
+  "orange-500": #bf4000,
+  "orange-600": #993300,
+  "orange-700": #732600,
+  "orange-800": #591e00,
+  "white": #ffffff,
+);
+
+// Typography stacks
+$font-primary: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont,
+  "Segoe UI", sans-serif;
+
+// Semantic aliases
+$font-body: $font-primary;
+
+// Font weights
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Spacing scale (base unit = 1rem)
+$base-spacing: 1rem;
+$space-scale: (
+  0: 0,
+  4: math.div($base-spacing, 4),
+  8: math.div($base-spacing, 2),
+  16: $base-spacing,
+  24: $base-spacing * 1.5,
+  32: $base-spacing * 2,
+  48: $base-spacing * 3,
+  64: $base-spacing * 4,
+  96: $base-spacing * 6,
+  120: 12vh,
+  160: 16vh,
+  240: 24vh,
+);
+
+// Breakpoints
+$breakpoints: (
+  // 576px
+  sm: 36rem,
+  // 768px
+  md: 48rem,
+  // 1024px
+  lg: 64rem,
+  // 1280px
+  xl: 80rem,
+  // 1440px
+  xxl: 90rem,
+  // 1600px
+  xxxl: 100rem,
+  // 1920px
+  xxxxl: 120rem
+);
+
+// Private helper to read spacing tokens without pulling in the public space() function
+@function -space($step) {
+  $value: map.get($space-scale, $step);
+
+  @if $value == null {
+    @error "Unknown spacing step `#{$step}`.";
+  }
+
+  @return $value;
+}
+
+// Heading scale tokens (fluid sizes + line-heights + margins)
+$heading-scale: (
+  h1: (
+    min: 2.5rem,
+    fluid: calc(#{3}vw + #{1}rem),
+    max: 3.75rem,
+    lh: 1.1,
+    mb: -space(48),
+  ),
+  h2: (
+    min: 1.9rem,
+    fluid: calc(#{2}vw + #{0.9}rem),
+    max: 3rem,
+    lh: 1.35,
+    mb: -space(48),
+  ),
+  h3: (
+    min: 1.5rem,
+    fluid: calc(#{1.4}vw + #{0.75}rem),
+    max: 2.25rem,
+    lh: 1.2,
+    mb: -space(24),
+  ),
+  h4: (
+    min: 1rem,
+    fluid: calc(#{0.6}vw + #{0.7}rem),
+    max: 1.25rem,
+    lh: 1.25,
+    mb: -space(24),
+  ),
+  h5: (
+    min: 0.875rem,
+    fluid: calc(#{0.5}vw + #{0.7}rem),
+    max: 1.125rem,
+    lh: 1.33,
+    mb: -space(16),
+  ),
+  h6: (
+    fixed: 1rem,
+    lh: 1.35,
+    mb: 0,
+  ),
+);

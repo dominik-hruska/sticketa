@@ -1,0 +1,114 @@
+@use "./globals" as *;
+@use "sass:map";
+@use "sass:string";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-synthesis: none;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: space(24);
+
+  @include media-up(lg) {
+    max-width: 1440px;
+    padding-inline: space(32);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stack {
+  & > * {
+    margin-bottom: space(120);
+
+    @include media-up(xxxxl) {
+      margin-bottom: space(160);
+    }
+  }
+}
+
+// Spacing utilities generated from $space-scale
+@each $step, $value in $space-scale {
+  .m-#{$step} {
+    margin: space($step);
+  }
+
+  .mt-#{$step} {
+    margin-top: space($step);
+  }
+
+  .me-#{$step} {
+    margin-right: space($step);
+  }
+
+  .mb-#{$step} {
+    margin-bottom: space($step);
+  }
+
+  .ms-#{$step} {
+    margin-left: space($step);
+  }
+
+  .mx-#{$step} {
+    margin-inline: space($step);
+  }
+
+  .my-#{$step} {
+    margin-block: space($step);
+  }
+}
+
+@each $step, $value in $space-scale {
+  .p-#{$step} {
+    padding: space($step);
+  }
+
+  .pt-#{$step} {
+    padding-top: space($step);
+  }
+
+  .pe-#{$step} {
+    padding-right: space($step);
+  }
+
+  .pb-#{$step} {
+    padding-bottom: space($step);
+  }
+
+  .ps-#{$step} {
+    padding-left: space($step);
+  }
+
+  .px-#{$step} {
+    padding-inline: space($step);
+  }
+
+  .py-#{$step} {
+    padding-block: space($step);
+  }
+}
+
+// Text color utilities from the palette
+@each $name, $value in $colors {
+  $class-name: string.unquote($name);
+
+  .color-#{$class-name} {
+    color: $value;
+  }
+}
