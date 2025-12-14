@@ -10,12 +10,15 @@
     <div>Creators</div>
 
     <CallToAction v-bind="secondaryCta" />
+
+    <FAQs />
   </div>
 </template>
 
 <script lang="ts" setup>
 import HeroSection from "~/components/HeroSection.vue";
 import CallToAction from "~/components/CallToAction.vue";
+import FAQs from "~/components/FAQs.vue";
 
 import type { CallToActionProps } from "~/types/components";
 
