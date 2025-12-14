@@ -12,15 +12,13 @@
     </div>
 
     <div class="guides">
-      <div class="guide">
-        <h6>Guides & Tutorials</h6>
-      </div>
-      <div class="guide">
-        <h6>Material Guide</h6>
-      </div>
-      <div class="guide">
-        <h6>FAQ</h6>
-      </div>
+      <button
+        v-for="guide in guides"
+        :key="guide.title"
+        class="guide"
+        type="button">
+        <h6>{{ guide.title }}</h6>
+      </button>
     </div>
   </div>
 </template>
@@ -48,6 +46,12 @@ const products = [
     title: "All products",
     image: allProductsImg,
   },
+];
+
+const guides = [
+  { title: "Guides & Tutorials" },
+  { title: "Material Guide" },
+  { title: "FAQ" },
 ];
 </script>
 
@@ -81,7 +85,6 @@ const products = [
       flex-direction: column;
       gap: space(16);
       box-shadow: space(8) space(8) 0 0 color(black-800);
-      transition: all 0.2s ease;
 
       &:hover,
       &:focus-visible {
@@ -117,12 +120,20 @@ const products = [
 }
 
 .guides {
-  display: grid;
-  gap: space(8);
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  gap: pxToRem(12);
+  overflow-x: auto;
+  margin-left: 0;
+  padding: 0 space(24) pxToRem(12);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 
-  @include media-up(lg) {
+  @include media-up(md) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: space(24);
+    padding: 0;
+    overflow-x: visible;
   }
 
   .guide {
@@ -132,10 +143,16 @@ const products = [
     border: pxToRem(2) solid color(black-50);
     text-align: center;
     cursor: pointer;
+    scroll-snap-align: start;
+    flex: 0 0 pxToRem(220);
+    min-width: pxToRem(200);
+    white-space: nowrap;
 
     @include media-up(lg) {
       box-shadow: space(8) space(8) 0 0 color(black-100);
       transition: all 0.2s ease;
+      flex: initial;
+      min-width: auto;
 
       &:hover,
       &:focus-visible {
