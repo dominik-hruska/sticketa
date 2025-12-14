@@ -12,3 +12,9 @@ export type CallToActionProps = {
   btnText: string;
   btnLink: string;
 };
+
+export type HowItWorksStep = {
+  title: string;
+  description: string;
+  image: string;
+};
