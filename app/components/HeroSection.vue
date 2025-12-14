@@ -24,5 +24,10 @@ h1 {
   flex-wrap: wrap;
   justify-content: center;
   gap: space(32);
+  font-weight: $font-weight-semibold;
+
+  @include media-up(lg) {
+    font-size: pxToRem(18);
+  }
 }
 </style>

@@ -2,6 +2,8 @@
   <div class="stack">
     <HeroSection />
 
+    <ProductsNav />
+
     <div>how it works</div>
 
     <CallToAction v-bind="primaryCta" />
