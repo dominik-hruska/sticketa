@@ -1,7 +1,7 @@
 <template>
   <div class="stack">
-    <div>navbar</div>
     <HeroSection />
+
     <div>how it works</div>
 
     <CallToAction v-bind="primaryCta" />
@@ -10,14 +10,13 @@
     <div>Creators</div>
 
     <CallToAction v-bind="secondaryCta" />
-
-    <div>footer</div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import HeroSection from "~/components/HeroSection.vue";
 import CallToAction from "~/components/CallToAction.vue";
+
 import type { CallToActionProps } from "~/types/components";
 
 const primaryCta: CallToActionProps = {
