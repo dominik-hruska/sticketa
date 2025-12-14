@@ -1,0 +1,14 @@
+import type { RouteLocationRaw } from "vue-router";
+
+export type ButtonProps = {
+  to?: RouteLocationRaw;
+  type?: "button" | "submit" | "reset";
+};
+
+export type CallToActionProps = {
+  titleLine1: string;
+  titleLine2: string;
+  description?: string;
+  btnText: string;
+  btnLink: string;
+};

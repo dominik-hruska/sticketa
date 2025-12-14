@@ -1,19 +1,38 @@
 <template>
-  <div>
+  <div class="stack">
     <div>navbar</div>
     <HeroSection />
     <div>how it works</div>
-    <div>value prop</div>
+
+    <CallToAction v-bind="primaryCta" />
+
     <div>GallerySection</div>
     <div>Creators</div>
 
-    <CtaSection />
+    <CallToAction v-bind="secondaryCta" />
 
-    hello
+    <div>footer</div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import HeroSection from "~/components/HeroSection.vue";
-import CtaSection from "~/components/CtaSection.vue";
+import CallToAction from "~/components/CallToAction.vue";
+import type { CallToActionProps } from "~/types/components";
+
+const primaryCta: CallToActionProps = {
+  titleLine1: "Get Your Stickers, Label",
+  titleLine2: "and more easy and fast",
+  description:
+    "Design and order your stickers in minutes. Choose from various shapes, materials and finishes — all printed in the EU with top quality.",
+  btnText: "Start your creation today",
+  btnLink: "/editor",
+};
+
+const secondaryCta: CallToActionProps = {
+  titleLine1: "Creative solutions,",
+  titleLine2: "made for your brand.",
+  btnText: "Go editor",
+  btnLink: "/start",
+};
 </script>

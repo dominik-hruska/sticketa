@@ -1,10 +1,26 @@
 <template>
-  <button type="button" class="btn">
+  <NuxtLink v-if="isLink" :to="props.to" class="btn">
+    <span>
+      <slot />
+    </span>
+  </NuxtLink>
+  <button v-else :type="props.type" class="btn">
     <span>
       <slot />
     </span>
   </button>
 </template>
+
+<script lang="ts" setup>
+import { computed } from "vue";
+import type { ButtonProps } from "~/types/components";
+
+const props = withDefaults(defineProps<ButtonProps>(), {
+  type: "button",
+});
+
+const isLink = computed(() => props.to !== undefined);
+</script>
 
 <style lang="scss" scoped>
 .btn {
