@@ -60,7 +60,8 @@ const steps = [
     }
 
     .steps {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: space(32);
 
       .step {
