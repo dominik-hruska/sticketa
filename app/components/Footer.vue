@@ -56,8 +56,18 @@
 
       <hr />
 
-      <div class="payments">
-        <img src="../assets/images/payments.visa" alt="" />
+      <div class="payments-level">
+        <img :src="applePayLogo" alt="Apple Pay" />
+        <img :src="googlePayLogo" alt="Google Pay" />
+        <img :src="masterCardLogo" alt="Mastercard" />
+        <img :src="paypalLogo" alt="PayPal" />
+        <img :src="visaLogo" alt="Visa" />
+      </div>
+
+      <hr />
+
+      <div class="low-level">
+        <p>© {{ currentYear }} Sticketa — All rights reserved</p>
       </div>
     </div>
   </div>
@@ -65,13 +75,20 @@
 
 <script lang="ts" setup>
 import Button from "./Button.vue";
+import applePayLogo from "~/assets/images/payments/apple-pay.svg";
+import googlePayLogo from "~/assets/images/payments/google-pay.svg";
+import masterCardLogo from "~/assets/images/payments/master-card.svg";
+import paypalLogo from "~/assets/images/payments/paypal.svg";
+import visaLogo from "~/assets/images/payments/visa.svg";
+
+const currentYear = new Date().getFullYear();
 </script>
 
 <style lang="scss" scoped>
 .footer {
   padding-top: space(48);
   background: color(black-0);
-  padding-bottom: space(48); // TODO: adjust this
+  padding-bottom: space(48);
 
   @include media-up(lg) {
     padding-top: space(64);
@@ -82,11 +99,6 @@ import Button from "./Button.vue";
     justify-content: space-between;
     flex-wrap: wrap;
     gap: space(32);
-    margin-bottom: space(32);
-
-    @include media-up(lg) {
-      margin-bottom: space(64);
-    }
 
     .content {
       h5 {
@@ -118,7 +130,6 @@ import Button from "./Button.vue";
     flex-direction: column;
     justify-content: space-between;
     gap: space(32);
-    margin-bottom: space(32);
 
     @include media-up(md) {
       gap: space(64);
@@ -127,7 +138,6 @@ import Button from "./Button.vue";
 
     @include media-up(xl) {
       padding-right: space(240);
-      margin-bottom: space(64);
     }
 
     .logo-wrapper {
@@ -166,13 +176,28 @@ import Button from "./Button.vue";
     }
   }
 
+  .payments-level {
+    display: flex;
+    gap: pxToRem(12);
+
+    img {
+      filter: drop-shadow(0 pxToRem(3) pxToRem(8) rgba(color(black-500), 0.1));
+    }
+  }
+
+  .low-level {
+    color: color(black-500);
+  }
+
   hr {
     border: none;
     border-top: pxToRem(1) solid color(black-50);
+    margin-top: space(32);
     padding-bottom: space(32);
 
     @include media-up(lg) {
-      padding-bottom: space(64);
+      margin-top: space(48);
+      padding-bottom: space(48);
     }
   }
 }
