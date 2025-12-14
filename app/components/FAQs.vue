@@ -203,12 +203,12 @@ const isOpen = (index: number) => openIndexes.value.includes(index);
 .faq-answer-enter-from,
 .faq-answer-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-#{space(4)});
   max-height: 0;
 }
 
 .faq-answer-enter-to,
 .faq-answer-leave-from {
-  max-height: 400px;
+  max-height: #{pxToRem(400)};
 }
 </style>
