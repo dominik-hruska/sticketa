@@ -27,7 +27,11 @@
     #{map.get($heading-scale, h5, fluid)},
     #{map.get($heading-scale, h5, max)}
   );
-  --h6: #{map.get($heading-scale, h6, fixed)};
+  --h6: clamp(
+    #{map.get($heading-scale, h6, min)},
+    #{map.get($heading-scale, h6, fluid)},
+    #{map.get($heading-scale, h6, max)}
+  );
 }
 
 html {

@@ -7,6 +7,7 @@ h1,
   margin-bottom: map.get($heading-scale, h1, mb);
   font-size: var(--h1);
   line-height: map.get($heading-scale, h1, lh);
+  letter-spacing: map.get($heading-scale, h1, ls);
 }
 
 h2,
@@ -15,6 +16,7 @@ h2,
   margin-bottom: map.get($heading-scale, h2, mb);
   font-size: var(--h2);
   line-height: map.get($heading-scale, h2, lh);
+  letter-spacing: map.get($heading-scale, h2, ls);
 }
 
 h3,
@@ -23,6 +25,7 @@ h3,
   margin-bottom: map.get($heading-scale, h3, mb);
   font-size: var(--h3);
   line-height: map.get($heading-scale, h3, lh);
+  letter-spacing: map.get($heading-scale, h3, ls);
 }
 
 h4,
@@ -31,6 +34,7 @@ h4,
   margin-bottom: map.get($heading-scale, h4, mb);
   font-size: var(--h4);
   line-height: map.get($heading-scale, h4, lh);
+  letter-spacing: map.get($heading-scale, h4, ls);
 }
 
 h5,
@@ -39,6 +43,7 @@ h5,
   margin-bottom: map.get($heading-scale, h5, mb);
   font-size: var(--h5);
   line-height: map.get($heading-scale, h5, lh);
+  letter-spacing: map.get($heading-scale, h5, ls);
 }
 
 h6,
@@ -47,4 +52,5 @@ h6,
   margin-bottom: map.get($heading-scale, h6, mb);
   font-size: var(--h6);
   line-height: map.get($heading-scale, h6, lh);
+  letter-spacing: map.get($heading-scale, h6, ls);
 }
