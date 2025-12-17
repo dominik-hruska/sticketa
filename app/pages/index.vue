@@ -8,7 +8,8 @@
 
     <CallToAction v-bind="primaryCta" />
 
-    <div>GallerySection</div>
+    <GallerySelection />
+
     <div>Creators</div>
 
     <CallToAction v-bind="secondaryCta" />
@@ -22,6 +23,7 @@ import HeroSection from "~/components/HeroSection.vue";
 import CallToAction from "~/components/CallToAction.vue";
 import FAQs from "~/components/FAQs.vue";
 import HowItWorks from "~/components/HowItWorks.vue";
+import GallerySelection from "~/components/GallerySelection.vue";
 
 import type { CallToActionProps } from "~/types/components";
 
