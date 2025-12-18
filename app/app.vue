@@ -1,8 +1,10 @@
 <template>
-  <div>
+  <div class="app-shell">
     <Navbar />
 
-    <NuxtPage />
+    <main class="app-content">
+      <NuxtPage />
+    </main>
 
     <Footer />
   </div>
@@ -12,3 +14,17 @@
 import Footer from "~/components/Footer.vue";
 import Navbar from "~/components/Navbar.vue";
 </script>
+
+<style lang="scss" scoped>
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  .app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+}
+</style>
