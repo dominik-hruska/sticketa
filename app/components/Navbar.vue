@@ -146,7 +146,8 @@ const detachResizeObserver = () => {
   resizeObserver = null;
 };
 
-const addMediaQueryListener = () => mediaQuery?.addEventListener("change", handleMediaChange);
+const addMediaQueryListener = () =>
+  mediaQuery?.addEventListener("change", handleMediaChange);
 
 const removeMediaQueryListener = () =>
   mediaQuery?.removeEventListener("change", handleMediaChange);
@@ -239,6 +240,7 @@ onBeforeUnmount(() => {
         list-style: none;
         padding: 0;
         gap: pxToRem(40);
+        font-weight: $font-weight-bold;
 
         @include media-up(md) {
           display: flex;
