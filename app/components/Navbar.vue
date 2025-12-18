@@ -1,29 +1,177 @@
 <template>
   <div class="navbar">
     <div class="container">
-      <nav>
-        <div class="nav-wrapper">
-          <NuxtLink to="/" class="logo">
-            <img src="./../assets/images/logo.png" alt="Sticketa home" />
-          </NuxtLink>
-          <ul>
-            <NuxtLink to="/stickers">Stickers</NuxtLink>
-            <NuxtLink to="/labels">Labels</NuxtLink>
-          </ul>
+      <nav
+        ref="navbarEl"
+        :style="navbarStyle"
+        @keydown.esc.prevent="closeMenu(true)">
+        <div class="nav-bar">
+          <div class="nav-wrapper">
+            <NuxtLink to="/" class="logo logo--mobile">
+              <img
+                src="./../assets/images/logo-mobile.png"
+                alt="Sticketa home" />
+            </NuxtLink>
+            <NuxtLink to="/" class="logo logo--desktop">
+              <img src="./../assets/images/logo.png" alt="Sticketa home" />
+            </NuxtLink>
+
+            <ul class="nav-links">
+              <li><NuxtLink to="/stickers">Stickers</NuxtLink></li>
+              <li><NuxtLink to="/labels">Labels</NuxtLink></li>
+            </ul>
+          </div>
+
+          <div class="nav-actions">
+            <button class="icon-btn" type="button" aria-label="Account">
+              <img src="./../assets/images/icons/user.svg" alt="User account" />
+            </button>
+            <button class="icon-btn" type="button" aria-label="Cart">
+              <img
+                src="./../assets/images/icons/cart.svg"
+                alt="Shopping cart" />
+            </button>
+
+            <button
+              ref="menuToggleEl"
+              class="menu-toggle"
+              type="button"
+              aria-label="Menu"
+              aria-controls="navbar-mobile-menu"
+              :aria-expanded="isMenuOpen ? 'true' : 'false'"
+              @click="toggleMenu">
+              <span class="hamburger" aria-hidden="true">
+                <span class="line" />
+                <span class="line" />
+                <span class="line" />
+              </span>
+            </button>
+          </div>
         </div>
 
-        <div class="nav-actions">
-          <button type="button" aria-label="Account">
-            <img src="./../assets/images/icons/user.svg" alt="User account" />
-          </button>
-          <button type="button" aria-label="Cart">
-            <img src="./../assets/images/icons/cart.svg" alt="Shopping cart" />
-          </button>
-        </div>
+        <div
+          v-if="isMenuOpen"
+          class="mobile-backdrop"
+          aria-hidden="true"
+          @click="closeMenu(true)" />
+
+        <aside
+          id="navbar-mobile-menu"
+          class="mobile-drawer"
+          :class="{ open: isMenuOpen }"
+          :aria-hidden="isMenuOpen ? 'false' : 'true'">
+          <div class="mobile-drawer-inner">
+            <ul class="mobile-links">
+              <li>
+                <NuxtLink to="/stickers" @click="closeMenu(false)"
+                  >Stickers</NuxtLink
+                >
+              </li>
+              <li>
+                <NuxtLink to="/labels" @click="closeMenu(false)"
+                  >Labels</NuxtLink
+                >
+              </li>
+            </ul>
+          </div>
+        </aside>
       </nav>
     </div>
   </div>
 </template>
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+
+const isMenuOpen = ref(false);
+const navbarEl = ref<HTMLElement | null>(null);
+const menuToggleEl = ref<HTMLButtonElement | null>(null);
+
+const navbarHeight = ref(0);
+const navbarStyle = computed(() => ({
+  "--navbar-height": `${navbarHeight.value}px`,
+}));
+
+let mediaQuery: MediaQueryList | null = null;
+let ro: ResizeObserver | null = null;
+
+const updateNavbarHeight = () => {
+  navbarHeight.value = navbarEl.value?.offsetHeight ?? 0;
+};
+
+const lockScroll = (lock: boolean) => {
+  if (!import.meta.client) return;
+
+  const docEl = document.documentElement;
+
+  if (lock) {
+    const scrollbarWidth = window.innerWidth - docEl.clientWidth;
+    docEl.style.overflow = "hidden";
+    // zabrání "poskočení" layoutu po zmizení scrollbaru
+    docEl.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
+  } else {
+    docEl.style.overflow = "";
+    docEl.style.paddingRight = "";
+  }
+};
+
+const closeMenu = (returnFocus: boolean) => {
+  isMenuOpen.value = false;
+  if (returnFocus) menuToggleEl.value?.focus();
+};
+
+const openMenu = () => {
+  isMenuOpen.value = true;
+};
+
+const toggleMenu = () => {
+  isMenuOpen.value ? closeMenu(true) : openMenu();
+};
+
+const handleMediaChange = (event: MediaQueryList | MediaQueryListEvent) => {
+  if (event.matches) closeMenu(false);
+};
+
+watch(isMenuOpen, (open) => lockScroll(open));
+
+onMounted(() => {
+  if (!import.meta.client) return;
+
+  updateNavbarHeight();
+
+  // Přesnější než window resize/load (nav může měnit výšku i bez resize)
+  if (navbarEl.value) {
+    ro = new ResizeObserver(() => updateNavbarHeight());
+    ro.observe(navbarEl.value);
+  }
+
+  mediaQuery = window.matchMedia("(min-width: 48rem)");
+  handleMediaChange(mediaQuery);
+
+  if ("addEventListener" in mediaQuery) {
+    mediaQuery.addEventListener("change", handleMediaChange);
+  } else {
+    // @ts-expect-error legacy Safari
+    mediaQuery.addListener(handleMediaChange);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (!import.meta.client) return;
+
+  lockScroll(false);
+
+  ro?.disconnect();
+  ro = null;
+
+  if (!mediaQuery) return;
+  if ("removeEventListener" in mediaQuery) {
+    mediaQuery.removeEventListener("change", handleMediaChange);
+  } else {
+    // @ts-expect-error legacy Safari
+    mediaQuery.removeListener(handleMediaChange);
+  }
+});
+</script>
 
 <style lang="scss" scoped>
 .navbar {
@@ -35,10 +183,36 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: space(16);
+    position: relative;
+    z-index: 60;
+
+    @include media-up(md) {
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      @include media-up(md) {
+        width: auto;
+        flex: 1 1 auto;
+      }
+    }
 
     .nav-wrapper {
       display: flex;
-      gap: space(48);
+      gap: space(16);
+      align-items: center;
+
+      @include media-up(md) {
+        gap: space(48);
+      }
 
       .logo {
         display: inline-flex;
@@ -47,12 +221,32 @@
         @include focus-ring($color: color(orange-200));
       }
 
-      ul {
-        display: flex;
+      .logo--desktop {
+        display: none;
+
+        @include media-up(md) {
+          display: inline-flex;
+        }
+      }
+
+      .logo--mobile {
+        display: inline-flex;
+
+        @include media-up(md) {
+          display: none;
+        }
+      }
+
+      .nav-links {
+        display: none;
         align-items: center;
         list-style: none;
         padding: 0;
         gap: pxToRem(40);
+
+        @include media-up(md) {
+          display: flex;
+        }
 
         a {
           @include focus-ring($color: color(orange-200));
@@ -63,8 +257,9 @@
     .nav-actions {
       display: flex;
       gap: space(24);
+      align-items: center;
 
-      button {
+      .icon-btn {
         background: transparent;
         border: none;
         padding: 0;
@@ -75,6 +270,121 @@
 
         @include focus-ring($color: color(orange-200));
       }
+
+      .menu-toggle {
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        @include focus-ring($color: color(orange-200));
+
+        @include media-up(md) {
+          display: none;
+        }
+      }
+
+      .hamburger {
+        width: pxToRem(24);
+        height: pxToRem(18);
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: color(black-800);
+
+        .line {
+          width: 100%;
+          height: pxToRem(2);
+          background: currentColor;
+          border-radius: pxToRem(2);
+          transition: transform 0.2s ease, opacity 0.2s ease;
+          transform-origin: center;
+        }
+      }
+
+      .menu-toggle[aria-expanded="true"] {
+        .hamburger {
+          .line:nth-child(1) {
+            transform: translateY(#{pxToRem(8)}) rotate(45deg);
+          }
+
+          .line:nth-child(2) {
+            opacity: 0;
+          }
+
+          .line:nth-child(3) {
+            transform: translateY(-#{pxToRem(8)}) rotate(-45deg);
+          }
+        }
+      }
+    }
+  }
+
+  .mobile-backdrop {
+    position: fixed;
+    top: var(--navbar-height, 0);
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background: rgba(color(black-800), 0.32);
+    z-index: 40;
+
+    @include media-up(md) {
+      display: none;
+    }
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: var(--navbar-height, 0);
+    right: 0;
+    height: calc(100dvh - var(--navbar-height, 0));
+    width: min(82vw, #{pxToRem(360)});
+    padding: space(24);
+    background: color(white);
+    border-left: pxToRem(1) solid color(black-50);
+    will-change: transform;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    z-index: 50;
+    pointer-events: none;
+    visibility: hidden;
+
+    @include media-up(md) {
+      display: none;
+    }
+
+    &.open {
+      transform: translateX(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .mobile-drawer-inner {
+      height: 100%;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+  }
+
+  .mobile-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(12);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      padding: pxToRem(12) 0;
+      font-weight: $font-weight-semibold;
+      @include focus-ring($color: color(orange-200));
     }
   }
 }
