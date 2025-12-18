@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <h1>
-      Custom stickers & labels<br />
+      <span>Custom stickers & labels</span><br />
       made for your brand.
     </h1>
 
@@ -24,6 +24,10 @@ const badges = ["Made in EU", "Free shiping", "100% Custom design"];
 h1 {
   font-weight: $font-weight-bold;
   text-align: center;
+
+  span {
+    color: color(orange-200);
+  }
 }
 
 .labels {
