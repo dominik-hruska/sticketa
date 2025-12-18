@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div>navbar</div>
+    <Navbar />
 
     <NuxtPage />
 
@@ -10,4 +10,5 @@
 
 <script lang="ts" setup>
 import Footer from "~/components/Footer.vue";
+import Navbar from "~/components/Navbar.vue";
 </script>
