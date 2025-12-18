@@ -82,94 +82,90 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
+const isClient = import.meta.client;
+const BREAKPOINT_MD = "48rem";
+
 const isMenuOpen = ref(false);
 const navbarEl = ref<HTMLElement | null>(null);
 const menuToggleEl = ref<HTMLButtonElement | null>(null);
-
 const navbarHeight = ref(0);
 const navbarStyle = computed(() => ({
   "--navbar-height": `${navbarHeight.value}px`,
 }));
 
 let mediaQuery: MediaQueryList | null = null;
-let ro: ResizeObserver | null = null;
+let resizeObserver: ResizeObserver | null = null;
 
 const updateNavbarHeight = () => {
   navbarHeight.value = navbarEl.value?.offsetHeight ?? 0;
 };
 
 const lockScroll = (lock: boolean) => {
-  if (!import.meta.client) return;
+  if (!isClient) return;
 
   const docEl = document.documentElement;
 
   if (lock) {
     const scrollbarWidth = window.innerWidth - docEl.clientWidth;
     docEl.style.overflow = "hidden";
-    // zabrání "poskočení" layoutu po zmizení scrollbaru
     docEl.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
-  } else {
-    docEl.style.overflow = "";
-    docEl.style.paddingRight = "";
+    return;
   }
+
+  docEl.style.overflow = "";
+  docEl.style.paddingRight = "";
 };
 
-const closeMenu = (returnFocus: boolean) => {
-  isMenuOpen.value = false;
-  if (returnFocus) menuToggleEl.value?.focus();
-};
-
-const openMenu = () => {
-  isMenuOpen.value = true;
+const setMenuOpen = (open: boolean, returnFocus = false) => {
+  isMenuOpen.value = open;
+  if (!open && returnFocus) menuToggleEl.value?.focus();
 };
 
 const toggleMenu = () => {
-  isMenuOpen.value ? closeMenu(true) : openMenu();
+  const nextState = !isMenuOpen.value;
+  setMenuOpen(nextState, !nextState);
 };
+
+const closeMenu = (returnFocus = false) => setMenuOpen(false, returnFocus);
 
 const handleMediaChange = (event: MediaQueryList | MediaQueryListEvent) => {
-  if (event.matches) closeMenu(false);
+  const { matches } = event;
+  if (matches) closeMenu();
 };
 
-watch(isMenuOpen, (open) => lockScroll(open));
+watch(isMenuOpen, lockScroll);
+
+const attachResizeObserver = () => {
+  if (!navbarEl.value) return;
+  resizeObserver = new ResizeObserver(updateNavbarHeight);
+  resizeObserver.observe(navbarEl.value);
+};
+
+const detachResizeObserver = () => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+};
+
+const addMediaQueryListener = () => mediaQuery?.addEventListener("change", handleMediaChange);
+
+const removeMediaQueryListener = () =>
+  mediaQuery?.removeEventListener("change", handleMediaChange);
 
 onMounted(() => {
-  if (!import.meta.client) return;
+  if (!isClient) return;
 
   updateNavbarHeight();
-
-  // Přesnější než window resize/load (nav může měnit výšku i bez resize)
-  if (navbarEl.value) {
-    ro = new ResizeObserver(() => updateNavbarHeight());
-    ro.observe(navbarEl.value);
-  }
-
-  mediaQuery = window.matchMedia("(min-width: 48rem)");
+  attachResizeObserver();
+  mediaQuery = window.matchMedia(`(min-width: ${BREAKPOINT_MD})`);
   handleMediaChange(mediaQuery);
-
-  if ("addEventListener" in mediaQuery) {
-    mediaQuery.addEventListener("change", handleMediaChange);
-  } else {
-    // @ts-expect-error legacy Safari
-    mediaQuery.addListener(handleMediaChange);
-  }
+  addMediaQueryListener();
 });
 
 onBeforeUnmount(() => {
-  if (!import.meta.client) return;
-
+  if (!isClient) return;
   lockScroll(false);
-
-  ro?.disconnect();
-  ro = null;
-
-  if (!mediaQuery) return;
-  if ("removeEventListener" in mediaQuery) {
-    mediaQuery.removeEventListener("change", handleMediaChange);
-  } else {
-    // @ts-expect-error legacy Safari
-    mediaQuery.removeListener(handleMediaChange);
-  }
+  detachResizeObserver();
+  removeMediaQueryListener();
 });
 </script>
 
