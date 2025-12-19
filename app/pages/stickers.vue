@@ -1,6 +1,6 @@
 <template>
   <div class="stack">
-    <div class="hero">
+    <div class="hero container">
       <h2 class="mb-16">
         <span>Custom stickers</span><br />
         Made to create. Made to stick.
@@ -11,13 +11,15 @@
       </p>
     </div>
 
+    <BlockShape />
+
     <Review />
   </div>
 </template>
 
 <script setup lang="ts">
 import Review from "~/components/Review.vue";
-// import BlockShape from "~/components/BlockShape.vue";
+import BlockShape from "~/components/BlockShape.vue";
 </script>
 
 <style lang="scss" scoped>

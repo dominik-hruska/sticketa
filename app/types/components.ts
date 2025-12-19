@@ -4,6 +4,7 @@ export type ButtonProps = {
   to?: RouteLocationRaw;
   type?: "button" | "submit" | "reset";
   secondary?: boolean;
+  small?: boolean;
 };
 
 export type CallToActionProps = {

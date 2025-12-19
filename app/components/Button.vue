@@ -18,10 +18,14 @@ import type { ButtonProps } from "~/types/components";
 const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
   secondary: false,
+  small: false,
 });
 
 const isLink = computed(() => props.to !== undefined);
-const buttonClasses = computed(() => ["btn", { "btn--secondary": props.secondary }]);
+const buttonClasses = computed(() => [
+  "btn",
+  { "btn--secondary": props.secondary, "btn--small": props.small },
+]);
 </script>
 
 <style lang="scss" scoped>
@@ -49,5 +53,10 @@ const buttonClasses = computed(() => ["btn", { "btn--secondary": props.secondary
 .btn--secondary {
   background: color(orange-200);
   color: color(white);
+}
+
+.btn--small {
+  padding: space(8) space(16);
+  font-size: pxToRem(14);
 }
 </style>
