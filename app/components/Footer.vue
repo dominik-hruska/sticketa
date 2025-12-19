@@ -166,7 +166,7 @@ const currentYear = new Date().getFullYear();
         padding: 0;
         list-style-type: none;
         display: grid;
-        gap: pxToRem(12);
+        gap: space(12);
 
         li {
           font-weight: $font-weight-semibold;
@@ -178,7 +178,7 @@ const currentYear = new Date().getFullYear();
 
   .payments-level {
     display: flex;
-    gap: pxToRem(12);
+    gap: space(12);
 
     img {
       filter: drop-shadow(0 pxToRem(3) pxToRem(8) rgba(color(black-500), 0.1));

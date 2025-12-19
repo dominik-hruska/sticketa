@@ -375,12 +375,12 @@ onBeforeUnmount(() => {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: pxToRem(12);
+    gap: space(12);
 
     a {
       display: inline-flex;
       align-items: center;
-      padding: pxToRem(12) 0;
+      padding: space(12) 0;
       font-weight: $font-weight-semibold;
       @include focus-ring($color: color(orange-200));
     }

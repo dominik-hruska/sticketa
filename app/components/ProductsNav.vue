@@ -121,10 +121,10 @@ const guides = [
 
 .guides {
   display: flex;
-  gap: pxToRem(12);
+  gap: space(12);
   overflow-x: auto;
   margin-left: 0;
-  padding: 0 space(24) pxToRem(12);
+  padding: 0 space(24) space(12);
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
 

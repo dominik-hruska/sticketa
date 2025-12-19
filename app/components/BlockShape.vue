@@ -23,30 +23,46 @@ import Button from "./Button.vue";
 <style lang="scss" scoped>
 .wrapper {
   background: color(black-0);
-  width: 400px;
-  height: 360px;
+  width: 100%;
+  height: 100%;
   border-radius: space(24);
   display: grid;
   grid-template-rows: 1fr auto;
+  gap: space(16);
 
   .shape-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: space(24);
 
     .square {
-      width: 100px;
-      height: 100px;
+      width: clamp(pxToRem(88), 12vw, pxToRem(128));
+      height: clamp(pxToRem(88), 12vw, pxToRem(128));
       background: color(orange-200);
       border: space(4) solid color(black-600);
-      box-shadow: 7px 10px 0 0 color(black-600);
+      box-shadow: pxToRem(7) pxToRem(10) 0 0 color(black-600);
+    }
+
+    .rectangle {
+      border-radius: pxToRem(30);
+    }
+
+    .oval {
+      border-radius: pxToRem(30);
+    }
+
+    .circle {
+      border-radius: pxToRem(30);
     }
   }
 
   .low-wrapper {
+    display: grid;
+    gap: space(12);
     padding: space(24);
-    align-content: end;
     border-top: pxToRem(1) solid color(black-100);
+    align-content: start;
 
     .text {
       text-align: center;
@@ -59,8 +75,14 @@ import Button from "./Button.vue";
 
     .price {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: space(12);
+
+      @include media-up(md) {
+        justify-content: space-between;
+      }
     }
   }
 }
