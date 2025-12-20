@@ -20,3 +20,12 @@ export type HowItWorksStep = {
   description: string;
   image: string;
 };
+
+export type BlockShapeProps = {
+  shape?: "square" | "rectangle" | "oval" | "circle" | "all";
+  square?: boolean;
+  rectangle?: boolean;
+  oval?: boolean;
+  circle?: boolean;
+  all?: boolean;
+};

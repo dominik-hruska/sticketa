@@ -1,6 +1,8 @@
 <template>
   <div class="wrapper">
-    <div class="shape-wrapper"><div class="square" /></div>
+    <div class="shape-wrapper">
+      <div :class="shapeClasses" />
+    </div>
 
     <div class="low-wrapper">
       <div class="text mb-16">
@@ -17,7 +19,31 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import Button from "./Button.vue";
+import type { BlockShapeProps } from "~/types/components";
+
+const props = withDefaults(defineProps<BlockShapeProps>(), {
+  shape: "square",
+  square: false,
+  rectangle: false,
+  oval: false,
+  circle: false,
+  all: false,
+});
+
+const shapeClasses = computed(() => {
+  const variant =
+    (props.rectangle && "rectangle") ||
+    (props.oval && "oval") ||
+    (props.circle && "circle") ||
+    (props.all && "all") ||
+    (props.square && "square") ||
+    props.shape ||
+    "square";
+
+  return ["shape", variant];
+});
 </script>
 
 <style lang="scss" scoped>
@@ -36,24 +62,33 @@ import Button from "./Button.vue";
     align-items: center;
     padding: space(24);
 
-    .square {
-      width: clamp(pxToRem(88), 12vw, pxToRem(128));
-      height: clamp(pxToRem(88), 12vw, pxToRem(128));
+    .shape {
       background: color(orange-200);
       border: space(4) solid color(black-600);
       box-shadow: pxToRem(7) pxToRem(10) 0 0 color(black-600);
-    }
 
-    .rectangle {
-      border-radius: pxToRem(30);
-    }
+      &.square {
+        width: clamp(pxToRem(88), 12vw, pxToRem(128));
+        height: clamp(pxToRem(88), 12vw, pxToRem(128));
+      }
 
-    .oval {
-      border-radius: pxToRem(30);
-    }
+      &.rectangle {
+        width: clamp(pxToRem(128), 16vw, pxToRem(176));
+        height: clamp(pxToRem(88), 11vw, pxToRem(120));
+        border-radius: pxToRem(30);
+      }
 
-    .circle {
-      border-radius: pxToRem(30);
+      &.oval {
+        width: clamp(pxToRem(144), 18vw, pxToRem(200));
+        height: clamp(pxToRem(84), 10vw, pxToRem(112));
+        border-radius: pxToRem(70);
+      }
+
+      &.circle {
+        width: clamp(pxToRem(96), 12vw, pxToRem(136));
+        height: clamp(pxToRem(96), 12vw, pxToRem(136));
+        border-radius: 50%;
+      }
     }
   }
 

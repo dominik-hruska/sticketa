@@ -11,7 +11,12 @@
       </p>
     </div>
 
-    <BlockShape />
+    <div class="wrapper-grid container">
+      <BlockShape />
+      <BlockShape rectangle />
+      <BlockShape oval />
+      <BlockShape circle />
+    </div>
 
     <Review />
   </div>
@@ -37,6 +42,15 @@ import BlockShape from "~/components/BlockShape.vue";
   .description {
     font-size: pxToRem(20);
     color: color(black-300);
+  }
+}
+
+.wrapper-grid {
+  display: grid;
+  gap: space(24);
+
+  @include media-up(md) {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 </style>
