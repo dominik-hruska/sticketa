@@ -12,10 +12,14 @@
     </div>
 
     <div class="wrapper-grid container">
-      <BlockShape />
-      <BlockShape rectangle />
-      <BlockShape oval />
-      <BlockShape circle />
+      <BlockShape
+        v-for="shape in shapes"
+        :key="shape.shape"
+        :shape="shape.shape"
+        :title="shape.title"
+        :description="shape.description"
+        :price-text="shape.priceText"
+      />
     </div>
 
     <Review />
@@ -25,6 +29,34 @@
 <script setup lang="ts">
 import Review from "~/components/Review.vue";
 import BlockShape from "~/components/BlockShape.vue";
+import type { BlockShapeProps } from "~/types/components";
+
+const shapes: BlockShapeProps[] = [
+  {
+    shape: "square",
+    title: "Square Stickers",
+    description: "Great for bold logos and neat product labels.",
+    priceText: "10 stickers from €90",
+  },
+  {
+    shape: "rectangle",
+    title: "Rectangle Stickers",
+    description: "Perfect for packaging, addresses, and barcodes.",
+    priceText: "10 stickers from €95",
+  },
+  {
+    shape: "oval",
+    title: "Oval Stickers",
+    description: "Smooth, friendly look for badges and promos.",
+    priceText: "10 stickers from €95",
+  },
+  {
+    shape: "circle",
+    title: "Circle Stickers",
+    description: "Classic shape that fits icons and seals.",
+    priceText: "10 stickers from €90",
+  },
+];
 </script>
 
 <style lang="scss" scoped>

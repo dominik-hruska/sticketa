@@ -28,4 +28,7 @@ export type BlockShapeProps = {
   oval?: boolean;
   circle?: boolean;
   all?: boolean;
+  title?: string;
+  description?: string;
+  priceText?: string;
 };

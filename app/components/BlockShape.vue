@@ -6,12 +6,12 @@
 
     <div class="low-wrapper">
       <div class="text mb-16">
-        <p class="title mb-8">Square Stickers</p>
-        <p>Perfect for unique shapes and logo stickers.</p>
+        <p class="title mb-8">{{ props.title }}</p>
+        <p>{{ props.description }}</p>
       </div>
 
       <div class="price">
-        <p>10 stickers from €90</p>
+        <p>{{ props.priceText }}</p>
         <Button small>Detail</Button>
       </div>
     </div>
@@ -30,6 +30,9 @@ const props = withDefaults(defineProps<BlockShapeProps>(), {
   oval: false,
   circle: false,
   all: false,
+  title: "Square Stickers",
+  description: "Perfect for unique shapes and logo stickers.",
+  priceText: "10 stickers from €90",
 });
 
 const shapeClasses = computed(() => {
