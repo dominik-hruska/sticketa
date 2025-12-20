@@ -125,6 +125,8 @@ const isOpen = (index: number) => openIndexes.value.includes(index);
         width: 100%;
         border: none;
         background: transparent;
+        color: inherit;
+        appearance: none;
         padding: 0;
         text-align: left;
         cursor: pointer;
