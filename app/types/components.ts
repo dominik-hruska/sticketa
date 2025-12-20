@@ -7,6 +7,17 @@ export type ButtonProps = {
   small?: boolean;
 };
 
+export type ProductLink = {
+  title: string;
+  image: string;
+  to: RouteLocationRaw;
+};
+
+export type GuideLink = {
+  title: string;
+  to: RouteLocationRaw;
+};
+
 export type CallToActionProps = {
   titleLine1: string;
   titleLine2: string;
@@ -15,14 +26,16 @@ export type CallToActionProps = {
   btnLink: string;
 };
 
-export type HowItWorksStep = {
+export type HowItWorksStepProps = {
   title: string;
   description: string;
   image: string;
 };
 
+export type ShapeVariant = "square" | "rectangle" | "oval" | "circle" | "all";
+
 export type BlockShapeProps = {
-  shape?: "square" | "rectangle" | "oval" | "circle" | "all";
+  shape?: ShapeVariant;
   square?: boolean;
   rectangle?: boolean;
   oval?: boolean;

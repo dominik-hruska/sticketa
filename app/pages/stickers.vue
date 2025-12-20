@@ -18,8 +18,7 @@
         :shape="shape.shape"
         :title="shape.title"
         :description="shape.description"
-        :price-text="shape.priceText"
-      />
+        :price-text="shape.priceText" />
     </div>
 
     <Review />
@@ -54,6 +53,12 @@ const shapes: BlockShapeProps[] = [
     shape: "circle",
     title: "Circle Stickers",
     description: "Classic shape that fits icons and seals.",
+    priceText: "10 stickers from €90",
+  },
+  {
+    shape: "all",
+    title: "Sticker Sheets",
+    description: "Perfect for unique shapes and logo stickers.",
     priceText: "10 stickers from €90",
   },
 ];

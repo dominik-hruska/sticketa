@@ -1,17 +1,21 @@
 <template>
   <div class="wrapper">
     <div class="shape-wrapper">
-      <div :class="shapeClasses" />
+      <div v-if="variant === 'all'" class="shape-grid">
+        <div v-for="s in allShapes" :key="s" :class="['shape', 'mini', s]" />
+      </div>
+
+      <div v-else :class="shapeClasses" />
     </div>
 
     <div class="low-wrapper">
       <div class="text mb-16">
-        <p class="title mb-8">{{ props.title }}</p>
-        <p>{{ props.description }}</p>
+        <p class="title mb-8">{{ title }}</p>
+        <p>{{ description }}</p>
       </div>
 
       <div class="price">
-        <p>{{ props.priceText }}</p>
+        <p>{{ priceText }}</p>
         <Button small>Detail</Button>
       </div>
     </div>
@@ -21,7 +25,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import Button from "./Button.vue";
-import type { BlockShapeProps } from "~/types/components";
+import type { BlockShapeProps, ShapeVariant } from "~/types/components";
 
 const props = withDefaults(defineProps<BlockShapeProps>(), {
   shape: "square",
@@ -35,18 +39,27 @@ const props = withDefaults(defineProps<BlockShapeProps>(), {
   priceText: "10 stickers from €90",
 });
 
-const shapeClasses = computed(() => {
-  const variant =
-    (props.rectangle && "rectangle") ||
-    (props.oval && "oval") ||
-    (props.circle && "circle") ||
-    (props.all && "all") ||
-    (props.square && "square") ||
-    props.shape ||
-    "square";
-
-  return ["shape", variant];
+const variant = computed<ShapeVariant>(() => {
+  if (props.all) return "all";
+  if (props.rectangle) return "rectangle";
+  if (props.oval) return "oval";
+  if (props.circle) return "circle";
+  if (props.square) return "square";
+  return props.shape ?? "square";
 });
+
+const shapeClasses = computed(() => ["shape", variant.value]);
+
+const allShapes: Exclude<ShapeVariant, "all">[] = [
+  "square",
+  "circle",
+  "oval",
+  "rectangle",
+];
+
+const title = computed(() => props.title);
+const description = computed(() => props.description);
+const priceText = computed(() => props.priceText);
 </script>
 
 <style lang="scss" scoped>
@@ -64,6 +77,14 @@ const shapeClasses = computed(() => {
     justify-content: center;
     align-items: center;
     padding: space(24);
+
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: space(12);
+      align-items: center;
+      justify-items: center;
+    }
 
     .shape {
       background: color(orange-200);
@@ -91,6 +112,34 @@ const shapeClasses = computed(() => {
         width: clamp(pxToRem(96), 12vw, pxToRem(136));
         height: clamp(pxToRem(96), 12vw, pxToRem(136));
         border-radius: 50%;
+      }
+
+      &.mini {
+        border-width: pxToRem(3);
+        box-shadow: pxToRem(4) pxToRem(6) 0 0 color(black-600);
+
+        &.square {
+          width: space(48);
+          height: space(48);
+        }
+
+        &.circle {
+          width: space(48);
+          height: space(48);
+          border-radius: 50%;
+        }
+
+        &.oval {
+          width: pxToRem(64);
+          height: space(48);
+          border-radius: pxToRem(70);
+        }
+
+        &.rectangle {
+          width: pxToRem(64);
+          height: space(48);
+          border-radius: pxToRem(18);
+        }
       }
     }
   }

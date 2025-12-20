@@ -41,10 +41,10 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import howItWorks1 from "~/assets/images/how-it-works-1.png";
 import howItWorks2 from "~/assets/images/how-it-works-2.png";
 import howItWorks3 from "~/assets/images/how-it-works-3.png";
-import type { HowItWorksStep } from "~/types/components";
+import type { HowItWorksStepProps } from "~/types/components";
 import Button from "./Button.vue";
 
-const steps: HowItWorksStep[] = [
+const steps: HowItWorksStepProps[] = [
   {
     title: "Choose your product",
     description:
@@ -71,7 +71,7 @@ const isPaused = ref(false);
 let timer: ReturnType<typeof setTimeout> | null = null;
 let remainingTime = DURATION_MS; // keeps autoplay and CSS progress aligned after pause/resume
 let stepStartedAt = 0;
-const currentStep = computed<HowItWorksStep>(
+const currentStep = computed<HowItWorksStepProps>(
   () => steps[currentIndex.value] ?? steps[0]!
 );
 

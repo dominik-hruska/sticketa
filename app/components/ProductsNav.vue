@@ -1,24 +1,24 @@
 <template>
   <div class="container">
     <div class="products">
-      <button
+      <NuxtLink
         v-for="product in products"
         :key="product.title"
         class="product"
-        type="button">
+        :to="product.to">
         <h6>{{ product.title }}</h6>
         <img class="image" :src="product.image" :alt="product.title" />
-      </button>
+      </NuxtLink>
     </div>
 
     <div class="guides">
-      <button
+      <NuxtLink
         v-for="guide in guides"
         :key="guide.title"
         class="guide"
-        type="button">
+        :to="guide.to">
         <h6>{{ guide.title }}</h6>
-      </button>
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -28,30 +28,35 @@ import stickerImg from "~/assets/images/products/sticker.png";
 import labelImg from "~/assets/images/products/label.png";
 import editorImg from "~/assets/images/products/editor.png";
 import allProductsImg from "~/assets/images/products/all-products.png";
+import type { GuideLink, ProductLink } from "~/types/components";
 
-const products = [
+const products: ProductLink[] = [
   {
     title: "Stickers",
     image: stickerImg,
+    to: "/stickers",
   },
   {
     title: "Labels",
     image: labelImg,
+    to: "/labels",
   },
   {
     title: "Start designing",
     image: editorImg,
+    to: "/editor",
   },
   {
     title: "All products",
     image: allProductsImg,
+    to: "/products",
   },
 ];
 
-const guides = [
-  { title: "Guides & Tutorials" },
-  { title: "Material Guide" },
-  { title: "FAQ" },
+const guides: GuideLink[] = [
+  { title: "Guides & Tutorials", to: "/guides" },
+  { title: "Material Guide", to: "/material-guide" },
+  { title: "FAQ", to: "/faqs" },
 ];
 </script>
 
@@ -80,7 +85,6 @@ const guides = [
     cursor: pointer;
     transition: all 0.2s ease;
     position: relative;
-
     @include media-up(lg) {
       flex-direction: column;
       gap: space(16);
