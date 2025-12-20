@@ -1,10 +1,24 @@
 <template>
   <NuxtLink v-if="isLink" :to="props.to" :class="buttonClasses">
+    <img
+      v-if="showDetailIcon"
+      :src="props.detailIconSrc"
+      :alt="props.detailIconAlt"
+      class="btn-icon"
+      loading="lazy" />
+
     <span>
       <slot />
     </span>
   </NuxtLink>
   <button v-else :type="props.type" :class="buttonClasses">
+    <img
+      v-if="showDetailIcon"
+      :src="props.detailIconSrc"
+      :alt="props.detailIconAlt"
+      class="btn-icon"
+      loading="lazy" />
+
     <span>
       <slot />
     </span>
@@ -19,13 +33,24 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
   secondary: false,
   small: false,
+  detail: false,
+  detailIconAlt: "",
 });
 
 const isLink = computed(() => props.to !== undefined);
-const buttonClasses = computed(() => [
-  "btn",
-  { "btn--secondary": props.secondary, "btn--small": props.small },
-]);
+const showDetailIcon = computed(
+  () => props.detail && Boolean(props.detailIconSrc)
+);
+const buttonClasses = computed(() => {
+  if (props.detail) {
+    return ["btn", "btn--detail"];
+  }
+
+  return [
+    "btn",
+    { "btn--secondary": props.secondary, "btn--small": props.small },
+  ];
+});
 </script>
 
 <style lang="scss" scoped>
@@ -48,15 +73,35 @@ const buttonClasses = computed(() => [
   }
 
   @include focus-ring($color: color(orange-200));
-}
 
-.btn--secondary {
-  background: color(orange-200);
-  color: color(white);
-}
+  &--secondary {
+    background: color(orange-200);
+    color: color(white);
+  }
 
-.btn--small {
-  padding: space(8) space(16);
-  font-size: pxToRem(14);
+  &--small {
+    padding: space(8) space(16);
+    font-size: pxToRem(14);
+  }
+
+  &--detail {
+    border-color: color(black-50);
+    box-shadow: none;
+    font-size: space(16);
+    display: inline-flex;
+    align-items: center;
+    gap: space(8);
+    height: space(48);
+
+    &:hover,
+    &:focus-visible {
+      border-color: color(black-800);
+    }
+
+    .btn-icon {
+      width: pxToRem(24);
+      height: pxToRem(24);
+    }
+  }
 }
 </style>

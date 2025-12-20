@@ -5,6 +5,9 @@ export type ButtonProps = {
   type?: "button" | "submit" | "reset";
   secondary?: boolean;
   small?: boolean;
+  detail?: boolean;
+  detailIconSrc?: string;
+  detailIconAlt?: string;
 };
 
 export type ProductLink = {
