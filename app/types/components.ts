@@ -48,3 +48,18 @@ export type BlockShapeProps = {
   description?: string;
   priceText?: string;
 };
+
+export type ProductSelectionOption = {
+  label: string;
+  iconSrc?: string;
+  iconAlt?: string;
+};
+
+export type ProductSelectionGroup = {
+  title: string;
+  options: ProductSelectionOption[];
+};
+
+export type ProductGalleryPlaceholder = {
+  size: "large" | "square";
+};

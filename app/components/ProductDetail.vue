@@ -1,7 +1,17 @@
 <template>
   <div class="detail-wrapper container">
-    <div>
-      <img src="../assets/images/avatar.png" alt="" />
+    <div class="wrapper-gallery">
+      <div class="gallery">
+        <div
+          v-for="(placeholder, index) in galleryPlaceholders"
+          :key="index"
+          class="gallery-item"
+          :class="{
+            'gallery-item--large': placeholder.size === 'large',
+            'gallery-item--square': placeholder.size === 'square',
+          }">
+        </div>
+      </div>
     </div>
 
     <section>
@@ -15,52 +25,36 @@
       </div>
 
       <div class="selection-wrapper">
-        <div class="selection">
-          <p class="selection-title">Select shape</p>
+        <div
+          v-for="selection in selections"
+          :key="selection.title"
+          class="selection">
+          <p class="selection-title">{{ selection.title }}</p>
           <div class="selection-btn">
-            <Button detail> Rounded </Button>
-            <Button detail>Square</Button>
-            <Button detail>Circle</Button>
+            <Button
+              v-for="option in selection.options"
+              :key="option.label"
+              detail
+              :detail-icon-src="option.iconSrc"
+              :detail-icon-alt="option.iconAlt">
+              {{ option.label }}
+            </Button>
           </div>
         </div>
 
-        <div class="selection">
-          <p class="selection-title">Select out</p>
-          <div class="selection-btn">
-            <Button detail>Die Cut</Button>
-            <Button detail>Kiss Cut</Button>
-          </div>
-        </div>
+        <!-- <div>quantity</div> -->
 
-        <div class="selection">
-          <p class="selection-title">Select material</p>
-          <div class="selection-btn">
-            <Button detail :detail-icon-src="vinylIcon">Vinyl</Button>
-            <Button detail :detail-icon-src="holographicIcon"
-              >Holographic</Button
-            >
-            <Button detail :detail-icon-src="wallpaperIcon">Wallpaper</Button>
-            <Button detail :detail-icon-src="clearIcon">Clear</Button>
+        <div class="lower-wrapper">
+          <div class="wrapper-price">
+            <p class="text-price">Price*</p>
+            <p class="price">€80</p>
           </div>
-        </div>
 
-        <div class="selection">
-          <p class="selection-title">Select finish</p>
-          <div class="selection-btn">
-            <Button detail>Premium glose</Button>
-            <Button detail>Premium matte</Button>
-          </div>
-        </div>
+          <Button class="wrapper-btn" secondary>Upload Your Image</Button>
 
-        <div class="selection">
-          <p class="selection-title">Select size</p>
-          <div class="selection-btn">
-            <Button detail>2x2</Button>
-            <Button detail>3x3</Button>
-            <Button detail>4x4</Button>
-            <Button detail>5x5</Button>
-            <Button detail>Custom</Button>
-          </div>
+          <p class="description">
+            All selected options can be changed later in the editor.
+          </p>
         </div>
       </div>
     </section>
@@ -69,10 +63,58 @@
 
 <script lang="ts" setup>
 import Button from "./Button.vue";
+import type {
+  ProductGalleryPlaceholder,
+  ProductSelectionGroup,
+} from "~/types/components";
 import vinylIcon from "~/assets/images/material/vinyl.png";
 import clearIcon from "~/assets/images/material/clear.png";
 import holographicIcon from "~/assets/images/material/holographic.png";
 import wallpaperIcon from "~/assets/images/material/wallpaper.png";
+
+const galleryPlaceholders: ProductGalleryPlaceholder[] = [
+  { size: "large" },
+  { size: "square" },
+  { size: "square" },
+];
+
+const selections: ProductSelectionGroup[] = [
+  {
+    title: "Select shape",
+    options: [{ label: "Rounded" }, { label: "Square" }, { label: "Circle" }],
+  },
+  {
+    title: "Select out",
+    options: [{ label: "Die Cut" }, { label: "Kiss Cut" }],
+  },
+  {
+    title: "Select material",
+    options: [
+      { label: "Vinyl", iconSrc: vinylIcon, iconAlt: "Vinyl" },
+      {
+        label: "Holographic",
+        iconSrc: holographicIcon,
+        iconAlt: "Holographic",
+      },
+      { label: "Wallpaper", iconSrc: wallpaperIcon, iconAlt: "Wallpaper" },
+      { label: "Clear", iconSrc: clearIcon, iconAlt: "Clear" },
+    ],
+  },
+  {
+    title: "Select finish",
+    options: [{ label: "Premium glose" }, { label: "Premium matte" }],
+  },
+  {
+    title: "Select size",
+    options: [
+      { label: "2x2" },
+      { label: "3x3" },
+      { label: "4x4" },
+      { label: "5x5" },
+      { label: "Custom" },
+    ],
+  },
+];
 </script>
 
 <style lang="scss" scoped>
@@ -82,6 +124,61 @@ import wallpaperIcon from "~/assets/images/material/wallpaper.png";
 
   @include media-up(lg) {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .wrapper-gallery {
+    margin: 0;
+    padding: 0 space(24) space(12);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    .gallery {
+      display: inline-flex;
+      gap: space(12);
+      min-width: max-content;
+
+      .gallery-item {
+        flex: 0 0 pxToRem(220);
+        background: color(black-300);
+        border-radius: space(16);
+        scroll-snap-align: start;
+      }
+
+      .gallery-item--large {
+        aspect-ratio: 16 / 11;
+      }
+
+      .gallery-item--square {
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    @include media-up(md) {
+      margin: 0;
+      padding: 0;
+    }
+
+    @include media-up(lg) {
+      overflow: visible;
+      scroll-snap-type: none;
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: space(16);
+        min-width: auto;
+
+        .gallery-item {
+          flex: initial;
+        }
+
+        .gallery-item--large {
+          grid-column: 1 / -1;
+        }
+      }
+    }
   }
 
   section {
@@ -103,6 +200,36 @@ import wallpaperIcon from "~/assets/images/material/wallpaper.png";
           display: flex;
           flex-wrap: wrap;
           gap: space(8);
+        }
+      }
+
+      .lower-wrapper {
+        display: grid;
+        gap: space(16);
+
+        .wrapper-price {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .text-price {
+            font-weight: $font-weight-semibold;
+          }
+
+          .price {
+            font-weight: $font-weight-bold;
+            font-size: pxToRem(38);
+          }
+        }
+
+        .wrapper-btn {
+          width: 100%;
+        }
+
+        .description {
+          text-align: center;
+          font-weight: $font-weight-semibold;
+          color: color(black-200);
         }
       }
     }

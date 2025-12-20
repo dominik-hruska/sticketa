@@ -10,7 +10,7 @@
 
     <GallerySelection />
 
-    <div>Creators</div>
+    <!-- <div>Creators</div> -->
 
     <CallToAction v-bind="secondaryCta" />
 
