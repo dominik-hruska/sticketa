@@ -16,7 +16,7 @@
 
       <div class="price">
         <p>{{ priceText }}</p>
-        <Button small>Detail</Button>
+        <Button to="/detail" small>Detail</Button>
       </div>
     </div>
   </div>
