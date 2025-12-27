@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Detail</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img
+                    src="assets/images/logo-mobile.png"
+                    alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.png" alt="Sticketa home" />
+                </a>
+
+                <ul class="nav-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="stickers.html">Labels</a></li>
+                </ul>
+              </div>
+
+              <div class="nav-actions">
+                <button class="icon-btn" type="button" aria-label="Account">
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+                <button class="icon-btn" type="button" aria-label="Cart">
+                  <img src="assets/images/icons/cart.svg" alt="Shopping cart" />
+                </button>
+
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  aria-label="Menu"
+                  aria-controls="navbar-mobile-menu"
+                  aria-expanded="false">
+                  <span class="hamburger" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-backdrop" aria-hidden="true" hidden></div>
+
+            <aside
+              id="navbar-mobile-menu"
+              class="mobile-drawer"
+              aria-hidden="true">
+              <div class="mobile-drawer-inner">
+                <ul class="mobile-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="stickers.html">Labels</a></li>
+                </ul>
+              </div>
+            </aside>
+          </nav>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div class="stack">
+          <section class="detail-wrapper container">
+            <div class="wrapper-gallery">
+              <div class="gallery">
+                <div class="gallery-item gallery-item--large"></div>
+                <div class="gallery-item gallery-item--square"></div>
+                <div class="gallery-item gallery-item--square"></div>
+              </div>
+            </div>
+
+            <section>
+              <div class="mb-24">
+                <h5>Stickers rounded</h5>
+
+                <p>
+                  Tough vinyl stickers with smooth rounded corners that stay
+                  bright and stick to any surface
+                </p>
+              </div>
+
+              <div class="selection-wrapper">
+                <div class="selection">
+                  <p class="selection-title">Select shape</p>
+                  <div class="selection-btn">
+                    <button class="btn btn--detail" type="button">
+                      Rounded
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      Square
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      Circle
+                    </button>
+                  </div>
+                </div>
+
+                <div class="selection">
+                  <p class="selection-title">Select out</p>
+                  <div class="selection-btn">
+                    <button class="btn btn--detail" type="button">
+                      Die Cut
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      Kiss Cut
+                    </button>
+                  </div>
+                </div>
+
+                <div class="selection">
+                  <p class="selection-title">Select material</p>
+                  <div class="selection-btn">
+                    <button class="btn btn--detail" type="button">
+                      <img
+                        class="btn-icon"
+                        src="assets/images/material/vinyl.png"
+                        alt="Vinyl" />
+                      <span>Vinyl</span>
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      <img
+                        class="btn-icon"
+                        src="assets/images/material/holographic.png"
+                        alt="Holographic" />
+                      <span>Holographic</span>
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      <img
+                        class="btn-icon"
+                        src="assets/images/material/wallpaper.png"
+                        alt="Wallpaper" />
+                      <span>Wallpaper</span>
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      <img
+                        class="btn-icon"
+                        src="assets/images/material/clear.png"
+                        alt="Clear" />
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="selection">
+                  <p class="selection-title">Select finish</p>
+                  <div class="selection-btn">
+                    <button class="btn btn--detail" type="button">
+                      Premium glose
+                    </button>
+                    <button class="btn btn--detail" type="button">
+                      Premium matte
+                    </button>
+                  </div>
+                </div>
+
+                <div class="selection">
+                  <p class="selection-title">Select size</p>
+                  <div class="selection-btn">
+                    <button class="btn btn--detail" type="button">2x2</button>
+                    <button class="btn btn--detail" type="button">3x3</button>
+                    <button class="btn btn--detail" type="button">4x4</button>
+                    <button class="btn btn--detail" type="button">5x5</button>
+                    <button class="btn btn--detail" type="button">
+                      Custom
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lower-wrapper">
+                  <div class="wrapper-price">
+                    <p class="text-price">Price*</p>
+                    <p class="price">€80</p>
+                  </div>
+
+                  <button class="btn btn--secondary wrapper-btn" type="button">
+                    Upload Your Image
+                  </button>
+
+                  <p class="description">
+                    All selected options can be changed later in the editor.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="products-also-like container">
+            <div class="wrapper-text mb-24">
+              <h4 class="mb-0">You may also like</h4>
+
+              <a class="link" href="stickers.html">All stickers</a>
+            </div>
+
+            <div class="wrapper-grid">
+              <div class="block-shape">
+                <div class="shape-wrapper">
+                  <div class="shape square"></div>
+                </div>
+
+                <div class="low-wrapper">
+                  <div class="text mb-16">
+                    <p class="title mb-8">Square Stickers</p>
+                    <p>Great for bold logos and neat product labels.</p>
+                  </div>
+
+                  <div class="price">
+                    <p>10 stickers from €90</p>
+                    <a class="btn btn--small" href="detail.html">Detail</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block-shape">
+                <div class="shape-wrapper">
+                  <div class="shape rectangle"></div>
+                </div>
+
+                <div class="low-wrapper">
+                  <div class="text mb-16">
+                    <p class="title mb-8">Rectangle Stickers</p>
+                    <p>Perfect for packaging, addresses, and barcodes.</p>
+                  </div>
+
+                  <div class="price">
+                    <p>10 stickers from €95</p>
+                    <a class="btn btn--small" href="detail.html">Detail</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="block-shape">
+                <div class="shape-wrapper">
+                  <div class="shape oval"></div>
+                </div>
+
+                <div class="low-wrapper">
+                  <div class="text mb-16">
+                    <p class="title mb-8">Oval Stickers</p>
+                    <p>Smooth, friendly look for badges and promos.</p>
+                  </div>
+
+                  <div class="price">
+                    <p>10 stickers from €95</p>
+                    <a class="btn btn--small" href="detail.html">Detail</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container">
+            <div class="faqs-section">
+              <h3>Frequently asked questions about Custom Stickers</h3>
+
+              <div class="faqs">
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-1">
+                    <p>What materials are your stickers made of?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-1">
+                    We use durable vinyl with weather-resistant laminate, so
+                    they are waterproof, UV resistant, and safe for indoor or
+                    outdoor use.
+                  </div>
+                </div>
+
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-2">
+                    <p>Can I order custom sizes and shapes?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-2">
+                    Yes - upload your design and choose die-cut, kiss-cut, or
+                    sheet formats in any size from 1 cm up to poster scale.
+                  </div>
+                </div>
+
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-3">
+                    <p>How long does production and delivery take?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-3">
+                    Production usually takes 2-3 business days, and EU shipping
+                    adds another 2-5 days depending on your location.
+                  </div>
+                </div>
+
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-4">
+                    <p>Do you offer design help?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-4">
+                    Absolutely. You can start with templates in our editor or
+                    request a quick design assist from our team after checkout.
+                  </div>
+                </div>
+
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-5">
+                    <p>Are the stickers easy to remove?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-5">
+                    Our standard vinyl adheres firmly but removes cleanly from
+                    most smooth surfaces without leaving sticky residue.
+                  </div>
+                </div>
+
+                <div class="faq">
+                  <button
+                    class="question"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-6">
+                    <p>Is there a minimum order quantity?</p>
+                    <span class="toggle" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="answer" id="faq-answer-6">
+                    We keep MOQs low - single prototypes are fine, and larger
+                    runs get automatic volume discounts at checkout.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="top-level">
+            <div class="content">
+              <h5>Create. Upload. Stick it.</h5>
+              <p>
+                Custom stickers and labels made just for you. High-quality
+                printing, fast delivery, and full creative freedom.
+              </p>
+            </div>
+
+            <a class="btn" href="detail.html">Go editor</a>
+          </div>
+
+          <hr />
+
+          <div class="center-level">
+            <div class="logo-wrapper">
+              <img class="logo" src="assets/images/logo.png" alt="Sticketa" />
+              <div class="contacts">
+                <a href="mailto:info@sticketa.com">info@sticketa.com</a>
+                <a href="tel:+420777876522">+420 777 876 522</a>
+              </div>
+            </div>
+
+            <div class="column">
+              <p class="title">Help &amp; Guides</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li>FAQ</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">Shopping Info</p>
+              <ul>
+                <li>Shipping &amp; payment</li>
+                <li>Delivery time</li>
+                <li>Terms &amp; conditions</li>
+                <li>Privacy policy</li>
+                <li>Return &amp; refund policy</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">About &amp; Inspiration</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li>FAQ</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="payments-level">
+            <img src="assets/images/payments/apple-pay.svg" alt="Apple Pay" />
+            <img src="assets/images/payments/google-pay.svg" alt="Google Pay" />
+            <img
+              src="assets/images/payments/master-card.svg"
+              alt="Mastercard" />
+            <img src="assets/images/payments/paypal.svg" alt="PayPal" />
+            <img src="assets/images/payments/visa.svg" alt="Visa" />
+          </div>
+
+          <hr />
+
+          <div class="low-level">
+            <p>
+              &copy; <span data-current-year></span> Sticketa - All rights
+              reserved
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+  </body>
+</html>
