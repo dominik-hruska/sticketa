@@ -99,6 +99,37 @@ const initFaqs = () => {
   });
 };
 
+const initDetailToggles = () => {
+  const sections = document.querySelectorAll("[data-detail-toggle]");
+  if (!sections.length) return;
+
+  sections.forEach((section) => {
+    const button = section.querySelector("[data-detail-toggle-button]");
+    const content = section.querySelector("[data-detail-toggle-content]");
+    const icon = section.querySelector("[data-detail-toggle-icon]");
+
+    if (!button || !content) return;
+
+    const setExpanded = (expanded) => {
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) {
+        content.removeAttribute("hidden");
+      } else {
+        content.setAttribute("hidden", "");
+      }
+      icon?.classList.toggle("is-collapsed", !expanded);
+    };
+
+    const initialExpanded = button.getAttribute("aria-expanded") !== "false";
+    setExpanded(initialExpanded);
+
+    button.addEventListener("click", () => {
+      const nextExpanded = button.getAttribute("aria-expanded") !== "true";
+      setExpanded(nextExpanded);
+    });
+  });
+};
+
 const initYear = () => {
   const yearNodes = document.querySelectorAll("[data-current-year]");
   if (!yearNodes.length) return;
@@ -112,5 +143,6 @@ const initYear = () => {
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initFaqs();
+  initDetailToggles();
   initYear();
 });

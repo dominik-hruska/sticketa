@@ -239,6 +239,152 @@
   }
 }
 
+.detail-description {
+  background: #f5f5f5;
+}
+.detail-description .wrapper-detail {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 80rem) {
+  .detail-description .section {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+  }
+}
+.detail-description .section-header {
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.detail-description .section-header .toggle {
+  border: none;
+  background: none;
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+@supports selector(:focus-visible) {
+  .detail-description .section-header .toggle:focus-visible {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+  .detail-description .section-header .toggle:focus:not(:focus-visible) {
+    outline: none;
+    outline-offset: 0;
+  }
+}
+@supports not selector(:focus-visible) {
+  .detail-description .section-header .toggle:focus {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+}
+@media (min-width: 80rem) {
+  .detail-description .section-header .toggle {
+    display: none;
+  }
+}
+.detail-description .section-header .toggle .icon {
+  transition: transform 0.2s ease;
+}
+.detail-description .section-header .toggle .icon.is-collapsed {
+  transform: rotate(180deg);
+}
+@media (min-width: 80rem) {
+  .detail-description .section-body {
+    max-width: 31.25rem;
+  }
+}
+.detail-description .section-body .description {
+  color: #5c5c5c;
+}
+.detail-description .section-body .parameters-list {
+  display: grid;
+  gap: 2rem;
+}
+.detail-description .section-body .parameters-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.0625rem solid #e7e7e7;
+}
+.detail-description .section-body .parameters-info .info {
+  font-weight: 600;
+}
+
+.feature-highlights .container-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+@media (min-width: 48rem) {
+  .feature-highlights .container-wrapper {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+.feature-highlights .wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 23.75rem;
+}
+@media (min-width: 48rem) {
+  .feature-highlights .wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.feature-highlights .icon {
+  padding: 0.75rem;
+}
+.feature-highlights .content h6 {
+  font-weight: 700;
+}
+.feature-highlights .content .desc {
+  color: #5c5c5c;
+}
+.feature-highlights .content .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+@supports selector(:focus-visible) {
+  .feature-highlights .content .link:focus-visible {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+  .feature-highlights .content .link:focus:not(:focus-visible) {
+    outline: none;
+    outline-offset: 0;
+  }
+}
+@supports not selector(:focus-visible) {
+  .feature-highlights .content .link:focus {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+}
+.feature-highlights .content .link img {
+  transition: transform 0.2s ease;
+}
+.feature-highlights .content .link:hover {
+  text-decoration: underline;
+}
+.feature-highlights .content .link:hover img {
+  transform: translateX(0.125rem);
+}
+@media (min-width: 48rem) {
+  .feature-highlights .content {
+    text-align: center;
+  }
+}
+
 .products-also-like .wrapper-text {
   display: flex;
   justify-content: space-between;
@@ -249,6 +395,22 @@
 }
 .products-also-like .wrapper-text .link {
   text-decoration: underline;
+}
+@supports selector(:focus-visible) {
+  .products-also-like .wrapper-text .link:focus-visible {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+  .products-also-like .wrapper-text .link:focus:not(:focus-visible) {
+    outline: none;
+    outline-offset: 0;
+  }
+}
+@supports not selector(:focus-visible) {
+  .products-also-like .wrapper-text .link:focus {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
 }
 .products-also-like .wrapper-text .link:hover {
   text-decoration: none;
