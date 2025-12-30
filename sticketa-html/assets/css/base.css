@@ -1351,6 +1351,7 @@ h6,
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   align-content: center;
+  text-align: center;
 }
 .btn:hover,
 .btn:focus-visible {

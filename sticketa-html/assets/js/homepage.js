@@ -90,6 +90,46 @@ const initHowItWorks = () => {
   startTimer(DURATION_MS);
 };
 
+const initCreators = () => {
+  const root = document.querySelector("[data-creators]");
+  if (!root) return;
+
+  const rail = root.querySelector("[data-creators-rail]");
+  const track = root.querySelector("[data-creators-track]");
+  const prevButton = root.querySelector("[data-creators-prev]");
+  const nextButton = root.querySelector("[data-creators-next]");
+
+  if (!rail || !track || !prevButton || !nextButton) return;
+
+  const getScrollStep = () => {
+    const card = track.querySelector(".review");
+    if (!card) return rail.clientWidth;
+
+    const styles = getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+    return card.offsetWidth + gap;
+  };
+
+  const updateScrollState = () => {
+    const maxScroll = rail.scrollWidth - rail.clientWidth;
+    prevButton.disabled = rail.scrollLeft <= 0;
+    nextButton.disabled = rail.scrollLeft >= maxScroll - 1;
+  };
+
+  const scrollByStep = (direction) => {
+    const step = getScrollStep();
+    rail.scrollBy({ left: step * direction, behavior: "smooth" });
+  };
+
+  prevButton.addEventListener("click", () => scrollByStep(-1));
+  nextButton.addEventListener("click", () => scrollByStep(1));
+  rail.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+
+  updateScrollState();
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   initHowItWorks();
+  initCreators();
 });

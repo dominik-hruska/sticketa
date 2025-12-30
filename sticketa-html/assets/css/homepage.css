@@ -199,6 +199,108 @@
   animation-fill-mode: forwards;
   transform: scaleX(0);
 }
+
+.creators .layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+@media (min-width: 80rem) {
+  .creators .layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+}
+.creators .intro h3 {
+  font-weight: 600;
+}
+.creators .intro h3 span {
+  color: #ff5500;
+}
+.creators .buttons {
+  display: none;
+}
+@media (min-width: 80rem) {
+  .creators .buttons {
+    display: flex;
+    gap: 1rem;
+  }
+}
+.creators .buttons button {
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.0625rem solid #e7e7e7;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+@supports selector(:focus-visible) {
+  .creators .buttons button:focus-visible {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+  .creators .buttons button:focus:not(:focus-visible) {
+    outline: none;
+    outline-offset: 0;
+  }
+}
+@supports not selector(:focus-visible) {
+  .creators .buttons button:focus {
+    outline: 0.125rem solid #ff5500;
+    outline-offset: 0.125rem;
+  }
+}
+.creators .buttons button:disabled {
+  background: #8f8f8f;
+}
+.creators .buttons button img {
+  width: 1.5rem;
+}
+.creators .buttons button .left {
+  transform: rotate(180deg);
+}
+.creators .reviews-rail {
+  overflow-x: auto;
+  margin-right: -1.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 64rem) {
+  .creators .reviews-rail {
+    margin-right: min(-2rem, calc((100vw - 90rem) / -2 - 2rem));
+  }
+}
+@media (min-width: 80rem) {
+  .creators .reviews-rail {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+  }
+}
+.creators .reviews {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+}
+.creators .reviews .review {
+  flex: 0 0 auto;
+  width: min(85vw, 22.5rem);
+  max-width: 24.0625rem;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+.creators .reviews .review .avatar {
+  width: 5.875rem;
+  height: 5.875rem;
+}
+.creators .reviews .review .description {
+  font-weight: 500;
+  color: #070707;
+  line-height: 1.4;
+}
 .how-it-works .how-it-works-wrapper .steps .step.active .progress {
   animation: progress var(--howitworks-duration) linear forwards;
 }
