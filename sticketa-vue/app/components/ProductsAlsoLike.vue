@@ -57,6 +57,7 @@ const shapes: BlockShapeProps[] = [
 
   .link {
     text-decoration: underline;
+    @include focus-ring($color: color(orange-200));
 
     &:hover {
       text-decoration: none;
