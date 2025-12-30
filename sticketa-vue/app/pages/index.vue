@@ -10,7 +10,7 @@
 
     <GallerySelection />
 
-    <!-- <div>Creators</div> -->
+    <Creators />
 
     <CallToAction v-bind="secondaryCta" />
 
@@ -25,6 +25,7 @@ import FAQs from "~/components/FAQs.vue";
 import HowItWorks from "~/components/HowItWorks.vue";
 import ProductsNav from "~/components/ProductsNav.vue";
 import GallerySelection from "~/components/GallerySelection.vue";
+import Creators from "~/components/Creators.vue";
 
 import type { CallToActionProps } from "~/types/components";
 
