@@ -1,4 +1,4 @@
 [build]
   base = "."
-  command = "yarn --cwd sticketa-vue generate && rm -rf dist && mkdir -p dist/html && cp -R sticketa-vue/.output/public/. dist/ && cp -R sticketa-html/* dist/html/"
+  command = "yarn --cwd sticketa-vue install --frozen-lockfile && yarn --cwd sticketa-vue generate && rm -rf dist && mkdir -p dist/html && cp -R sticketa-vue/.output/public/. dist/ && cp -R sticketa-html/* dist/html/"
   publish = "dist"
