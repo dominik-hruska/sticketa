@@ -37,7 +37,7 @@
 }
 .products-nav .products .product {
   padding: 2rem 1.5rem;
-  background: #f5f5f5;
+  background: linear-gradient(159deg, #e0dedd 0%, #efefef 38%, #e7e5e3 84%, #e9ecec 100%);
   border-radius: 1.5rem;
   border: 0.125rem solid #e7e7e7;
   display: flex;
@@ -103,7 +103,7 @@
 }
 .products-nav .guides .guide {
   padding: 2rem 1.5rem;
-  background: #f5f5f5;
+  background: linear-gradient(159deg, #e0dedd 0%, #efefef 38%, #e7e5e3 84%, #e9ecec 100%);
   border-radius: 1.5rem;
   border: 0.125rem solid #e7e7e7;
   text-align: center;
@@ -226,6 +226,9 @@
     display: flex;
     gap: 1rem;
   }
+}
+.creators .buttons[hidden] {
+  display: none;
 }
 .creators .buttons button {
   border-radius: 50%;

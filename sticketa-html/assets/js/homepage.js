@@ -98,6 +98,7 @@ const initCreators = () => {
   const track = root.querySelector("[data-creators-track]");
   const prevButton = root.querySelector("[data-creators-prev]");
   const nextButton = root.querySelector("[data-creators-next]");
+  const buttons = root.querySelector(".buttons");
 
   if (!rail || !track || !prevButton || !nextButton) return;
 
@@ -112,8 +113,13 @@ const initCreators = () => {
 
   const updateScrollState = () => {
     const maxScroll = rail.scrollWidth - rail.clientWidth;
-    prevButton.disabled = rail.scrollLeft <= 0;
-    nextButton.disabled = rail.scrollLeft >= maxScroll - 1;
+    const canScrollPrev = rail.scrollLeft > 0;
+    const canScrollNext = rail.scrollLeft < maxScroll - 1;
+    prevButton.disabled = !canScrollPrev;
+    nextButton.disabled = !canScrollNext;
+    if (buttons) {
+      buttons.hidden = !(canScrollPrev || canScrollNext);
+    }
   };
 
   const scrollByStep = (direction) => {

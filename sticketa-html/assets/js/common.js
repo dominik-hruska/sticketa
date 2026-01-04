@@ -130,6 +130,107 @@ const initDetailToggles = () => {
   });
 };
 
+const initQuantity = () => {
+  const wrappers = document.querySelectorAll("[data-quantity]");
+  if (!wrappers.length) return;
+
+  wrappers.forEach((wrapper) => {
+    const items = Array.from(wrapper.querySelectorAll("[data-quantity-item]"));
+    if (items.length) {
+      const setActive = (activeItem) => {
+        items.forEach((item) =>
+          item.classList.toggle("is-active", item === activeItem)
+        );
+      };
+
+      const defaultActive =
+        items.find((item) => item.classList.contains("is-active")) || items[0];
+      if (defaultActive) {
+        setActive(defaultActive);
+      }
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => setActive(item));
+      });
+    }
+
+    const customButton = wrapper.querySelector(
+      "[data-quantity-custom-button]"
+    );
+    const customContent = wrapper.querySelector(
+      "[data-quantity-custom-content]"
+    );
+    const customIcon = wrapper.querySelector("[data-quantity-custom-icon]");
+
+    if (!customButton || !customContent) return;
+
+    const setExpanded = (expanded) => {
+      customButton.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) {
+        customContent.removeAttribute("hidden");
+      } else {
+        customContent.setAttribute("hidden", "");
+      }
+      customIcon?.classList.toggle("is-collapsed", !expanded);
+    };
+
+    const initialExpanded = customButton.getAttribute("aria-expanded") === "true";
+    setExpanded(initialExpanded);
+
+    customButton.addEventListener("click", () => {
+      const nextExpanded = customButton.getAttribute("aria-expanded") !== "true";
+      setExpanded(nextExpanded);
+    });
+  });
+};
+
+const initUploadGuidelines = () => {
+  const wrappers = document.querySelectorAll("[data-guidelines]");
+  if (!wrappers.length) return;
+
+  wrappers.forEach((wrapper) => {
+    const button = wrapper.querySelector("[data-guidelines-button]");
+    const content = wrapper.querySelector("[data-guidelines-content]");
+    const icon = wrapper.querySelector("[data-guidelines-icon]");
+
+    if (!button || !content) return;
+
+    const setExpanded = (expanded) => {
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) {
+        content.removeAttribute("hidden");
+      } else {
+        content.setAttribute("hidden", "");
+      }
+      icon?.classList.toggle("is-collapsed", !expanded);
+    };
+
+    const initialExpanded = button.getAttribute("aria-expanded") === "true";
+    setExpanded(initialExpanded);
+
+    button.addEventListener("click", () => {
+      const nextExpanded = button.getAttribute("aria-expanded") !== "true";
+      setExpanded(nextExpanded);
+    });
+  });
+};
+
+const initBlockShapeLinks = () => {
+  const cards = document.querySelectorAll(".block-shape");
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    const link = card.querySelector("a[href]");
+    if (!link) return;
+
+    card.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target && target.closest && target.closest("a,button")) return;
+      window.location.href = link.getAttribute("href") || "#";
+    });
+  });
+};
+
 const initYear = () => {
   const yearNodes = document.querySelectorAll("[data-current-year]");
   if (!yearNodes.length) return;
@@ -144,5 +245,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initFaqs();
   initDetailToggles();
+  initQuantity();
+  initUploadGuidelines();
+  initBlockShapeLinks();
   initYear();
 });

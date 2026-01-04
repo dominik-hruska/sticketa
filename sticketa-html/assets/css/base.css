@@ -1250,6 +1250,16 @@ h6,
   flex-wrap: wrap;
   gap: 2rem;
 }
+@media (min-width: 64rem) {
+  .footer .top-level {
+    display: grid;
+    grid-template-columns: 1fr 22%;
+    align-items: start;
+  }
+  .footer .top-level .content {
+    max-width: 42.5rem;
+  }
+}
 .footer .top-level .content h5 {
   font-weight: 600;
 }
@@ -1313,7 +1323,8 @@ h6,
 }
 .footer .center-level .column ul li {
   font-weight: 600;
-  color: #090909;
+  color: #5c5c5c;
+  letter-spacing: 0.02em;
 }
 .footer .payments-level {
   display: flex;
@@ -1345,7 +1356,7 @@ h6,
   padding: 1rem 2rem;
   font-size: 1.25rem;
   font-weight: 700;
-  background: #ffffff;
+  background: transparent;
   color: #070707;
   width: fit-content;
   cursor: pointer;
@@ -1387,6 +1398,7 @@ h6,
   font-size: 1rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   height: 3rem;
 }
@@ -1397,4 +1409,25 @@ h6,
 .btn--detail .btn-icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+.btn--detail .btn-icon--svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e7e7e7;
+  transition: color 0.2s ease-in-out;
+}
+.btn--detail .btn-icon--svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.btn--detail:hover .btn-icon--svg,
+.btn--detail:focus-visible .btn-icon--svg {
+  color: #070707;
+}
+@media (min-width: 90rem) {
+  .btn--detail {
+    width: 100%;
+  }
 }
