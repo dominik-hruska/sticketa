@@ -18,6 +18,13 @@ export default defineNuxtConfig({
     ...fonts,
   },
 
+  nitro: {
+    prerender: {
+      crawlLinks: false,
+      routes: ["/", "/detail", "/stickers"],
+    },
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
