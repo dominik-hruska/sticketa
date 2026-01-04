@@ -8,7 +8,7 @@
             and make your mark
           </h3>
 
-          <div class="buttons">
+          <div class="buttons" v-show="canScrollPrev || canScrollNext">
             <button
               type="button"
               :disabled="!canScrollPrev"

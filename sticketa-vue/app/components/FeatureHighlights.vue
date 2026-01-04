@@ -2,7 +2,7 @@
   <div class="container">
     <div class="container-wrapper">
       <div v-for="feature in features" :key="feature.title" class="wrapper">
-        <img class="icon" :src="feature.icon" alt="" />
+        <span class="icon" v-html="feature.icon" aria-hidden="true" />
 
         <div class="content">
           <h6 class="mb-8">{{ feature.title }}</h6>
@@ -21,9 +21,9 @@
 </template>
 
 <script lang="ts" setup>
-import IconTruck from "~/assets/images/icons/truck.svg";
-import IconFlag from "~/assets/images/icons/flag.svg";
-import IconPencil from "~/assets/images/icons/pencil.svg";
+import IconTruck from "~/assets/images/icons/truck.svg?raw";
+import IconFlag from "~/assets/images/icons/flag.svg?raw";
+import IconPencil from "~/assets/images/icons/pencil.svg?raw";
 import IconArrowRight from "~/assets/images/icons/arrow-right.svg";
 
 const features = [
@@ -77,7 +77,14 @@ const features = [
     }
 
     .icon {
+      color: color(orange-200);
       padding: space(12);
+
+      :deep(svg) {
+        width: pxToRem(24);
+        height: pxToRem(24);
+        display: block;
+      }
     }
 
     .content {

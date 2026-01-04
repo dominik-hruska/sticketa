@@ -30,6 +30,15 @@ $colors: (
   "white": #ffffff,
 );
 
+// Gradients
+$gradient-black-100: linear-gradient(
+  159deg,
+  #e0dedd 0%,
+  #efefef 38%,
+  #e7e5e3 84%,
+  #e9ecec 100%
+);
+
 // Typography stacks
 $font-primary: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont,
   "Segoe UI", sans-serif;

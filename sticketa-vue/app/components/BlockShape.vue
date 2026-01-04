@@ -1,5 +1,5 @@
 <template>
-  <div class="wrapper">
+  <div class="wrapper" @click="handleCardClick">
     <div class="shape-wrapper">
       <div v-if="variant === 'all'" class="shape-grid">
         <div v-for="s in allShapes" :key="s" :class="['shape', 'mini', s]" />
@@ -16,7 +16,7 @@
 
       <div class="price">
         <p>{{ priceText }}</p>
-        <Button to="/detail" small>Detail</Button>
+        <Button :to="detailLink" small>Detail</Button>
       </div>
     </div>
   </div>
@@ -24,6 +24,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { useRouter } from "vue-router";
 import Button from "./Button.vue";
 import type { BlockShapeProps, ShapeVariant } from "~/types/components";
 
@@ -60,6 +61,15 @@ const allShapes: Exclude<ShapeVariant, "all">[] = [
 const title = computed(() => props.title);
 const description = computed(() => props.description);
 const priceText = computed(() => props.priceText);
+
+const detailLink = "/detail";
+const router = useRouter();
+
+const handleCardClick = (event: MouseEvent) => {
+  const target = event.target as HTMLElement | null;
+  if (target?.closest("a,button")) return;
+  router.push(detailLink);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -68,9 +78,17 @@ const priceText = computed(() => props.priceText);
   width: 100%;
   height: 100%;
   border-radius: space(24);
+  border: pxToRem(1) solid color(black-50);
   display: grid;
   grid-template-rows: 1fr auto;
   gap: space(16);
+  cursor: pointer;
+
+  &:hover {
+    :deep(.btn) {
+      box-shadow: none;
+    }
+  }
 
   .shape-wrapper {
     display: flex;
@@ -163,7 +181,7 @@ const priceText = computed(() => props.priceText);
     .price {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: space(12);
 

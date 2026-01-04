@@ -9,16 +9,17 @@
           :class="{
             'gallery-item--large': placeholder.size === 'large',
             'gallery-item--square': placeholder.size === 'square',
-          }">
-        </div>
+          }"></div>
       </div>
     </div>
 
     <section>
-      <div class="mb-24">
+      <Label class="mb-12" />
+
+      <div class="product mb-24">
         <h5>Stickers rounded</h5>
 
-        <p>
+        <p class="product-description">
           Tough vinyl stickers with smooth rounded corners that stay bright and
           stick to any surface
         </p>
@@ -36,13 +37,17 @@
               :key="option.label"
               detail
               :detail-icon-src="option.iconSrc"
+              :detail-icon-svg="option.iconSvg"
               :detail-icon-alt="option.iconAlt">
               {{ option.label }}
             </Button>
           </div>
         </div>
 
-        <!-- <div>quantity</div> -->
+        <div class="selection">
+          <p class="selection-title">Quantity</p>
+          <Quantity />
+        </div>
 
         <div class="lower-wrapper">
           <div class="wrapper-price">
@@ -50,11 +55,15 @@
             <p class="price">€80</p>
           </div>
 
-          <Button class="wrapper-btn" secondary>Upload Your Image</Button>
+          <Button class="wrapper-btn" secondary
+            ><span>Upload Your Image <img :src="uploadIcon" alt="" /> </span>
+          </Button>
 
           <p class="description">
             All selected options can be changed later in the editor.
           </p>
+
+          <UploadGuideliens />
         </div>
       </div>
     </section>
@@ -71,6 +80,13 @@ import vinylIcon from "~/assets/images/material/vinyl.png";
 import clearIcon from "~/assets/images/material/clear.png";
 import holographicIcon from "~/assets/images/material/holographic.png";
 import wallpaperIcon from "~/assets/images/material/wallpaper.png";
+import roundedShapeIcon from "~/assets/images/shapes/rounded.svg?raw";
+import squareShapeIcon from "~/assets/images/shapes/square.svg?raw";
+import circleShapeIcon from "~/assets/images/shapes/circle.svg?raw";
+import uploadIcon from "~/assets/images/icons/upload.svg";
+import Label from "./Label.vue";
+import UploadGuideliens from "./UploadGuideliens.vue";
+import Quantity from "./Quantity.vue";
 
 const galleryPlaceholders: ProductGalleryPlaceholder[] = [
   { size: "large" },
@@ -81,7 +97,20 @@ const galleryPlaceholders: ProductGalleryPlaceholder[] = [
 const selections: ProductSelectionGroup[] = [
   {
     title: "Select shape",
-    options: [{ label: "Rounded" }, { label: "Square" }, { label: "Circle" }],
+    options: [
+      {
+        label: "Rounded",
+        iconSvg: roundedShapeIcon,
+      },
+      {
+        label: "Square",
+        iconSvg: squareShapeIcon,
+      },
+      {
+        label: "Circle",
+        iconSvg: circleShapeIcon,
+      },
+    ],
   },
   {
     title: "Select out",
@@ -141,7 +170,7 @@ const selections: ProductSelectionGroup[] = [
 
       .gallery-item {
         flex: 0 0 pxToRem(220);
-        background: color(black-300);
+        background: color(black-100);
         border-radius: space(16);
         scroll-snap-align: start;
       }
@@ -182,8 +211,14 @@ const selections: ProductSelectionGroup[] = [
   }
 
   section {
-    h5 {
-      font-weight: $font-weight-bold;
+    .product {
+      h5 {
+        font-weight: $font-weight-bold;
+      }
+
+      .product-description {
+        color: color(black-400);
+      }
     }
 
     .selection-wrapper {
@@ -200,6 +235,10 @@ const selections: ProductSelectionGroup[] = [
           display: flex;
           flex-wrap: wrap;
           gap: space(8);
+
+          @include media-up(xxl) {
+            flex-wrap: nowrap;
+          }
         }
       }
 
@@ -224,12 +263,17 @@ const selections: ProductSelectionGroup[] = [
 
         .wrapper-btn {
           width: 100%;
+
+          span {
+            display: inline-flex;
+            gap: space(16);
+          }
         }
 
         .description {
           text-align: center;
           font-weight: $font-weight-semibold;
-          color: color(black-200);
+          color: color(black-300);
         }
       }
     }

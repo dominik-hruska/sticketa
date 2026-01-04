@@ -74,7 +74,7 @@ const guides: GuideLink[] = [
 
   .product {
     padding: space(32) space(24);
-    background: color(black-0);
+    background: $gradient-black-100;
     border-radius: space(24);
     border: pxToRem(2) solid color(black-50);
     display: flex;
@@ -142,7 +142,7 @@ const guides: GuideLink[] = [
 
   .guide {
     padding: space(32) space(24);
-    background: color(black-0);
+    background: $gradient-black-100;
     border-radius: space(24);
     border: pxToRem(2) solid color(black-50);
     text-align: center;

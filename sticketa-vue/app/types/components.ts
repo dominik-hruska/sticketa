@@ -7,6 +7,7 @@ export type ButtonProps = {
   small?: boolean;
   detail?: boolean;
   detailIconSrc?: string;
+  detailIconSvg?: string;
   detailIconAlt?: string;
 };
 
@@ -52,6 +53,7 @@ export type BlockShapeProps = {
 export type ProductSelectionOption = {
   label: string;
   iconSrc?: string;
+  iconSvg?: string;
   iconAlt?: string;
 };
 

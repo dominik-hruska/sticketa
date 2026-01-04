@@ -1,7 +1,12 @@
 <template>
   <NuxtLink v-if="isLink" :to="props.to" :class="buttonClasses">
+    <span
+      v-if="useDetailSvg"
+      class="btn-icon btn-icon--svg"
+      v-html="props.detailIconSvg"
+      aria-hidden="true" />
     <img
-      v-if="showDetailIcon"
+      v-else-if="showDetailIcon"
       :src="props.detailIconSrc"
       :alt="props.detailIconAlt"
       class="btn-icon"
@@ -12,8 +17,13 @@
     </span>
   </NuxtLink>
   <button v-else :type="props.type" :class="buttonClasses">
+    <span
+      v-if="useDetailSvg"
+      class="btn-icon btn-icon--svg"
+      v-html="props.detailIconSvg"
+      aria-hidden="true" />
     <img
-      v-if="showDetailIcon"
+      v-else-if="showDetailIcon"
       :src="props.detailIconSrc"
       :alt="props.detailIconAlt"
       class="btn-icon"
@@ -39,7 +49,12 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 
 const isLink = computed(() => props.to !== undefined);
 const showDetailIcon = computed(
-  () => props.detail && Boolean(props.detailIconSrc)
+  () =>
+    props.detail &&
+    (Boolean(props.detailIconSrc) || Boolean(props.detailIconSvg))
+);
+const useDetailSvg = computed(
+  () => props.detail && Boolean(props.detailIconSvg)
 );
 const buttonClasses = computed(() => {
   if (props.detail) {
@@ -59,9 +74,10 @@ const buttonClasses = computed(() => {
   border: pxToRem(2) solid color(black-800);
   border-radius: space(48);
   padding: space(16) space(32);
+  font-family: $font-body;
   font-size: pxToRem(20);
   font-weight: $font-weight-bold;
-  background: color(white);
+  background: transparent;
   color: color(black-800);
   width: fit-content;
   cursor: pointer;
@@ -90,17 +106,40 @@ const buttonClasses = computed(() => {
     font-size: space(16);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: space(8);
     height: space(48);
+
+    @include media-up(xxl) {
+      width: 100%;
+    }
 
     &:hover,
     &:focus-visible {
       border-color: color(black-800);
+
+      .btn-icon--svg {
+        color: color(black-800);
+      }
     }
 
     .btn-icon {
       width: pxToRem(24);
       height: pxToRem(24);
+    }
+
+    .btn-icon--svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: color(black-50);
+      transition: color 0.2s ease-in-out;
+
+      svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
     }
   }
 }

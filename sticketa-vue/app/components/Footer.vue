@@ -10,7 +10,7 @@
           </p>
         </div>
 
-        <Button class="btn">Go editor</Button>
+        <Button class="btn" small>Go editor</Button>
       </div>
 
       <hr />
@@ -100,7 +100,17 @@ const currentYear = new Date().getFullYear();
     flex-wrap: wrap;
     gap: space(32);
 
+    @include media-up(lg) {
+      display: grid;
+      grid-template-columns: 1fr 22%;
+      align-items: start;
+    }
+
     .content {
+      @include media-up(lg) {
+        max-width: pxToRem(680);
+      }
+
       h5 {
         font-weight: $font-weight-semibold;
       }
@@ -170,7 +180,8 @@ const currentYear = new Date().getFullYear();
 
         li {
           font-weight: $font-weight-semibold;
-          color: color(black-700);
+          color: color(black-300);
+          letter-spacing: 0.02em;
         }
       }
     }
