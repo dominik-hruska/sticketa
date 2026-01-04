@@ -1,3 +1,4 @@
 [build]
-  command = "yarn --cwd sticketa-vue build && rm -rf dist && mkdir -p dist/html && cp -R sticketa-vue/dist/* dist/ && cp -R sticketa-html/* dist/html/"
+  base = "."
+  command = "yarn --cwd sticketa-vue generate && rm -rf dist && mkdir -p dist/html && cp -R sticketa-vue/.output/public/. dist/ && cp -R sticketa-html/* dist/html/"
   publish = "dist"
