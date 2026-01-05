@@ -134,33 +134,194 @@ const initQuantity = () => {
   const wrappers = document.querySelectorAll("[data-quantity]");
   if (!wrappers.length) return;
 
+  const MAX_ONLINE_QUANTITY = 100000;
+  const MAX_CUSTOM_DIGITS = 6;
+  const EMPTY_DISPLAY = "--";
+
+  const parseNumber = (value) => {
+    const parsed = Number.parseFloat(String(value).replace(/[^0-9.]/g, ""));
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+
+  const formatCurrency = (value) => {
+    const rounded = Math.round(value * 100) / 100;
+    const formatted = Number.isInteger(rounded)
+      ? String(rounded)
+      : rounded.toFixed(2);
+    return `€${formatted}`;
+  };
+
+  const sanitizeDigits = (value) =>
+    String(value).replace(/\D/g, "").slice(0, MAX_CUSTOM_DIGITS);
+
   wrappers.forEach((wrapper) => {
     const items = Array.from(wrapper.querySelectorAll("[data-quantity-item]"));
-    if (items.length) {
-      const setActive = (activeItem) => {
-        items.forEach((item) =>
-          item.classList.toggle("is-active", item === activeItem)
-        );
-      };
+    const customButton = wrapper.querySelector("[data-quantity-custom-button]");
+    const customContent = wrapper.querySelector("[data-quantity-custom-content]");
+    const customIcon = wrapper.querySelector("[data-quantity-custom-icon]");
+    const customRow = wrapper.querySelector("[data-quantity-custom-row]");
+    const customInput = wrapper.querySelector("[data-quantity-custom-input]");
+    const customPrice = wrapper.querySelector("[data-quantity-custom-price]");
+    const customUnit = wrapper.querySelector("[data-quantity-custom-unit]");
+    const customSale = wrapper.querySelector("[data-quantity-custom-sale]");
+    const notice = wrapper
+      .closest(".selection")
+      ?.querySelector("[data-quantity-notice]");
 
+    const tiers = items.map((item) => {
+      const quantityText =
+        item.querySelector(".quantity-item")?.textContent || "";
+      const priceText = item.querySelector(".price-item")?.textContent || "";
+      const unitText = item.querySelector(".unit-item")?.textContent || "";
+      const saleText = item.querySelector(".sale-item")?.textContent || "";
+      const quantityRaw = Number.parseFloat(
+        quantityText.replace(/[^0-9.]/g, "")
+      );
+      const quantityValue = Number.isFinite(quantityRaw) ? quantityRaw : null;
+      const unitValue = parseNumber(unitText);
+      const priceValue = parseNumber(priceText);
+      let resolvedUnitValue = unitValue;
+
+      if (
+        resolvedUnitValue === null &&
+        priceValue !== null &&
+        quantityValue !== null &&
+        quantityValue !== 0
+      ) {
+        resolvedUnitValue = priceValue / quantityValue;
+      }
+
+      return {
+        quantityValue,
+        unitValue: resolvedUnitValue,
+        sale: saleText.trim(),
+      };
+    });
+
+    const findTierForQuantity = (qty) => {
+      let selected = tiers.find((tier) => tier.quantityValue !== null) || null;
+      if (!selected) return null;
+
+      for (const tier of tiers) {
+        if (tier.quantityValue !== null && tier.quantityValue <= qty) {
+          selected = tier;
+        }
+      }
+
+      return selected;
+    };
+
+    const setActivePreset = (activeItem) => {
+      items.forEach((item) =>
+        item.classList.toggle("is-active", item === activeItem)
+      );
+    };
+
+    const clearActivePresets = () => {
+      items.forEach((item) => item.classList.remove("is-active"));
+    };
+
+    if (items.length) {
       const defaultActive =
         items.find((item) => item.classList.contains("is-active")) || items[0];
       if (defaultActive) {
-        setActive(defaultActive);
+        setActivePreset(defaultActive);
       }
 
       items.forEach((item) => {
-        item.addEventListener("click", () => setActive(item));
+        item.addEventListener("click", () => {
+          setActivePreset(item);
+          if (customRow) {
+            customRow.classList.remove("is-active");
+          }
+        });
       });
     }
 
-    const customButton = wrapper.querySelector(
-      "[data-quantity-custom-button]"
-    );
-    const customContent = wrapper.querySelector(
-      "[data-quantity-custom-content]"
-    );
-    const customIcon = wrapper.querySelector("[data-quantity-custom-icon]");
+    const setCustomActive = (isActive) => {
+      if (!customRow) return;
+      customRow.classList.toggle("is-active", isActive);
+      if (isActive) {
+        clearActivePresets();
+      }
+    };
+
+    const setNoticeVisible = (visible) => {
+      if (!notice) return;
+      if (visible) {
+        notice.removeAttribute("hidden");
+      } else {
+        notice.setAttribute("hidden", "");
+      }
+    };
+
+    const setCustomDisplay = (display) => {
+      if (customPrice) customPrice.textContent = display.price;
+      if (customUnit) customUnit.textContent = display.unit;
+      if (customSale) customSale.textContent = display.sale;
+    };
+
+    const getCustomQuantityValue = () => {
+      if (!customInput) return null;
+      const rawValue = customInput.value;
+      if (!rawValue) return null;
+      const parsed = Number.parseInt(rawValue, 10);
+      if (!Number.isFinite(parsed) || parsed <= 0) return null;
+      return Math.floor(parsed);
+    };
+
+    const updateCustomDisplay = () => {
+      const qty = getCustomQuantityValue();
+      const overMax = qty !== null && qty > MAX_ONLINE_QUANTITY;
+
+      if (qty === null || overMax) {
+        setCustomDisplay({
+          price: EMPTY_DISPLAY,
+          unit: EMPTY_DISPLAY,
+          sale: EMPTY_DISPLAY,
+        });
+        setNoticeVisible(overMax);
+        return;
+      }
+
+      const tier = findTierForQuantity(qty);
+      if (!tier || tier.unitValue === null) {
+        setCustomDisplay({
+          price: EMPTY_DISPLAY,
+          unit: EMPTY_DISPLAY,
+          sale: EMPTY_DISPLAY,
+        });
+        setNoticeVisible(false);
+        return;
+      }
+
+      setCustomDisplay({
+        price: formatCurrency(qty * tier.unitValue),
+        unit: `€${tier.unitValue.toFixed(2)}/unit`,
+        sale: tier.sale || EMPTY_DISPLAY,
+      });
+      setNoticeVisible(false);
+    };
+
+    if (customRow) {
+      customRow.addEventListener("click", () => {
+        setCustomActive(true);
+        customInput?.focus();
+      });
+      customRow.addEventListener("focusin", () => setCustomActive(true));
+    }
+
+    if (customInput) {
+      customInput.addEventListener("input", () => {
+        const digitsOnly = sanitizeDigits(customInput.value);
+        if (digitsOnly !== customInput.value) {
+          customInput.value = digitsOnly;
+        }
+        updateCustomDisplay();
+      });
+    }
+
+    updateCustomDisplay();
 
     if (!customButton || !customContent) return;
 

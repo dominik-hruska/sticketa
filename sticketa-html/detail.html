@@ -311,12 +311,36 @@
                       <div
                         class="custom-quantity"
                         data-quantity-custom-content
+                        data-quantity-custom-row
                         hidden>
-                        <span>0</span>
-                        <span>--</span>
+                        <input
+                          class="quantity-input"
+                          type="text"
+                          maxlength="6"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          placeholder="0"
+                          aria-label="Custom quantity"
+                          data-quantity-custom-input />
+                        <span class="price-item" data-quantity-custom-price
+                          >--</span
+                        >
+                        <span class="unit-item" data-quantity-custom-unit
+                          >--</span
+                        >
+                        <span class="sale-item" data-quantity-custom-sale
+                          >--</span
+                        >
                       </div>
                     </div>
                   </div>
+                  <p class="notification" data-quantity-notice hidden>
+                    The max online order is 100,000. For larger projects you can
+                    send an email to
+                    <a href="mailto:sticketa@sticketa.com"
+                      >sticketa@sticketa.com</a
+                    >.
+                  </p>
                 </div>
 
                 <div class="lower-wrapper">

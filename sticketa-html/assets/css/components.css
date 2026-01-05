@@ -564,6 +564,22 @@
   border-radius: 1.5rem;
   overflow: hidden;
 }
+.quantity .price-item {
+  font-weight: 600;
+}
+.quantity .unit-item {
+  color: #5c5c5c;
+  font-size: 0.875rem;
+}
+.quantity .sale-item {
+  font-size: 0.75rem;
+  background: #ecfdf3;
+  border-radius: 1.5rem;
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  color: #027a48;
+  font-weight: 500;
+}
 .quantity .wrapper-quantity {
   border-bottom: 0.0625rem solid #e7e7e7;
   padding: 0.5rem 1rem;
@@ -583,8 +599,7 @@
 .quantity .wrapper-quantity.is-active {
   background: #cff7d3;
 }
-.quantity .wrapper-quantity .quantity-item,
-.quantity .wrapper-quantity .price-item {
+.quantity .wrapper-quantity .quantity-item {
   font-weight: 600;
 }
 .quantity .wrapper-quantity .quantity-item {
@@ -605,21 +620,8 @@
   opacity: 1;
   visibility: visible;
 }
-.quantity .wrapper-quantity .unit-item {
-  color: #5c5c5c;
-  font-size: 0.875rem;
-}
-.quantity .wrapper-quantity .sale-item {
-  font-size: 0.75rem;
-  background: #ecfdf3;
-  border-radius: 1.5rem;
-  display: inline-flex;
-  padding: 0.25rem 0.5rem;
-  color: #027a48;
-  font-weight: 500;
-}
 .quantity .wrapper-custom-quantity .title {
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -637,9 +639,55 @@
 .quantity .wrapper-custom-quantity .title .icon.is-collapsed {
   transform: rotate(180deg);
 }
+@media (min-width: 80rem) {
+  .quantity .wrapper-custom-quantity .title {
+    padding: 0.5rem 1.5rem;
+  }
+}
 .quantity .wrapper-custom-quantity .custom-quantity {
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1rem;
   border-top: 0.0625rem solid #e7e7e7;
+  display: grid;
+  grid-template-columns: minmax(4.375rem, 1fr) minmax(3.125rem, 1fr) minmax(5rem, 1fr) auto;
+  align-items: center;
+  cursor: pointer;
+}
+@media (min-width: 80rem) {
+  .quantity .wrapper-custom-quantity .custom-quantity {
+    padding: 0.5rem 1.5rem;
+  }
+}
+.quantity .wrapper-custom-quantity .custom-quantity.is-active {
+  background: #cff7d3;
+}
+.quantity .wrapper-custom-quantity .custom-quantity[hidden] {
+  display: none;
+}
+.quantity .wrapper-custom-quantity .custom-quantity .quantity-input {
+  width: 80%;
+  border: 0.0625rem solid #e7e7e7;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: text;
+}
+.quantity .wrapper-custom-quantity .custom-quantity .quantity-input::placeholder {
+  color: #5c5c5c;
+}
+.notification {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: #5c5c5c;
+}
+.notification a {
+  color: inherit;
+  text-decoration: underline;
+}
+.notification a:hover {
+  text-decoration: none;
 }
 .upload-guidelines .wrapper {
   padding: 1rem;
