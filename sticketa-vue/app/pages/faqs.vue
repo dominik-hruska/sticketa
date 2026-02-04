@@ -70,6 +70,10 @@ const isOpen = (index: number) => openIndexes.value.includes(index);
   text-align: center;
   margin-bottom: space(64);
 
+  h1 {
+    font-weight: $font-weight-bold;
+  }
+
   p {
     font-size: pxToRem(20);
     color: color(black-300);

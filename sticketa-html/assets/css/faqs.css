@@ -6,6 +6,10 @@
   margin-bottom: 4rem;
 }
 
+.intro h1 {
+  font-weight: 700;
+}
+
 .intro p {
   font-size: 1.25rem;
   color: #5c5c5c;

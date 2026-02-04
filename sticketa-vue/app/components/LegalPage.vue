@@ -1,8 +1,8 @@
 <template>
-  <section class="legal pt-32">
+  <section class="legal-page pt-32 pb-120">
     <div class="container">
-      <header class="intro">
-        <h1>{{ title }}</h1>
+      <header class="intro mb-48">
+        <h1 class="mb-16">{{ title }}</h1>
         <p class="lead">{{ lead }}</p>
       </header>
 
@@ -15,7 +15,7 @@
             v-for="(block, blockIndex) in section.blocks"
             :key="blockIndex"
             class="block">
-            <h3>{{ block.title }}</h3>
+            <h4>{{ block.title }}</h4>
             <p
               v-for="(paragraph, paragraphIndex) in block.paragraphs"
               :key="paragraphIndex">
@@ -35,34 +35,25 @@ defineProps<LegalPageProps>();
 </script>
 
 <style lang="scss" scoped>
-.legal {
-  padding-block: space(96);
-
-  @include media-up(lg) {
-    padding-block: space(120);
-  }
-
+.legal-page {
   .intro {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
     text-align: center;
-    max-width: pxToRem(720);
-    margin: 0 auto space(64);
 
     h1 {
       font-weight: $font-weight-bold;
-      margin-bottom: space(16);
     }
 
     .lead {
-      margin: 0;
+      font-size: pxToRem(20);
       color: color(black-300);
-      font-size: pxToRem(16);
-      line-height: 1.6;
+      max-width: pxToRem(800);
     }
   }
 
   .content {
-    max-width: pxToRem(760);
-    margin: 0 auto;
     display: grid;
     gap: space(32);
 
@@ -76,13 +67,12 @@ defineProps<LegalPageProps>();
     display: grid;
     gap: space(16);
 
-    h3 {
+    h4 {
       margin: 0;
       font-weight: $font-weight-semibold;
     }
 
     p {
-      margin: 0;
       color: color(black-300);
       line-height: 1.7;
     }
