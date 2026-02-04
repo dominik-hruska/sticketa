@@ -1,5 +1,5 @@
 <template>
-  <div class="stack">
+  <div class="stack pt-32">
     <HeroSection />
 
     <ProductsNav />

@@ -11,6 +11,15 @@ const fontsConfig: Partial<ModuleOptions> = {
       styles: ["normal", "italic"],
       fallbacks: ["system-ui", "sans-serif"],
     },
+    {
+      global: false,
+      provider: "google",
+      name: "Cherry Bomb One",
+      subsets: ["latin"],
+      weights: [400],
+      styles: ["normal"],
+      fallbacks: ["cursive"],
+    },
   ],
 };
 

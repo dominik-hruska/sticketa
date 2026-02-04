@@ -65,3 +65,18 @@ export type ProductSelectionGroup = {
 export type ProductGalleryPlaceholder = {
   size: "large" | "square";
 };
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type FaqItemProps = {
+  item: FaqItem;
+  index: number;
+  open: boolean;
+};
+
+export type FaqItemEmits = {
+  (event: "toggle", index: number): void;
+};

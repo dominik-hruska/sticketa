@@ -797,25 +797,25 @@
   text-decoration: none;
 }
 
-.stickers-page .hero {
+.hero {
   text-align: center;
 }
-.stickers-page .hero h2 {
+.hero h2 {
   font-weight: 700;
 }
-.stickers-page .hero h2 span {
+.hero h2 span {
   color: #ff5500;
 }
-.stickers-page .hero .description {
+.hero .description {
   font-size: 1.25rem;
   color: #5c5c5c;
 }
-.stickers-page .wrapper-grid {
+.wrapper-grid.container {
   display: grid;
   gap: 1.5rem;
 }
 @media (min-width: 48rem) {
-  .stickers-page .wrapper-grid {
+  .wrapper-grid.container {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }

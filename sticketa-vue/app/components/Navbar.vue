@@ -9,11 +9,11 @@
           <div class="nav-wrapper">
             <NuxtLink to="/" class="logo logo--mobile">
               <img
-                src="./../assets/images/logo-mobile.png"
+                src="./../assets/images/logo-mobile.svg"
                 alt="Sticketa home" />
             </NuxtLink>
             <NuxtLink to="/" class="logo logo--desktop">
-              <img src="./../assets/images/logo.png" alt="Sticketa home" />
+              <img src="./../assets/images/logo.svg" alt="Sticketa home" />
             </NuxtLink>
 
             <ul class="nav-links">
@@ -173,7 +173,6 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .navbar {
   border-bottom: pxToRem(1) solid color(black-50);
-  margin-bottom: space(32);
 
   nav {
     padding: space(16) 0;
@@ -298,7 +297,9 @@ onBeforeUnmount(() => {
           height: pxToRem(2);
           background: currentColor;
           border-radius: pxToRem(2);
-          transition: transform 0.2s ease, opacity 0.2s ease;
+          transition:
+            transform 0.2s ease,
+            opacity 0.2s ease;
           transform-origin: center;
         }
       }

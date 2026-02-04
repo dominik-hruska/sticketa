@@ -1,5 +1,5 @@
 <template>
-  <div class="stack">
+  <div class="stack pt-32">
     <div class="hero container">
       <h2 class="mb-16">
         <span>Custom stickers</span><br />

@@ -2,3 +2,8 @@
   base = "."
   command = "yarn --cwd sticketa-vue install --frozen-lockfile && yarn --cwd sticketa-vue generate && rm -rf dist && mkdir -p dist/html && cp -R sticketa-vue/dist/. dist/ && cp -R sticketa-html/* dist/html/"
   publish = "dist"
+
+[[redirects]]
+  from = "/html/*"
+  to = "/html/404.html"
+  status = 404

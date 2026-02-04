@@ -17,7 +17,7 @@
 
       <div class="center-level">
         <div class="logo-wrapper">
-          <img class="logo" src="./../assets/images/logo.png" />
+          <img class="logo" src="./../assets/images/logo.svg" />
           <div class="contacts">
             <a href="">info@sticketa.com</a>
             <a href="">+420 777 876 522</a>
@@ -30,7 +30,7 @@
             <li>About stickers</li>
             <li>About labels</li>
             <li>Video tutorials</li>
-            <li>FAQ</li>
+            <li><NuxtLink to="/faqs">FAQ</NuxtLink></li>
           </ul>
         </div>
         <div class="column">
@@ -38,8 +38,10 @@
           <ul>
             <li>Shipping & payment</li>
             <li>Delivery time</li>
-            <li>Terms & conditions</li>
-            <li>Privacy policy</li>
+            <li>
+              <NuxtLink to="/terms-and-conditions">Terms & conditions</NuxtLink>
+            </li>
+            <li><NuxtLink to="/privacy-policy">Privacy policy</NuxtLink></li>
             <li>Return & refund policy</li>
           </ul>
         </div>
@@ -49,7 +51,7 @@
             <li>About stickers</li>
             <li>About labels</li>
             <li>Video tutorials</li>
-            <li>FAQ</li>
+            <li><NuxtLink to="/faqs">FAQ</NuxtLink></li>
           </ul>
         </div>
       </div>
