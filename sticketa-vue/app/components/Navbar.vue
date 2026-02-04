@@ -23,7 +23,13 @@
           </div>
 
           <div class="nav-actions">
-            <button class="icon-btn" type="button" aria-label="Account">
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="Account"
+              aria-haspopup="dialog"
+              :aria-expanded="isLoginOpen ? 'true' : 'false'"
+              @click="openLogin">
               <img src="./../assets/images/icons/user.svg" alt="User account" />
             </button>
             <button class="icon-btn" type="button" aria-label="Cart">
@@ -77,15 +83,19 @@
         </aside>
       </nav>
     </div>
+
+    <AuthModal :open="isLoginOpen" @close="closeLogin" />
   </div>
 </template>
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import AuthModal from "~/components/AuthModal.vue";
 
 const isClient = import.meta.client;
 const BREAKPOINT_MD = "48rem";
 
 const isMenuOpen = ref(false);
+const isLoginOpen = ref(false);
 const navbarEl = ref<HTMLElement | null>(null);
 const menuToggleEl = ref<HTMLButtonElement | null>(null);
 const navbarHeight = ref(0);
@@ -127,6 +137,15 @@ const toggleMenu = () => {
 };
 
 const closeMenu = (returnFocus = false) => setMenuOpen(false, returnFocus);
+
+const openLogin = () => {
+  isLoginOpen.value = true;
+  closeMenu();
+};
+
+const closeLogin = () => {
+  isLoginOpen.value = false;
+};
 
 const handleMediaChange = (event: MediaQueryList | MediaQueryListEvent) => {
   const { matches } = event;

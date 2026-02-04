@@ -1,45 +1,45 @@
 @media (min-width: 64rem) {
-  .faqs-section {
+  .faqs-wrapper {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
   }
 }
-.faqs-section h3 {
+.faqs-wrapper h3 {
   font-weight: 600;
   flex: 1;
   max-width: 18.75rem;
 }
 @media (min-width: 64rem) {
-  .faqs-section .faqs {
+  .faqs-wrapper .faqs {
     max-width: 55%;
     width: 100%;
     flex-shrink: 0;
   }
 }
-.faqs-section .faqs .faq {
+.faqs-wrapper .faqs .faq {
   border-bottom: 0.0625rem solid #e7e7e7;
   padding: 1.5rem 0;
 }
-.faqs-section .faqs .faq.open .question {
+.faqs-wrapper .faqs .faq.open .question {
   margin-bottom: 1.5rem;
 }
-.faqs-section .faqs .faq.open .question .toggle {
+.faqs-wrapper .faqs .faq.open .question .toggle {
   background: #090909;
 }
-.faqs-section .faqs .faq.open .question .toggle::before {
+.faqs-wrapper .faqs .faq.open .question .toggle::before {
   transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
   background: #ffffff;
 }
-.faqs-section .faqs .faq.open .question .toggle::after {
+.faqs-wrapper .faqs .faq.open .question .toggle::after {
   background: #ffffff;
 }
-.faqs-section .faqs .faq.open .answer {
+.faqs-wrapper .faqs .faq.open .answer {
   opacity: 1;
   transform: translateY(0);
   max-height: 25rem;
 }
-.faqs-section .faqs .faq .question {
+.faqs-wrapper .faqs .faq .question {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -58,28 +58,28 @@
   transition: background 0.2s ease, color 0.2s ease, margin 0.25s ease;
 }
 @supports selector(:focus-visible) {
-  .faqs-section .faqs .faq .question:focus-visible {
+  .faqs-wrapper .faqs .faq .question:focus-visible {
     outline: 0.125rem solid #ff5500;
     outline-offset: 0.125rem;
   }
-  .faqs-section .faqs .faq .question:focus:not(:focus-visible) {
+  .faqs-wrapper .faqs .faq .question:focus:not(:focus-visible) {
     outline: none;
     outline-offset: 0;
   }
 }
 @supports not selector(:focus-visible) {
-  .faqs-section .faqs .faq .question:focus {
+  .faqs-wrapper .faqs .faq .question:focus {
     outline: 0.125rem solid #ff5500;
     outline-offset: 0.125rem;
   }
 }
-.faqs-section .faqs .faq .question:hover .toggle, .faqs-section .faqs .faq .question:focus-visible .toggle {
+.faqs-wrapper .faqs .faq .question:hover .toggle, .faqs-wrapper .faqs .faq .question:focus-visible .toggle {
   background: #0c0c0c;
 }
-.faqs-section .faqs .faq .question:hover .toggle::before, .faqs-section .faqs .faq .question:hover .toggle::after, .faqs-section .faqs .faq .question:focus-visible .toggle::before, .faqs-section .faqs .faq .question:focus-visible .toggle::after {
+.faqs-wrapper .faqs .faq .question:hover .toggle::before, .faqs-wrapper .faqs .faq .question:hover .toggle::after, .faqs-wrapper .faqs .faq .question:focus-visible .toggle::before, .faqs-wrapper .faqs .faq .question:focus-visible .toggle::after {
   background: #ffffff;
 }
-.faqs-section .faqs .faq .question .toggle {
+.faqs-wrapper .faqs .faq .question .toggle {
   position: relative;
   width: 1.5rem;
   height: 1.5rem;
@@ -90,27 +90,27 @@
   justify-content: center;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-.faqs-section .faqs .faq .question .toggle::before, .faqs-section .faqs .faq .question .toggle::after {
+.faqs-wrapper .faqs .faq .question .toggle::before, .faqs-wrapper .faqs .faq .question .toggle::after {
   content: "";
   position: absolute;
   background: #090909;
   transition: transform 0.2s ease, background 0.2s ease;
 }
-.faqs-section .faqs .faq .question .toggle::after {
+.faqs-wrapper .faqs .faq .question .toggle::after {
   width: 0.625rem;
   height: 0.125rem;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
-.faqs-section .faqs .faq .question .toggle::before {
+.faqs-wrapper .faqs .faq .question .toggle::before {
   width: 0.625rem;
   height: 0.125rem;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(90deg);
 }
-.faqs-section .faqs .faq .answer {
+.faqs-wrapper .faqs .faq .answer {
   color: #3d3d3d;
   font-size: 1rem;
   line-height: 1.6;
@@ -819,3 +819,4 @@
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+

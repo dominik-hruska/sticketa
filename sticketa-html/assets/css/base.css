@@ -1353,6 +1353,7 @@ h6,
   border: 0.125rem solid #070707;
   border-radius: 3rem;
   padding: 1rem 2rem;
+  font-family: inherit;
   font-size: 1.25rem;
   font-weight: 700;
   background: transparent;

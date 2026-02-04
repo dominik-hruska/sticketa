@@ -5,6 +5,7 @@ const initNavbar = () => {
   const menuToggle = nav.querySelector(".menu-toggle");
   const drawer = nav.querySelector(".mobile-drawer");
   const backdrop = nav.querySelector(".mobile-backdrop");
+  const accountButton = nav.querySelector("[data-auth-open]");
   const mobileLinks = nav.querySelectorAll(".mobile-links a");
   const docEl = document.documentElement;
   const BREAKPOINT_MD = "48rem";
@@ -60,6 +61,7 @@ const initNavbar = () => {
   };
 
   menuToggle.addEventListener("click", toggleMenu);
+  accountButton?.addEventListener("click", () => closeMenu());
   backdrop?.addEventListener("click", () => closeMenu(true));
   mobileLinks.forEach((link) =>
     link.addEventListener("click", () => closeMenu(false))
@@ -376,6 +378,135 @@ const initUploadGuidelines = () => {
   });
 };
 
+const initAuthModal = () => {
+  const modal = document.querySelector("[data-auth-modal]");
+  if (!modal) return;
+
+  const openButton = document.querySelector("[data-auth-open]");
+  const closeButtons = modal.querySelectorAll("[data-auth-close]");
+  const auth = modal.querySelector("[data-auth]");
+  const form = modal.querySelector("[data-auth-form]");
+  const title = modal.querySelector("[data-auth-title]");
+  const sent = modal.querySelector("[data-auth-sent]");
+  const sentTitle = modal.querySelector("[data-auth-sent-title]");
+  const panel = modal.querySelector(".panel");
+  const backLink = modal.querySelector("[data-auth-toggle=\"login\"]");
+  const extra = modal.querySelector("[data-auth-extra]");
+  const toggles = modal.querySelectorAll("[data-auth-toggle]");
+  const views = modal.querySelectorAll("[data-auth-view]");
+  const footerLogin = modal.querySelector("[data-auth-footer=\"login\"]");
+  const footerSignup = modal.querySelector("[data-auth-footer=\"signup\"]");
+
+  if (
+    !auth ||
+    !form ||
+    !title ||
+    !sent ||
+    !sentTitle ||
+    !panel ||
+    !backLink ||
+    !extra
+  ) {
+    return;
+  }
+
+  const titleMap = {
+    login: "Log In",
+    signup: "Create your account",
+    forgot: "Forgot Your Password?",
+  };
+
+  let mode = "login";
+  let isOpen = false;
+
+  const scrollToTopIfMobile = () => {
+    if (window.matchMedia("(min-width: 48rem)").matches) return;
+    panel.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const setMode = (nextMode) => {
+    mode = nextMode;
+    auth.dataset.authMode = nextMode;
+
+    if (nextMode === "forgot-sent") {
+      title.hidden = true;
+      title.removeAttribute("id");
+      sentTitle.setAttribute("id", "auth-modal-title");
+      sent.hidden = false;
+      form.hidden = true;
+    } else {
+      title.hidden = false;
+      title.textContent = titleMap[nextMode] || "Log In";
+      title.setAttribute("id", "auth-modal-title");
+      sentTitle.removeAttribute("id");
+      sent.hidden = true;
+      form.hidden = false;
+    }
+
+    views.forEach((view) => {
+      view.hidden = view.dataset.authView !== nextMode;
+    });
+
+    backLink.hidden = nextMode !== "forgot";
+    extra.hidden = nextMode === "forgot" || nextMode === "forgot-sent";
+    if (footerLogin) footerLogin.hidden = nextMode !== "login";
+    if (footerSignup) footerSignup.hidden = nextMode !== "signup";
+
+    scrollToTopIfMobile();
+  };
+
+  const openModal = () => {
+    if (isOpen) return;
+    isOpen = true;
+    setMode("login");
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    modal.classList.add("is-open");
+    openButton?.setAttribute("aria-expanded", "true");
+  };
+
+  const closeModal = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    openButton?.setAttribute("aria-expanded", "false");
+
+    window.setTimeout(() => {
+      if (!isOpen) modal.hidden = true;
+    }, 200);
+  };
+
+  openButton?.addEventListener("click", openModal);
+  closeButtons.forEach((button) => button.addEventListener("click", closeModal));
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const nextMode = toggle.dataset.authToggle;
+      if (nextMode) setMode(nextMode);
+    });
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (mode === "forgot") {
+      setMode("forgot-sent");
+    }
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (!isOpen) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+    }
+  });
+};
+
 const initBlockShapeLinks = () => {
   const cards = document.querySelectorAll(".block-shape");
   if (!cards.length) return;
@@ -408,6 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initDetailToggles();
   initQuantity();
   initUploadGuidelines();
+  initAuthModal();
   initBlockShapeLinks();
   initYear();
 });

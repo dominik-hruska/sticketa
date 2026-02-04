@@ -10,6 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -34,7 +35,7 @@
               </div>
 
               <div class="nav-actions">
-                <button class="icon-btn" type="button" aria-label="Account">
+                <button class="icon-btn" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="auth-modal" data-auth-open>
                   <img src="assets/images/icons/user.svg" alt="User account" />
                 </button>
                 <button class="icon-btn" type="button" aria-label="Cart">
@@ -72,6 +73,211 @@
           </nav>
         </div>
       </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                      and
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create account
+                </button>
+              </div>
+            </form>
+
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
+              </button>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <main class="app-content">
         <div class="stack pt-32">

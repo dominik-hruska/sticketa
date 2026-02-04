@@ -80,3 +80,45 @@ export type FaqItemProps = {
 export type FaqItemEmits = {
   (event: "toggle", index: number): void;
 };
+
+export type ModalProps = {
+  open: boolean;
+  labelledBy?: string;
+};
+
+export type ModalEmits = {
+  (event: "close"): void;
+};
+
+export type AuthModalProps = {
+  open: boolean;
+};
+
+export type AuthModalEmits = {
+  (event: "close"): void;
+};
+
+export type AtomTextInputProps = {
+  modelValue?: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+  name?: string;
+  autocomplete?: string;
+  id?: string;
+};
+
+export type AtomTextInputEmits = {
+  (event: "update:modelValue", value: string): void;
+};
+
+export type AtomCheckboxProps = {
+  modelValue?: boolean;
+  label?: string;
+  id?: string;
+  name?: string;
+};
+
+export type AtomCheckboxEmits = {
+  (event: "update:modelValue", value: boolean): void;
+};
