@@ -32,11 +32,11 @@
               @click="openLogin">
               <img src="./../assets/images/icons/user.svg" alt="User account" />
             </button>
-            <button class="icon-btn" type="button" aria-label="Cart">
+            <NuxtLink class="icon-btn" to="/cart" aria-label="Cart">
               <img
                 src="./../assets/images/icons/cart.svg"
                 alt="Shopping cart" />
-            </button>
+            </NuxtLink>
 
             <button
               ref="menuToggleEl"

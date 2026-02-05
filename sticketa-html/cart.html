@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Cart</title>
+    <link rel="icon" href="favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="assets/css/cart.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img src="assets/images/logo-mobile.svg" alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.svg" alt="Sticketa home" />
+                </a>
+
+                <ul class="nav-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+
+              <div class="nav-actions">
+                <button
+                  class="icon-btn"
+                  type="button"
+                  aria-label="Account"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="auth-modal"
+                  data-auth-open>
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+                <a class="icon-btn" href="cart.html" aria-label="Cart">
+                  <img
+                    src="assets/images/icons/cart.svg"
+                    alt="Shopping cart" />
+                </a>
+
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  aria-label="Menu"
+                  aria-controls="navbar-mobile-menu"
+                  aria-expanded="false">
+                  <span class="hamburger" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-backdrop" aria-hidden="true" hidden></div>
+
+            <aside id="navbar-mobile-menu" class="mobile-drawer" aria-hidden="true">
+              <div class="mobile-drawer-inner">
+                <ul class="mobile-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+            </aside>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button class="link link-reset" type="button" data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                    </span>
+                  </label>
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy policy
+                      </a>
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create Account
+                </button>
+              </div>
+            </form>
+
+            <p class="footer" data-auth-footer="signup" hidden>
+              Already have an account?
+              <button class="link" type="button" data-auth-toggle="login">
+                Log In
+              </button>
+            </p>
+            <p class="footer" data-auth-footer="login">
+              Don't have an account?
+              <button class="link" type="button" data-auth-toggle="signup">
+                Sign up
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <main class="app-content">
+        <section class="cart-page" data-cart>
+          <div class="container cart-header">
+            <div class="title-block">
+              <p>Your cart</p>
+            </div>
+          </div>
+
+          <div class="container cart-grid">
+            <section class="cart-items">
+              <article class="cart-card" data-cart-item data-price="0.9">
+                <div class="item-media">
+                  <img
+                    src="assets/images/products/sticker.png"
+                    alt="Sticker preview"
+                    loading="lazy" />
+                </div>
+
+                <div class="item-body">
+                  <div class="item-top">
+                    <div class="item-info">
+                      <h6>Logo Sticker</h6>
+                      <p class="meta">
+                        <span>Shape: rounded</span>
+                        <span class="dot">&middot;</span>
+                        <span>Material: matte</span>
+                      </p>
+                      <p class="meta">
+                        <span>Finish: Premium gloss</span>
+                        <span class="dot">&middot;</span>
+                        <span>Size: 10x10 cm</span>
+                      </p>
+                    </div>
+
+                    <div class="item-actions">
+                      <button type="button" class="icon-btn" aria-label="Remove item">
+                        <img src="assets/images/icons/trash.svg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="item-bottom">
+                    <div class="qty-row">
+                      <div class="qty-controls">
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          aria-label="Decrease quantity"
+                          data-qty-minus>
+                          -
+                        </button>
+                        <span class="qty-value" data-qty-value>100</span>
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          aria-label="Increase quantity"
+                          data-qty-plus>
+                          +
+                        </button>
+                      </div>
+                      <span class="unit-price">€0.90 / pc</span>
+                    </div>
+
+                    <p class="item-total" data-line-total>€90.00</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cart-card" data-cart-item data-price="0.4">
+                <div class="item-media">
+                  <img
+                    src="assets/images/products/sticker.png"
+                    alt="Sticker preview"
+                    loading="lazy" />
+                </div>
+
+                <div class="item-body">
+                  <div class="item-top">
+                    <div class="item-info">
+                      <h6>Logo Sticker</h6>
+                      <p class="meta">
+                        <span>Shape: rounded</span>
+                        <span class="dot">&middot;</span>
+                        <span>Material: matte</span>
+                      </p>
+                      <p class="meta">
+                        <span>Finish: Premium gloss</span>
+                        <span class="dot">&middot;</span>
+                        <span>Size: 10x10 cm</span>
+                      </p>
+                    </div>
+
+                    <div class="item-actions">
+                      <button type="button" class="icon-btn" aria-label="Remove item">
+                        <img src="assets/images/icons/trash.svg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="item-bottom">
+                    <div class="qty-row">
+                      <div class="qty-controls">
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          aria-label="Decrease quantity"
+                          data-qty-minus>
+                          -
+                        </button>
+                        <span class="qty-value" data-qty-value>100</span>
+                        <button
+                          type="button"
+                          class="qty-btn"
+                          aria-label="Increase quantity"
+                          data-qty-plus>
+                          +
+                        </button>
+                      </div>
+                      <span class="unit-price">€0.40 / pc</span>
+                    </div>
+
+                    <p class="item-total" data-line-total>€40.00</p>
+                  </div>
+                </div>
+              </article>
+
+              <a class="back-link" href="homepage.html">
+                <span class="back-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M4.16699 10.0001H15.8337M15.8337 10.0001L10.0003 4.16675M15.8337 10.0001L10.0003 15.8334"
+                      stroke="currentColor"
+                      stroke-width="1.67"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Back to shopping</span>
+              </a>
+            </section>
+
+            <aside class="summary-card">
+              <h6>Order Summary</h6>
+
+              <div class="summary-rows">
+                <div class="row">
+                  <span>Subtotal (excl. VAT)</span>
+                  <span data-cart-subtotal>€107.44</span>
+                </div>
+                <div class="row">
+                  <span>VAT (21 %)</span>
+                  <span data-cart-vat>€22.56</span>
+                </div>
+                <div class="row">
+                  <span>Shipping</span>
+                  <span>from €3</span>
+                </div>
+              </div>
+
+              <div class="promo">
+                <button type="button" class="promo-toggle" data-promo-toggle>
+                  <img src="assets/images/icons/discount.svg" alt="" />
+                  <span>I have a discount code</span>
+                </button>
+                <div class="promo-form" data-promo-form hidden aria-hidden="true">
+                  <input type="text" placeholder="Enter code" class="promo-input" />
+                  <button type="button" class="promo-apply">Apply</button>
+                </div>
+              </div>
+
+              <div class="summary-total">
+                <div class="total-label">
+                  <span>Total</span>
+                  <small>incl. VAT (21 %)</small>
+                </div>
+                <span class="total-value" data-cart-total>€130.00</span>
+              </div>
+
+              <a class="btn btn--secondary checkout-btn" href="/checkout">
+                Continue
+              </a>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-simple">
+        <div class="low-level container">
+          <p>© <span data-current-year></span> Sticketa — All rights reserved</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+  </body>
+</html>
