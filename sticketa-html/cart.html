@@ -44,10 +44,9 @@
                   data-auth-open>
                   <img src="assets/images/icons/user.svg" alt="User account" />
                 </button>
-                <a class="icon-btn" href="cart.html" aria-label="Cart">
-                  <img
-                    src="assets/images/icons/cart.svg"
-                    alt="Shopping cart" />
+                <a class="icon-btn icon-btn--cart" href="cart.html" aria-label="Cart" data-cart-link>
+                  <img src="assets/images/icons/cart.svg" alt="Shopping cart" />
+                  <span class="cart-badge" data-cart-badge hidden></span>
                 </a>
 
                 <button
@@ -162,7 +161,10 @@
                     <span class="text">Remember for 30 days</span>
                   </label>
 
-                  <button class="link link-reset" type="button" data-auth-toggle="forgot">
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
                     Forgot password?
                   </button>
                 </div>
@@ -201,46 +203,87 @@
                         data-auth-close>
                         Terms &amp; Conditions
                       </a>
-                    </span>
-                  </label>
-                  <label class="atom-checkbox">
-                    <input type="checkbox" />
-                    <span class="box" aria-hidden="true"></span>
-                    <span class="text">
-                      I agree to the
+                      and
                       <a
                         class="accent"
                         href="privacy-policy.html"
                         data-auth-close>
-                        Privacy policy
+                        Privacy Policy
                       </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
                     </span>
                   </label>
                 </div>
 
                 <button class="btn btn--secondary submit" type="submit">
-                  Create Account
+                  Create account
                 </button>
               </div>
             </form>
 
-            <p class="footer" data-auth-footer="signup" hidden>
-              Already have an account?
-              <button class="link" type="button" data-auth-toggle="login">
-                Log In
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
               </button>
-            </p>
-            <p class="footer" data-auth-footer="login">
-              Don't have an account?
-              <button class="link" type="button" data-auth-toggle="signup">
-                Sign up
-              </button>
-            </p>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
-      <main class="app-content">
+<main class="app-content">
         <section class="cart-page" data-cart>
           <div class="container cart-header">
             <div class="title-block">
@@ -250,7 +293,7 @@
 
           <div class="container cart-grid">
             <section class="cart-items">
-              <article class="cart-card" data-cart-item data-price="0.9">
+              <article class="cart-card" data-cart-item data-price="0.45">
                 <div class="item-media">
                   <img
                     src="assets/images/products/sticker.png"
@@ -261,16 +304,16 @@
                 <div class="item-body">
                   <div class="item-top">
                     <div class="item-info">
-                      <h6>Logo Sticker</h6>
+                      <h6>Square Stickers</h6>
                       <p class="meta">
-                        <span>Shape: rounded</span>
+                        <span>Shape: square</span>
                         <span class="dot">&middot;</span>
-                        <span>Material: matte</span>
+                        <span>Material: Holographic</span>
                       </p>
                       <p class="meta">
-                        <span>Finish: Premium gloss</span>
+                        <span>Finish: Premium matte</span>
                         <span class="dot">&middot;</span>
-                        <span>Size: 10x10 cm</span>
+                        <span>Size: 3x3 cm</span>
                       </p>
                     </div>
 
@@ -291,7 +334,7 @@
                           data-qty-minus>
                           -
                         </button>
-                        <span class="qty-value" data-qty-value>100</span>
+                        <span class="qty-value" data-qty-value>200</span>
                         <button
                           type="button"
                           class="qty-btn"
@@ -300,7 +343,7 @@
                           +
                         </button>
                       </div>
-                      <span class="unit-price">€0.90 / pc</span>
+                      <span class="unit-price">€0.45 / pc</span>
                     </div>
 
                     <p class="item-total" data-line-total>€90.00</p>
@@ -319,16 +362,16 @@
                 <div class="item-body">
                   <div class="item-top">
                     <div class="item-info">
-                      <h6>Logo Sticker</h6>
+                      <h6>Rounded Stickers</h6>
                       <p class="meta">
                         <span>Shape: rounded</span>
                         <span class="dot">&middot;</span>
-                        <span>Material: matte</span>
+                        <span>Material: Vinyl</span>
                       </p>
                       <p class="meta">
                         <span>Finish: Premium gloss</span>
                         <span class="dot">&middot;</span>
-                        <span>Size: 10x10 cm</span>
+                        <span>Size: 4x4 cm</span>
                       </p>
                     </div>
 
@@ -421,7 +464,7 @@
                 <span class="total-value" data-cart-total>€130.00</span>
               </div>
 
-              <a class="btn btn--secondary checkout-btn" href="/checkout">
+              <a class="btn btn--secondary checkout-btn" href="checkout.html">
                 Continue
               </a>
             </aside>

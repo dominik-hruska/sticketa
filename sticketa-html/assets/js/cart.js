@@ -51,6 +51,20 @@ const initCart = () => {
     if (vatEl) vatEl.textContent = formatPrice(vatAmount);
     if (totalEl) totalEl.textContent = formatPrice(subtotalWithVat);
     if (countEl) countEl.textContent = String(items.length);
+
+    window.localStorage.setItem("cart-count", String(items.length));
+    const badges = document.querySelectorAll("[data-cart-badge]");
+    const links = document.querySelectorAll("[data-cart-link]");
+    badges.forEach((badge) => {
+      badge.hidden = items.length === 0;
+      badge.textContent = items.length > 0 ? String(items.length) : "";
+    });
+    links.forEach((link) => {
+      link.setAttribute(
+        "aria-label",
+        items.length > 0 ? `Cart, ${items.length} items` : "Cart"
+      );
+    });
   };
 
   items.forEach((item) => {

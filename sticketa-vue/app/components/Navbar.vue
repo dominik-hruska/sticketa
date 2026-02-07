@@ -16,7 +16,7 @@
               <img src="./../assets/images/logo.svg" alt="Sticketa home" />
             </NuxtLink>
 
-            <ul class="nav-links">
+            <ul v-if="!props.simple" class="nav-links">
               <li><NuxtLink to="/stickers">Stickers</NuxtLink></li>
               <li><NuxtLink to="/labels">Labels</NuxtLink></li>
             </ul>
@@ -32,13 +32,21 @@
               @click="openLogin">
               <img src="./../assets/images/icons/user.svg" alt="User account" />
             </button>
-            <NuxtLink class="icon-btn" to="/cart" aria-label="Cart">
+            <NuxtLink
+              v-if="!props.simple"
+              class="icon-btn icon-btn--cart"
+              to="/cart"
+              :aria-label="cartCount > 0 ? `Cart, ${cartCount} items` : 'Cart'">
               <img
                 src="./../assets/images/icons/cart.svg"
                 alt="Shopping cart" />
+              <span v-if="cartCount > 0" class="cart-badge">
+                {{ cartCount }}
+              </span>
             </NuxtLink>
 
             <button
+              v-if="!props.simple"
               ref="menuToggleEl"
               class="menu-toggle"
               type="button"
@@ -56,12 +64,13 @@
         </div>
 
         <div
-          v-if="isMenuOpen"
+          v-if="!props.simple && isMenuOpen"
           class="mobile-backdrop"
           aria-hidden="true"
           @click="closeMenu(true)" />
 
         <aside
+          v-if="!props.simple"
           id="navbar-mobile-menu"
           class="mobile-drawer"
           :class="{ open: isMenuOpen }"
@@ -90,15 +99,21 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AuthModal from "~/components/AuthModal.vue";
+import { useCart } from "~/composables/useCart";
+
+const props = withDefaults(defineProps<{ simple?: boolean }>(), {
+  simple: false,
+});
 
 const isClient = import.meta.client;
 const BREAKPOINT_MD = "48rem";
 
 const isMenuOpen = ref(false);
-const isLoginOpen = ref(false);
+const isLoginOpen = useState<boolean>("auth-modal-open", () => false);
 const navbarEl = ref<HTMLElement | null>(null);
 const menuToggleEl = ref<HTMLButtonElement | null>(null);
 const navbarHeight = ref(0);
+const { count: cartCount } = useCart();
 const navbarStyle = computed(() => ({
   "--navbar-height": `${navbarHeight.value}px`,
 }));
@@ -132,6 +147,7 @@ const setMenuOpen = (open: boolean, returnFocus = false) => {
 };
 
 const toggleMenu = () => {
+  if (props.simple) return;
   const nextState = !isMenuOpen.value;
   setMenuOpen(nextState, !nextState);
 };
@@ -180,6 +196,13 @@ onMounted(() => {
   handleMediaChange(mediaQuery);
   addMediaQueryListener();
 });
+
+watch(
+  () => props.simple,
+  (value) => {
+    if (value) closeMenu();
+  },
+);
 
 onBeforeUnmount(() => {
   if (!isClient) return;
@@ -285,6 +308,30 @@ onBeforeUnmount(() => {
         justify-content: center;
 
         @include focus-ring($color: color(orange-200));
+      }
+
+      .icon-btn--cart {
+        position: relative;
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: pxToRem(-6);
+        right: pxToRem(-6);
+        min-width: pxToRem(16);
+        height: pxToRem(16);
+        padding: 0 pxToRem(4);
+        border-radius: pxToRem(999);
+        background: color(orange-200);
+        color: color(white);
+        font-size: pxToRem(10);
+        font-weight: $font-weight-semibold;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        box-shadow: 0 0 0 pxToRem(2) color(white);
+        pointer-events: none;
       }
 
       .menu-toggle {

@@ -382,7 +382,7 @@ const initAuthModal = () => {
   const modal = document.querySelector("[data-auth-modal]");
   if (!modal) return;
 
-  const openButton = document.querySelector("[data-auth-open]");
+  const openButtons = document.querySelectorAll("[data-auth-open]");
   const closeButtons = modal.querySelectorAll("[data-auth-close]");
   const auth = modal.querySelector("[data-auth]");
   const form = modal.querySelector("[data-auth-form]");
@@ -462,7 +462,9 @@ const initAuthModal = () => {
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     modal.classList.add("is-open");
-    openButton?.setAttribute("aria-expanded", "true");
+    openButtons.forEach((button) =>
+      button.setAttribute("aria-expanded", "true")
+    );
   };
 
   const closeModal = () => {
@@ -470,14 +472,16 @@ const initAuthModal = () => {
     isOpen = false;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-    openButton?.setAttribute("aria-expanded", "false");
+    openButtons.forEach((button) =>
+      button.setAttribute("aria-expanded", "false")
+    );
 
     window.setTimeout(() => {
       if (!isOpen) modal.hidden = true;
     }, 200);
   };
 
-  openButton?.addEventListener("click", openModal);
+  openButtons.forEach((button) => button.addEventListener("click", openModal));
   closeButtons.forEach((button) => button.addEventListener("click", closeModal));
 
   toggles.forEach((toggle) => {
@@ -504,6 +508,30 @@ const initAuthModal = () => {
       event.preventDefault();
       closeModal();
     }
+  });
+};
+
+const initCartBadge = () => {
+  const badges = document.querySelectorAll("[data-cart-badge]");
+  const links = document.querySelectorAll("[data-cart-link]");
+  if (!badges.length && !links.length) return;
+
+  const raw = window.localStorage.getItem("cart-count");
+  const parsed = Number.parseInt(raw || "0", 10);
+  const count = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+
+  badges.forEach((badge) => {
+    if (count > 0) {
+      badge.hidden = false;
+      badge.textContent = String(count);
+    } else {
+      badge.hidden = true;
+      badge.textContent = "";
+    }
+  });
+
+  links.forEach((link) => {
+    link.setAttribute("aria-label", count > 0 ? `Cart, ${count} items` : "Cart");
   });
 };
 
@@ -541,5 +569,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initUploadGuidelines();
   initAuthModal();
   initBlockShapeLinks();
+  initCartBadge();
   initYear();
 });

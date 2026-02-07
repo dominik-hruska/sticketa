@@ -43,6 +43,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
   secondary: false,
   small: false,
+  invalid: false,
   detail: false,
   detailIconAlt: "",
 });
@@ -63,7 +64,11 @@ const buttonClasses = computed(() => {
 
   return [
     "btn",
-    { "btn--secondary": props.secondary, "btn--small": props.small },
+    {
+      "btn--secondary": props.secondary,
+      "btn--small": props.small,
+      "btn--invalid": props.invalid,
+    },
   ];
 });
 </script>
@@ -93,6 +98,19 @@ const buttonClasses = computed(() => {
   &--secondary {
     background: color(orange-200);
     color: color(white);
+  }
+
+  &--invalid {
+    background: color(orange-50);
+    border-color: color(orange-100);
+    color: color(orange-500);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &--invalid:hover,
+  &--invalid:focus-visible {
+    box-shadow: none;
   }
 
   &--small {

@@ -78,18 +78,13 @@
         <h6>Order Summary</h6>
 
         <div class="summary-rows">
-          <div class="row">
-            <span>Subtotal (excl. VAT)</span>
-            <span>{{ formatPrice(subtotalWithoutVat) }}</span>
-          </div>
-          <div class="row">
-            <span>VAT (21 %)</span>
-            <span>{{ formatPrice(vatAmount) }}</span>
-          </div>
-          <div class="row">
-            <span>Shipping</span>
-            <span>from {{ currencySymbol }}3</span>
-          </div>
+          <SummaryRow
+            label="Subtotal (excl. VAT)"
+            :value="formatPrice(subtotalWithoutVat)" />
+          <SummaryRow label="VAT (21 %)" :value="formatPrice(vatAmount)" />
+          <SummaryRow label="Shipping">
+            <template #value>from {{ CURRENCY_SYMBOL }}3</template>
+          </SummaryRow>
         </div>
 
         <div class="promo">
@@ -126,72 +121,22 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import Button from "~/components/Button.vue";
+import SummaryRow from "~/components/SummaryRow.vue";
 import discountIcon from "~/assets/images/icons/discount.svg";
 import trashIcon from "~/assets/images/icons/trash.svg";
 import previewImage from "~/assets/images/products/sticker.png";
 import arrowRightIcon from "~/assets/images/icons/arrow-right.svg?raw";
-import type { CartItem, CartLineItem, CartQuantities } from "~/types/cart";
+import { CURRENCY_SYMBOL, formatPrice } from "~/utils/currency";
+import { useCart } from "~/composables/useCart";
 
 definePageMeta({
   layout: "cart",
 });
 
-const cartItems: CartItem[] = [
-  {
-    id: 1,
-    name: "Logo Sticker",
-    shape: "rounded",
-    material: "matte",
-    finish: "Premium gloss",
-    size: "10x10 cm",
-    quantity: 100,
-    pricePerUnit: 0.9,
-  },
-  {
-    id: 2,
-    name: "Logo Sticker",
-    shape: "rounded",
-    material: "matte",
-    finish: "Premium gloss",
-    size: "10x10 cm",
-    quantity: 100,
-    pricePerUnit: 0.4,
-  },
-];
-
-const MIN_QUANTITY = 1;
-const currencySymbol = "\u20ac";
 const vatRate = 0.21;
 
 const showPromoInput = ref(false);
-const initialQuantities = cartItems.reduce<CartQuantities>((acc, item) => {
-  acc[item.id] = item.quantity;
-  return acc;
-}, {});
-const quantities = ref<CartQuantities>(initialQuantities);
-
-const lineItems = computed<CartLineItem[]>(() =>
-  cartItems.map((item) => {
-    const quantity = quantities.value[item.id] ?? item.quantity;
-    return {
-      ...item,
-      quantity,
-      lineTotal: item.pricePerUnit * quantity,
-    };
-  }),
-);
-
-const updateQuantity = (id: number, delta: number) => {
-  const current = quantities.value[id] ?? MIN_QUANTITY;
-  const nextValue = Math.max(MIN_QUANTITY, current + delta);
-  if (nextValue === quantities.value[id]) return;
-
-  quantities.value[id] = nextValue;
-};
-
-const subtotalWithVat = computed(() =>
-  lineItems.value.reduce((sum, item) => sum + item.lineTotal, 0),
-);
+const { lineItems, updateQuantity, total: subtotalWithVat } = useCart();
 
 const subtotalWithoutVat = computed(
   () => subtotalWithVat.value / (1 + vatRate),
@@ -201,9 +146,7 @@ const vatAmount = computed(
   () => subtotalWithVat.value - subtotalWithoutVat.value,
 );
 
-const total = computed(() => subtotalWithVat.value);
-
-const formatPrice = (value: number) => `${currencySymbol}${value.toFixed(2)}`;
+const total = subtotalWithVat;
 
 const formatUnitPrice = (value: number) => `${formatPrice(value)} / pc`;
 </script>
@@ -463,18 +406,6 @@ const formatUnitPrice = (value: number) => `${formatPrice(value)} / pc`;
   .summary-rows {
     display: grid;
     gap: space(8);
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      font-size: pxToRem(14);
-      color: color(black-300);
-
-      span:last-child {
-        color: color(black-800);
-        font-weight: $font-weight-semibold;
-      }
-    }
   }
 
   .promo {

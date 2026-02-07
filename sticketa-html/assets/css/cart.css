@@ -380,15 +380,6 @@
   justify-content: center;
 }
 
-.footer-simple {
-  padding-top: 3rem;
-  background: #f5f5f5;
-  padding-bottom: 3rem;
-}
-
-.footer-simple .low-level {
-  color: #0c0c0c;
-}
 
 @supports selector(:focus-visible) {
   .cart-page .icon-btn:focus-visible,

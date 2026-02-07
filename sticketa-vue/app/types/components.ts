@@ -5,6 +5,7 @@ export type ButtonProps = {
   type?: "button" | "submit" | "reset";
   secondary?: boolean;
   small?: boolean;
+  invalid?: boolean;
   detail?: boolean;
   detailIconSrc?: string;
   detailIconSvg?: string;
@@ -112,6 +113,18 @@ export type AtomTextInputEmits = {
   (event: "update:modelValue", value: string): void;
 };
 
+export type AtomRadioButtonProps = {
+  modelValue?: string | number;
+  value: string | number;
+  name?: string;
+  id?: string;
+  disabled?: boolean;
+};
+
+export type AtomRadioButtonEmits = {
+  (event: "update:modelValue", value: string | number): void;
+};
+
 export type AtomCheckboxProps = {
   modelValue?: boolean;
   label?: string;
@@ -121,4 +134,10 @@ export type AtomCheckboxProps = {
 
 export type AtomCheckboxEmits = {
   (event: "update:modelValue", value: boolean): void;
+};
+
+export type SummaryRowProps = {
+  label?: string;
+  value?: string;
+  valueClass?: string;
 };

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Checkout</title>
+    <link rel="icon" href="favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="assets/css/checkout.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img src="assets/images/logo-mobile.svg" alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.svg" alt="Sticketa home" />
+                </a>
+              </div>
+
+              <div class="nav-actions">
+                <button
+                  class="icon-btn"
+                  type="button"
+                  aria-label="Account"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="auth-modal"
+                  data-auth-open>
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                      and
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create account
+                </button>
+              </div>
+            </form>
+
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
+              </button>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<main class="app-content">
+        <section class="checkout-page" data-checkout>
+          <div class="checkout-main">
+            <div class="container">
+              <div class="steps" data-steps style="--steps-progress: 0%;">
+                <div class="step" data-step="1">
+                  <div class="step-circle">
+                    <span class="step-check" data-step-check hidden aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M16.6666 5L7.49992 14.1667L3.33325 10"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="step-number" data-step-number>1</span>
+                  </div>
+                  <span class="step-label">Delivery &amp; Payment</span>
+                </div>
+
+                <div class="step" data-step="2">
+                  <div class="step-circle">
+                    <span class="step-check" data-step-check hidden aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M16.6666 5L7.49992 14.1667L3.33325 10"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="step-number" data-step-number>2</span>
+                  </div>
+                  <span class="step-label">Contact</span>
+                </div>
+
+                <div class="step" data-step="3">
+                  <div class="step-circle">
+                    <span class="step-check" data-step-check hidden aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M16.6666 5L7.49992 14.1667L3.33325 10"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="step-number" data-step-number>3</span>
+                  </div>
+                  <span class="step-label">Review</span>
+                </div>
+              </div>
+
+              <div class="checkout-grid">
+                <section class="checkout-form">
+                  <div class="checkout-step" data-step-panel="1">
+                    <div class="checkout-card">
+                      <div class="checkout-card__header">
+                        <h3>Delivery metod</h3>
+                      </div>
+
+                      <div class="delivery-options">
+                        <div class="delivery-group">
+                          <label class="delivery-option">
+                            <span class="atom-radio">
+                              <input
+                                type="radio"
+                                name="delivery"
+                                value="zasilkovna-pickup"
+                                data-delivery-price="0" />
+                              <span class="atom-radio__control" aria-hidden="true"></span>
+                            </span>
+                            <div class="option-main">
+                              <div class="option-icon">
+                                <img src="assets/images/zasilkovna.png" alt="Zásilkovna" />
+                              </div>
+                              <div class="option-text">
+                                <div class="option-title">
+                                  <span>Zásilkovna – pickup point or Z-BOX</span>
+                                  <span class="badge">Best value</span>
+                                </div>
+                                <p>Lorem ipsun</p>
+                                <button type="button" class="option-link">
+                                  Select a pickup points
+                                </button>
+                              </div>
+                            </div>
+                            <div class="option-meta">
+                              <span class="meta-time">friday</span>
+                              <span class="meta-price is-free">Free</span>
+                            </div>
+                          </label>
+
+                          <label class="delivery-option">
+                            <span class="atom-radio">
+                              <input
+                                type="radio"
+                                name="delivery"
+                                value="gls-pickup"
+                                data-delivery-price="6" />
+                              <span class="atom-radio__control" aria-hidden="true"></span>
+                            </span>
+                            <div class="option-main">
+                              <div class="option-icon">
+                                <img src="assets/images/gls.png" alt="GLS" />
+                              </div>
+                              <div class="option-text">
+                                <div class="option-title">
+                                  <span>GLS – pickup point or AlzaBox</span>
+                                </div>
+                                <p>Loren ipsun</p>
+                                <button type="button" class="option-link">
+                                  Select a pickup points
+                                </button>
+                              </div>
+                            </div>
+                            <div class="option-meta">
+                              <span class="meta-time">friday</span>
+                              <span class="meta-price">€6.00</span>
+                            </div>
+                          </label>
+                        </div>
+
+                        <div class="delivery-group">
+                          <div class="delivery-separator">
+                            <span>Home delivery</span>
+                          </div>
+
+                          <label class="delivery-option">
+                            <span class="atom-radio">
+                              <input
+                                type="radio"
+                                name="delivery"
+                                value="zasilkovna-home"
+                                data-delivery-price="6" />
+                              <span class="atom-radio__control" aria-hidden="true"></span>
+                            </span>
+                            <div class="option-main">
+                              <div class="option-icon">
+                                <img src="assets/images/zasilkovna.png" alt="Zásilkovna" />
+                              </div>
+                              <div class="option-text">
+                                <div class="option-title">
+                                  <span>Zásilkovna – home delivery</span>
+                                </div>
+                                <p>2-4 business days</p>
+                              </div>
+                            </div>
+                            <div class="option-meta">
+                              <span class="meta-time">friday - monday</span>
+                              <span class="meta-price">€6.00</span>
+                            </div>
+                          </label>
+
+                          <label class="delivery-option">
+                            <span class="atom-radio">
+                              <input
+                                type="radio"
+                                name="delivery"
+                                value="gls-home"
+                                data-delivery-price="6" />
+                              <span class="atom-radio__control" aria-hidden="true"></span>
+                            </span>
+                            <div class="option-main">
+                              <div class="option-icon">
+                                <img src="assets/images/gls.png" alt="GLS" />
+                              </div>
+                              <div class="option-text">
+                                <div class="option-title">
+                                  <span>GLS – home delivery</span>
+                                </div>
+                                <p>2-4 business days</p>
+                              </div>
+                            </div>
+                            <div class="option-meta">
+                              <span class="meta-time">friday - monday</span>
+                              <span class="meta-price">€6.00</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="checkout-card">
+                      <div class="checkout-card__header">
+                        <h3>Payment Method</h3>
+                      </div>
+
+                      <label class="payment-option is-active">
+                        <div class="payment-main">
+                          <span class="atom-radio">
+                            <input type="radio" name="payment" value="card" checked />
+                            <span class="atom-radio__control" aria-hidden="true"></span>
+                          </span>
+                          <div class="payment-icon">
+                            <img src="assets/images/icons/payment-card.svg" alt="" />
+                          </div>
+                          <div>
+                            <p class="payment-title">Card Payment</p>
+                            <p class="payment-subtitle">
+                              Visa, Mastercard, Apple Pay, Google Pay
+                            </p>
+                          </div>
+                        </div>
+                        <div class="payment-meta">
+                          <div class="payment-badges">
+                            <img src="assets/images/payments/visa.svg" alt="Visa" />
+                            <img
+                              src="assets/images/payments/master-card.svg"
+                              alt="Mastercard" />
+                            <img
+                              src="assets/images/payments/apple-pay.svg"
+                              alt="Apple Pay" />
+                            <img
+                              src="assets/images/payments/google-pay.svg"
+                              alt="Google Pay" />
+                          </div>
+                          <span class="meta-price is-free">Free</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="checkout-step" data-step-panel="2" hidden>
+                    <p class="login-prompt">
+                      Have an account with us?
+                      <button type="button" class="login-link" data-auth-open>
+                        Log In
+                      </button>
+                      and we'll fill everything in for you.
+                    </p>
+
+                    <div class="checkout-card">
+                      <div class="checkout-card__header checkout-card__header--icon">
+                        <img class="card-icon" src="assets/images/icons/user.svg" alt="" />
+                        <h3>Contact details</h3>
+                      </div>
+
+                      <div class="input-grid">
+                        <label class="atom-input">
+                          <span class="label">First name *</span>
+                          <input
+                            type="text"
+                            placeholder="Name"
+                            autocomplete="given-name" />
+                        </label>
+                        <label class="atom-input">
+                          <span class="label">Last name *</span>
+                          <input
+                            type="text"
+                            placeholder="Last name"
+                            autocomplete="family-name" />
+                        </label>
+                      </div>
+
+                      <div class="input-grid">
+                        <label class="atom-input">
+                          <span class="label">Email</span>
+                          <input
+                            type="email"
+                            placeholder="julie@kirchnerova.com"
+                            autocomplete="email" />
+                        </label>
+                        <label class="atom-input">
+                          <span class="label">Phone</span>
+                          <input
+                            type="tel"
+                            placeholder="+420 777 123 456"
+                            autocomplete="tel" />
+                        </label>
+                      </div>
+                    </div>
+
+                    <label class="atom-checkbox">
+                      <input type="checkbox" data-billing-toggle />
+                      <span class="box" aria-hidden="true"></span>
+                      <span class="text">
+                        I want to enter different billing details
+                      </span>
+                    </label>
+
+                    <div class="checkout-card" data-billing-card hidden>
+                      <div class="checkout-card__header">
+                        <h3>Billing Address</h3>
+                      </div>
+
+                      <div class="input-grid input-grid--single">
+                        <label class="atom-input">
+                          <span class="label">Company name (optional)</span>
+                          <input
+                            type="text"
+                            placeholder="Company Ltd."
+                            autocomplete="organization" />
+                        </label>
+                      </div>
+
+                      <div class="input-grid input-grid--single">
+                        <label class="atom-input">
+                          <span class="label">Street address *</span>
+                          <input
+                            type="text"
+                            placeholder="Main Street 123"
+                            autocomplete="address-line1" />
+                        </label>
+                      </div>
+
+                      <div class="input-grid input-grid--thirds">
+                        <label class="atom-input">
+                          <span class="label">City *</span>
+                          <input
+                            type="text"
+                            placeholder="Prague"
+                            autocomplete="address-level2" />
+                        </label>
+                        <label class="atom-input">
+                          <span class="label">ZIP code *</span>
+                          <input
+                            type="text"
+                            placeholder="110 00"
+                            autocomplete="postal-code" />
+                        </label>
+                        <label class="atom-input">
+                          <span class="label">Country *</span>
+                          <input
+                            type="text"
+                            placeholder="Czech Republic"
+                            autocomplete="country-name" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="checkout-step" data-step-panel="3" hidden>
+                    <div class="checkout-card">
+                      <div class="checkout-card__header">
+                        <h3>Order Review</h3>
+                      </div>
+                      <p class="review-intro">
+                        Please review your order before confirming.
+                      </p>
+
+                      <div class="review-list">
+                        <div class="review-row">
+                          <span>Delivery</span>
+                          <span>GLS — 2-4 business days</span>
+                        </div>
+                        <div class="review-row">
+                          <span>Payment</span>
+                          <span>Credit card</span>
+                        </div>
+                        <div class="review-row">
+                          <span>Contact</span>
+                          <span>julie@kirchnerova.com</span>
+                        </div>
+                      </div>
+
+                      <div class="review-checks">
+                        <label class="atom-checkbox">
+                          <input type="checkbox" data-terms />
+                          <span class="box" aria-hidden="true"></span>
+                          <span class="text">
+                            I agree to the
+                            <a
+                              href="terms-and-conditions.html"
+                              target="_blank"
+                              rel="noopener">
+                              Terms &amp; Conditions
+                            </a>
+                            and
+                            <a
+                              href="privacy-policy.html"
+                              target="_blank"
+                              rel="noopener">
+                              Privacy Policy
+                            </a>
+                            *
+                          </span>
+                        </label>
+                        <label class="atom-checkbox">
+                          <input type="checkbox" data-design />
+                          <span class="box" aria-hidden="true"></span>
+                          <span class="text">
+                            I confirm that my uploaded designs are correct and ready
+                            for print *
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <aside class="summary-card">
+                  <div class="summary-header">
+                    <h5>Order Summary</h5>
+                    <button type="button" class="summary-toggle" data-summary-toggle>
+                      <span class="summary-link">
+                        <span data-summary-count>2</span> items in cart
+                      </span>
+                      <span class="toggle-icon is-open" data-toggle-icon aria-hidden="true">
+                        <svg
+                          width="14"
+                          height="8"
+                          viewBox="0 0 14 8"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M12.75 6.75L6.75 0.75L0.75 6.75"
+                            stroke="black"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="summary-items" data-summary-items>
+                    <div class="summary-item">
+                      <div class="summary-thumb">
+                        <img src="assets/images/products/sticker.png" alt="" />
+                      </div>
+                      <div class="summary-info">
+                        <p>Square Stickers</p>
+                        <span>
+                          Holographic · Premium matte · 3x3 cm · 200 pcs
+                        </span>
+                        <strong class="summary-price">€90.00</strong>
+                      </div>
+                    </div>
+
+                    <div class="summary-item">
+                      <div class="summary-thumb">
+                        <img src="assets/images/products/sticker.png" alt="" />
+                      </div>
+                      <div class="summary-info">
+                        <p>Rounded Stickers</p>
+                        <span>Vinyl · Premium gloss · 4x4 cm · 100 pcs</span>
+                        <strong class="summary-price">€40.00</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="summary-section summary-prices">
+                    <div class="summary-row">
+                      <div class="summary-label">Subtotal (excl. VAT)</div>
+                      <div class="summary-value" data-subtotal>€107.44</div>
+                    </div>
+                    <div class="summary-row">
+                      <div class="summary-label">VAT (21 %)</div>
+                      <div class="summary-value" data-vat>€22.56</div>
+                    </div>
+                    <div class="summary-row">
+                      <div class="summary-label">Shipping</div>
+                      <div class="summary-value">
+                        <span class="is-free" data-shipping-value>Free</span>
+                      </div>
+                    </div>
+
+                    <div class="summary-extra">
+                      <div class="summary-row" data-summary-delivery hidden>
+                        <div class="summary-label">
+                          <span>GLS — Cbweed Praha 3</span>
+                          <p>Vinohradská 2341/158, 130 00 Praha, Česko</p>
+                        </div>
+                        <div class="summary-value">
+                          <span class="is-free">Free</span>
+                        </div>
+                      </div>
+                      <div class="summary-row">
+                        <div class="summary-label">Credit card</div>
+                        <div class="summary-value">
+                          <span class="is-free">Free</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="summary-total">
+                    <span class="total-label">Total</span>
+                    <div class="total-value">
+                      <span class="total-amount" data-total>€130.00</span>
+                      <small>incl. VAT (21 %)</small>
+                    </div>
+                  </div>
+
+                  <div class="summary-actions">
+                    <button
+                      class="btn btn--secondary btn--invalid summary-cta"
+                      type="button"
+                      disabled
+                      data-step-action="1"
+                      data-step-next>
+                      Continue to personal details
+                    </button>
+                    <button
+                      class="btn btn--secondary summary-cta"
+                      type="button"
+                      data-step-action="2"
+                      data-step-next
+                      hidden>
+                      Continue to review
+                    </button>
+                    <a
+                      class="summary-link-btn"
+                      href="/order-confirmation"
+                      data-step-action="3"
+                      data-confirm-link
+                      hidden>
+                      <button class="btn btn--secondary summary-cta" type="button">
+                        Confirm order
+                      </button>
+                    </a>
+                    <button
+                      class="btn btn--secondary btn--invalid summary-cta"
+                      type="button"
+                      disabled
+                      data-step-action="3"
+                      data-confirm-disabled
+                      hidden>
+                      Confirm order
+                    </button>
+
+                    <a class="sidebar-back" href="cart.html" data-step-back-link>
+                      <span class="back-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M4.16699 10.0001H15.8337M15.8337 10.0001L10.0003 4.16675M15.8337 10.0001L10.0003 15.8334"
+                            stroke="currentColor"
+                            stroke-width="1.67"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Back
+                    </a>
+                    <button
+                      class="sidebar-back"
+                      type="button"
+                      data-step-back-button
+                      hidden>
+                      <span class="back-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M4.16699 10.0001H15.8337M15.8337 10.0001L10.0003 4.16675M15.8337 10.0001L10.0003 15.8334"
+                            stroke="currentColor"
+                            stroke-width="1.67"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Back
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-simple">
+        <div class="low-level container">
+          <p>© <span data-current-year></span> Sticketa — All rights reserved</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/checkout.js" defer></script>
+  </body>
+</html>
