@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Profile</title>
+    <link rel="icon" href="favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img
+                    src="assets/images/logo-mobile.svg"
+                    alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.svg" alt="Sticketa home" />
+                </a>
+
+                <ul class="nav-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+
+              <div class="nav-actions">
+                <button class="icon-btn" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="auth-modal" data-auth-open>
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+                <a class="icon-btn icon-btn--cart" href="cart.html" aria-label="Cart" data-cart-link>
+                  <img src="assets/images/icons/cart.svg" alt="Shopping cart" />
+                  <span class="cart-badge" data-cart-badge hidden></span>
+                </a>
+
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  aria-label="Menu"
+                  aria-controls="navbar-mobile-menu"
+                  aria-expanded="false">
+                  <span class="hamburger" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-backdrop" aria-hidden="true" hidden></div>
+
+            <aside
+              id="navbar-mobile-menu"
+              class="mobile-drawer"
+              aria-hidden="true">
+              <div class="mobile-drawer-inner">
+                <ul class="mobile-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+            </aside>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                      and
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create account
+                </button>
+              </div>
+            </form>
+
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
+              </button>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="app-content">
+        <div class="profile-page" data-profile-page>
+          <div class="profile-inner container">
+            <div class="tabs-nav" role="tablist" aria-label="Profile sections">
+              <button
+                type="button"
+                class="tab-button is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab-button="orders">
+                My orders
+              </button>
+              <button
+                type="button"
+                class="tab-button"
+                role="tab"
+                aria-selected="false"
+                data-tab-button="settings">
+                Account settings
+              </button>
+            </div>
+
+            <section class="tab-content" data-tab-content="orders">
+              <h2 class="section-title">My orders</h2>
+
+              <div class="orders-list">
+                <a href="/orders/STK-2024-7658544" class="order-card">
+                  <div class="order-info">
+                    <div class="order-info-top">
+                      <div class="order-id">
+                        <span class="order-id-icon" aria-hidden="true">
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M12 2.25L21 7.125L12 12L3 7.125L12 2.25Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M3 7.125V16.875L12 21.75L21 16.875V7.125"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M12 12V21.75"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        <span class="order-id-value">7658544</span>
+                      </div>
+                      <span class="status-pill status-pill--production">
+                        In production
+                      </span>
+                    </div>
+
+                    <div class="order-info-bottom">
+                      <span class="order-date">Jan 10, 2026</span>
+                      <span class="order-total">€170.00</span>
+                    </div>
+                  </div>
+
+                  <div class="order-visual">
+                    <div class="thumbs">
+                      <div class="thumb">
+                        <img
+                          class="thumb-inner"
+                          src="assets/images/products/sticker.png"
+                          alt=""
+                          loading="lazy"
+                          aria-hidden="true" />
+                      </div>
+                    </div>
+
+                    <span class="order-chevron" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M7.5 4.16675L13.3333 10.0001L7.5 15.8334"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+
+                <a href="/orders/STK-2024-7658544" class="order-card">
+                  <div class="order-info">
+                    <div class="order-info-top">
+                      <div class="order-id">
+                        <span class="order-id-icon" aria-hidden="true">
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M12 2.25L21 7.125L12 12L3 7.125L12 2.25Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M3 7.125V16.875L12 21.75L21 16.875V7.125"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M12 12V21.75"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        <span class="order-id-value">7658544</span>
+                      </div>
+                      <span class="status-pill status-pill--delivered">
+                        Delivered
+                      </span>
+                    </div>
+
+                    <div class="order-info-bottom">
+                      <span class="order-date">Dec 28, 2025</span>
+                      <span class="order-total">€80.00</span>
+                    </div>
+                  </div>
+
+                  <div class="order-visual">
+                    <div class="thumbs">
+                      <div class="thumb">
+                        <img
+                          class="thumb-inner"
+                          src="assets/images/products/sticker.png"
+                          alt=""
+                          loading="lazy"
+                          aria-hidden="true" />
+                      </div>
+                      <div class="thumb">
+                        <img
+                          class="thumb-inner"
+                          src="assets/images/products/sticker.png"
+                          alt=""
+                          loading="lazy"
+                          aria-hidden="true" />
+                      </div>
+                      <div class="thumb thumb--count">+3</div>
+                    </div>
+
+                    <span class="order-chevron" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M7.5 4.16675L13.3333 10.0001L7.5 15.8334"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+
+                <a href="/orders/STK-2024-7658544" class="order-card">
+                  <div class="order-info">
+                    <div class="order-info-top">
+                      <div class="order-id">
+                        <span class="order-id-icon" aria-hidden="true">
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M12 2.25L21 7.125L12 12L3 7.125L12 2.25Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M3 7.125V16.875L12 21.75L21 16.875V7.125"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                            <path
+                              d="M12 12V21.75"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        <span class="order-id-value">7658544</span>
+                      </div>
+                      <span class="status-pill status-pill--delivered">
+                        Delivered
+                      </span>
+                    </div>
+
+                    <div class="order-info-bottom">
+                      <span class="order-date">Dec 15, 2025</span>
+                      <span class="order-total">€245.00</span>
+                    </div>
+                  </div>
+
+                  <div class="order-visual">
+                    <div class="thumbs">
+                      <div class="thumb">
+                        <img
+                          class="thumb-inner"
+                          src="assets/images/products/sticker.png"
+                          alt=""
+                          loading="lazy"
+                          aria-hidden="true" />
+                      </div>
+                      <div class="thumb">
+                        <img
+                          class="thumb-inner"
+                          src="assets/images/products/sticker.png"
+                          alt=""
+                          loading="lazy"
+                          aria-hidden="true" />
+                      </div>
+                    </div>
+
+                    <span class="order-chevron" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M7.5 4.16675L13.3333 10.0001L7.5 15.8334"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </section>
+
+            <section class="tab-content" data-tab-content="settings" hidden>
+              <h2 class="section-title">Account settings</h2>
+
+              <article class="settings-card" data-setting-card="personal">
+                <div class="profile-card-header" data-card-header="personal">
+                  <div class="title-wrap">
+                    <span class="icon icon--title" aria-hidden="true">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M3.23779 19.5C4.5632 17.2892 7.46807 15.7762 12.0001 15.7762C16.5321 15.7762 19.4369 17.2892 20.7623 19.5M15.6001 8.1C15.6001 10.0882 13.9883 11.7 12.0001 11.7C10.0118 11.7 8.40007 10.0882 8.40007 8.1C8.40007 6.11177 10.0118 4.5 12.0001 4.5C13.9883 4.5 15.6001 6.11177 15.6001 8.1Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <h3 class="title">Personal information</h3>
+                  </div>
+
+                  <button type="button" class="edit-link" data-edit-open="personal">
+                    <span class="icon icon--edit" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.24862 3.16973H4.50987C2.93959 3.16973 1.66663 4.44266 1.66663 6.01289V15.4902C1.66663 17.0604 2.93959 18.3333 4.50987 18.3333H13.9874C15.5576 18.3333 16.8306 17.0604 16.8306 15.4902L16.8306 10.7515M6.40537 13.5946L9.85359 12.8999C10.0366 12.863 10.2047 12.7728 10.3367 12.6408L18.0559 4.91763C18.426 4.54734 18.4257 3.94713 18.0553 3.57715L16.4201 1.94386C16.0499 1.57404 15.4499 1.57429 15.08 1.94442L7.36004 9.66837C7.22829 9.80019 7.13833 9.96792 7.10142 10.1506L6.40537 13.5946Z"
+                          stroke="currentColor"
+                          stroke-width="1.3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    Edit
+                  </button>
+                </div>
+
+                <div class="info-grid" data-view-panel="personal">
+                  <div>
+                    <p class="field-label">First name</p>
+                    <p class="field-value" data-personal-first-name>Julie</p>
+                  </div>
+                  <div>
+                    <p class="field-label">Last name</p>
+                    <p class="field-value" data-personal-last-name>Kirchnerová</p>
+                  </div>
+                  <div>
+                    <p class="field-label">Email</p>
+                    <p class="field-value field-value--break" data-personal-email>
+                      julie@kirchnerova.com
+                    </p>
+                  </div>
+                  <div>
+                    <p class="field-label">Phone</p>
+                    <p class="field-value" data-personal-phone>+420 777 123 456</p>
+                  </div>
+                </div>
+
+                <div class="edit-panel" data-edit-panel="personal" hidden>
+                  <div class="form-grid">
+                    <label class="atom-input">
+                      <span class="label">First name</span>
+                      <input
+                        type="text"
+                        autocomplete="given-name"
+                        data-personal-input="firstName" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Last name</span>
+                      <input
+                        type="text"
+                        autocomplete="family-name"
+                        data-personal-input="lastName" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Email</span>
+                      <input
+                        type="email"
+                        autocomplete="email"
+                        data-personal-input="email" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Phone</span>
+                      <input
+                        type="text"
+                        autocomplete="tel"
+                        data-personal-input="phone" />
+                    </label>
+                  </div>
+
+                  <div class="profile-edit-actions card-actions">
+                    <button type="button" class="cancel-btn" data-edit-cancel="personal">
+                      <span class="cancel-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M15 5L5 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                          <path
+                            d="M5 5L15 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--small save-btn"
+                      data-edit-save="personal">
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-card" data-setting-card="shipping">
+                <div class="profile-card-header" data-card-header="shipping">
+                  <div class="title-wrap">
+                    <span class="icon icon--title" aria-hidden="true">
+                      <svg
+                        width="24"
+                        height="20"
+                        viewBox="0 0 24 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M16 14V1H1V14H16ZM16 14H23V9L20 6H16V14ZM8 16.5C8 17.8807 6.88071 19 5.5 19C4.11929 19 3 17.8807 3 16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5ZM21 16.5C21 17.8807 19.8807 19 18.5 19C17.1193 19 16 17.8807 16 16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5Z"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <h3 class="title">Shipping address</h3>
+                  </div>
+
+                  <button type="button" class="edit-link" data-edit-open="shipping">
+                    <span class="icon icon--edit" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.24862 3.16973H4.50987C2.93959 3.16973 1.66663 4.44266 1.66663 6.01289V15.4902C1.66663 17.0604 2.93959 18.3333 4.50987 18.3333H13.9874C15.5576 18.3333 16.8306 17.0604 16.8306 15.4902L16.8306 10.7515M6.40537 13.5946L9.85359 12.8999C10.0366 12.863 10.2047 12.7728 10.3367 12.6408L18.0559 4.91763C18.426 4.54734 18.4257 3.94713 18.0553 3.57715L16.4201 1.94386C16.0499 1.57404 15.4499 1.57429 15.08 1.94442L7.36004 9.66837C7.22829 9.80019 7.13833 9.96792 7.10142 10.1506L6.40537 13.5946Z"
+                          stroke="currentColor"
+                          stroke-width="1.3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    Edit
+                  </button>
+                </div>
+
+                <div class="text-block" data-view-panel="shipping">
+                  <p class="field-value" data-shipping-full-name>Julie Kirchnerová</p>
+                  <p class="field-label-text" data-shipping-street>Main Street 123</p>
+                  <p class="field-label-text" data-shipping-city>110 00 Prague</p>
+                  <p class="field-label-text" data-shipping-country>Czech Republic</p>
+                </div>
+
+                <div class="edit-panel" data-edit-panel="shipping" hidden>
+                  <div class="form-grid">
+                    <label class="atom-input">
+                      <span class="label">Full name</span>
+                      <input
+                        type="text"
+                        autocomplete="name"
+                        data-shipping-input="fullName" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Street</span>
+                      <input
+                        type="text"
+                        autocomplete="street-address"
+                        data-shipping-input="street" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Postal code and city</span>
+                      <input
+                        type="text"
+                        autocomplete="postal-code"
+                        data-shipping-input="city" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Country</span>
+                      <input
+                        type="text"
+                        autocomplete="country-name"
+                        data-shipping-input="country" />
+                    </label>
+                  </div>
+
+                  <div class="profile-edit-actions card-actions">
+                    <button type="button" class="cancel-btn" data-edit-cancel="shipping">
+                      <span class="cancel-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M15 5L5 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                          <path
+                            d="M5 5L15 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--small save-btn"
+                      data-edit-save="shipping">
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-card" data-setting-card="billing">
+                <div class="profile-card-header" data-card-header="billing">
+                  <div class="title-wrap">
+                    <span class="icon icon--title" aria-hidden="true">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M2.99968 9.29995H20.9997M4.80015 5.1001H19.1998C20.5252 5.1001 21.5997 6.17377 21.5998 7.49923L21.6 16.5011C21.6001 17.8266 20.5255 18.9001 19.2001 18.9001L4.80038 18.8999C3.47493 18.8999 2.40044 17.8254 2.4004 16.5L2.40015 7.50016C2.40011 6.17465 3.47464 5.1001 4.80015 5.1001Z"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <h3 class="title">Billing address</h3>
+                  </div>
+
+                  <button type="button" class="edit-link" data-edit-open="billing">
+                    <span class="icon icon--edit" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.24862 3.16973H4.50987C2.93959 3.16973 1.66663 4.44266 1.66663 6.01289V15.4902C1.66663 17.0604 2.93959 18.3333 4.50987 18.3333H13.9874C15.5576 18.3333 16.8306 17.0604 16.8306 15.4902L16.8306 10.7515M6.40537 13.5946L9.85359 12.8999C10.0366 12.863 10.2047 12.7728 10.3367 12.6408L18.0559 4.91763C18.426 4.54734 18.4257 3.94713 18.0553 3.57715L16.4201 1.94386C16.0499 1.57404 15.4499 1.57429 15.08 1.94442L7.36004 9.66837C7.22829 9.80019 7.13833 9.96792 7.10142 10.1506L6.40537 13.5946Z"
+                          stroke="currentColor"
+                          stroke-width="1.3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    Edit
+                  </button>
+                </div>
+
+                <div data-view-panel="billing">
+                  <p class="field-label-text" data-billing-same-text>
+                    Same as shipping address
+                  </p>
+                  <div class="text-block" data-billing-address-block hidden>
+                    <p class="field-value" data-billing-full-name>Julie Kirchnerová</p>
+                    <p class="field-label-text" data-billing-street>Main Street 123</p>
+                    <p class="field-label-text" data-billing-city>110 00 Prague</p>
+                    <p class="field-label-text" data-billing-country>Czech Republic</p>
+                  </div>
+                </div>
+
+                <div class="edit-panel" data-edit-panel="billing" hidden>
+                  <div class="inline-checkbox">
+                    <label class="atom-checkbox">
+                      <input
+                        id="billing-same-as-shipping"
+                        type="checkbox"
+                        data-billing-input="sameAsShipping" />
+                      <span class="box" aria-hidden="true"></span>
+                      <span class="text">Same as shipping address</span>
+                    </label>
+                  </div>
+
+                  <div class="form-grid" data-billing-form-grid>
+                    <label class="atom-input">
+                      <span class="label">Full name</span>
+                      <input
+                        type="text"
+                        autocomplete="name"
+                        data-billing-input="fullName" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Street</span>
+                      <input
+                        type="text"
+                        autocomplete="street-address"
+                        data-billing-input="street" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Postal code and city</span>
+                      <input
+                        type="text"
+                        autocomplete="postal-code"
+                        data-billing-input="city" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Country</span>
+                      <input
+                        type="text"
+                        autocomplete="country-name"
+                        data-billing-input="country" />
+                    </label>
+                  </div>
+
+                  <div class="profile-edit-actions card-actions">
+                    <button type="button" class="cancel-btn" data-edit-cancel="billing">
+                      <span class="cancel-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M15 5L5 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                          <path
+                            d="M5 5L15 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--small save-btn"
+                      data-edit-save="billing">
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-card" data-setting-card="password">
+                <div class="profile-card-header is-compact" data-card-header="password">
+                  <div class="title-wrap">
+                    <span class="icon icon--title" aria-hidden="true">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M6.75 10.5V7.875C6.75 4.9755 9.1005 2.625 12 2.625C14.8995 2.625 17.25 4.9755 17.25 7.875V10.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <rect
+                          x="3.75"
+                          y="10.5"
+                          width="16.5"
+                          height="10.875"
+                          rx="2.25"
+                          stroke="currentColor"
+                          stroke-width="1.8" />
+                      </svg>
+                    </span>
+                    <h3 class="title">Password</h3>
+                  </div>
+
+                  <button type="button" class="edit-link" data-edit-open="password">
+                    <span class="icon icon--edit" aria-hidden="true">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.24862 3.16973H4.50987C2.93959 3.16973 1.66663 4.44266 1.66663 6.01289V15.4902C1.66663 17.0604 2.93959 18.3333 4.50987 18.3333H13.9874C15.5576 18.3333 16.8306 17.0604 16.8306 15.4902L16.8306 10.7515M6.40537 13.5946L9.85359 12.8999C10.0366 12.863 10.2047 12.7728 10.3367 12.6408L18.0559 4.91763C18.426 4.54734 18.4257 3.94713 18.0553 3.57715L16.4201 1.94386C16.0499 1.57404 15.4499 1.57429 15.08 1.94442L7.36004 9.66837C7.22829 9.80019 7.13833 9.96792 7.10142 10.1506L6.40537 13.5946Z"
+                          stroke="currentColor"
+                          stroke-width="1.3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    Edit
+                  </button>
+                </div>
+
+                <p class="field-label-text" data-view-panel="password">
+                  Last changed: <span data-password-last-changed>Never</span>
+                </p>
+
+                <div class="edit-panel" data-edit-panel="password" hidden>
+                  <div class="form-grid">
+                    <label class="atom-input">
+                      <span class="label">Current password</span>
+                      <input
+                        type="password"
+                        autocomplete="current-password"
+                        data-password-input="currentPassword" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">New password</span>
+                      <input
+                        type="password"
+                        autocomplete="new-password"
+                        data-password-input="newPassword" />
+                    </label>
+                    <label class="atom-input">
+                      <span class="label">Confirm password</span>
+                      <input
+                        type="password"
+                        autocomplete="new-password"
+                        data-password-input="confirmPassword" />
+                    </label>
+                  </div>
+
+                  <p class="form-error" data-password-error hidden>
+                    New password and confirmation must match.
+                  </p>
+
+                  <div class="profile-edit-actions card-actions">
+                    <button type="button" class="cancel-btn" data-edit-cancel="password">
+                      <span class="cancel-icon" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M15 5L5 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                          <path
+                            d="M5 5L15 15"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--small save-btn"
+                      data-edit-save="password"
+                      disabled>
+                      Save
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="delete-card">
+                <h3 class="delete-title">Delete account</h3>
+                <p class="delete-text">
+                  Are you sure you want to delete your account? Please note that all
+                  stored data and saved designs will be permanently removed and cannot
+                  be recovered.
+                </p>
+
+                <div class="delete-confirm">
+                  <label class="atom-checkbox">
+                    <input id="confirm-delete" type="checkbox" data-delete-confirm />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I understand that my account and all associated data will be
+                      permanently deleted.
+                    </span>
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn--small btn--remove btn--invalid delete-btn"
+                  data-delete-button
+                  disabled>
+                  Delete account
+                </button>
+              </article>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="top-level">
+            <div class="content">
+              <h5>Create. Upload. Stick it.</h5>
+              <p>
+                Custom stickers and labels made just for you. High-quality
+                printing, fast delivery, and full creative freedom.
+              </p>
+            </div>
+
+            <button class="btn btn--small" type="button">Go editor</button>
+          </div>
+
+          <hr />
+
+          <div class="center-level">
+            <div class="logo-wrapper">
+              <img class="logo" src="assets/images/logo.svg" alt="Sticketa" />
+              <div class="contacts">
+                <a href="mailto:info@sticketa.com">info@sticketa.com</a>
+                <a href="tel:+420777876522">+420 777 876 522</a>
+              </div>
+            </div>
+
+            <div class="column">
+              <p class="title">Help &amp; Guides</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">Shopping Info</p>
+              <ul>
+                <li>Shipping &amp; payment</li>
+                <li>Delivery time</li>
+                <li>
+                  <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+                </li>
+                <li><a href="privacy-policy.html">Privacy policy</a></li>
+                <li>Return &amp; refund policy</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">About &amp; Inspiration</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="payments-level">
+            <img src="assets/images/payments/apple-pay.svg" alt="Apple Pay" />
+            <img src="assets/images/payments/google-pay.svg" alt="Google Pay" />
+            <img src="assets/images/payments/master-card.svg" alt="Mastercard" />
+            <img src="assets/images/payments/paypal.svg" alt="PayPal" />
+            <img src="assets/images/payments/visa.svg" alt="Visa" />
+          </div>
+
+          <hr />
+
+          <div class="low-level">
+            <p>
+              &copy; <span data-current-year></span> Sticketa &mdash; All rights
+              reserved
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/profile.js" defer></script>
+  </body>
+</html>

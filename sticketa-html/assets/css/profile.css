@@ -1,0 +1,645 @@
+.profile-page {
+  width: 100%;
+  background: #ffffff;
+  font-family: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.profile-page [hidden] {
+  display: none !important;
+}
+
+.profile-page .profile-inner {
+  width: 100%;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .profile-inner {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+}
+
+.profile-page .tabs-nav {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(7, 7, 7, 0.14);
+  padding: 0 0.25rem;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+  .profile-page .tabs-nav {
+    width: auto;
+    display: inline-flex;
+  }
+}
+
+.profile-page .tab-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 2.8125rem;
+  padding: 0.625rem 0.75rem 0.5625rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #8f8f8f;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .tab-button {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.profile-page .tab-button.is-active {
+  color: #070707;
+}
+
+.profile-page .tab-button.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 0.125rem;
+  background: #ff5500;
+  border-radius: 0.125rem 0.125rem 0 0;
+}
+
+.profile-page .tab-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-page .tab-content[hidden] {
+  display: none;
+}
+
+.profile-page .section-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.profile-page .orders-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.profile-page .order-card {
+  display: grid;
+  gap: 1rem;
+  background: #ffffff;
+  border: 0.0625rem solid #e7e7e7;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .order-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 1.25rem;
+  }
+}
+
+.profile-page .order-card:hover {
+  background: #f9fafb;
+}
+
+.profile-page .order-info {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .order-info {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.profile-page .order-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .order-info-top {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+}
+
+.profile-page .order-info-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .order-info-bottom {
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+}
+
+.profile-page .order-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-page .order-id-icon,
+.profile-page .order-chevron,
+.profile-page .empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5c5c5c;
+  flex-shrink: 0;
+}
+
+.profile-page .order-id-icon svg,
+.profile-page .order-chevron svg,
+.profile-page .empty-icon svg {
+  display: block;
+}
+
+.profile-page .order-id-icon svg *,
+.profile-page .order-chevron svg *,
+.profile-page .empty-icon svg * {
+  stroke: currentColor;
+}
+
+.profile-page .order-id-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.profile-page .order-chevron svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.profile-page .empty-icon {
+  margin-bottom: 1rem;
+}
+
+.profile-page .empty-icon svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.profile-page .order-id-value {
+  font-weight: 600;
+}
+
+.profile-page .status-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.625rem;
+  border-radius: 2rem;
+}
+
+.profile-page .status-pill--production {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.profile-page .status-pill--delivered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.profile-page .order-date {
+  font-size: 0.875rem;
+  color: #5c5c5c;
+}
+
+.profile-page .order-total {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.profile-page .order-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .order-visual {
+    justify-content: flex-end;
+  }
+}
+
+.profile-page .thumbs {
+  display: flex;
+  margin-right: 0.125rem;
+}
+
+.profile-page .thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -0.5rem;
+  background: #f3f4f6;
+  border-radius: 0.5rem;
+  border: 0.125rem solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .thumb {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.profile-page .thumb:first-child {
+  margin-left: 0;
+}
+
+.profile-page .thumb--count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5c5c5c;
+}
+
+.profile-page .thumb-inner {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  display: block;
+}
+
+.profile-page .settings-card {
+  background: #f5f5f5;
+  border-radius: 1.5rem;
+  padding: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .settings-card {
+    padding: 1.5rem;
+  }
+}
+
+.profile-page .profile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.profile-page .profile-card-header.is-compact {
+  margin-bottom: 1rem;
+}
+
+.profile-page .profile-card-header .title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-page .profile-card-header .title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.profile-page .profile-card-header .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-page .profile-card-header .icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+}
+
+.profile-page .profile-card-header .icon svg * {
+  stroke: currentColor;
+}
+
+.profile-page .profile-card-header .icon--title {
+  color: #070707;
+}
+
+.profile-page .profile-card-header .icon--edit {
+  color: #bf4000;
+}
+
+.profile-page .profile-card-header .edit-link {
+  appearance: none;
+  border: none;
+  background: #ffeee6;
+  color: #bf4000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 1.5rem;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  line-height: 1;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.profile-page .profile-card-header .edit-link:hover {
+  text-decoration: underline;
+}
+
+.profile-page .settings-card.is-editing .edit-link {
+  display: none;
+}
+
+.profile-page .info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 36rem) {
+  .profile-page .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.profile-page .text-block {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.profile-page .field-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #5c5c5c;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .field-label {
+    font-size: 0.875rem;
+  }
+}
+
+.profile-page .field-value {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #070707;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .field-value {
+    font-size: 1rem;
+  }
+}
+
+.profile-page .field-value--break {
+  word-break: break-all;
+}
+
+.profile-page .field-label-text {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5c5c5c;
+}
+
+.profile-page .edit-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-page .form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.profile-page .form-grid .atom-input input {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.profile-page .inline-checkbox .atom-checkbox,
+.profile-page .delete-confirm .atom-checkbox {
+  color: #5c5c5c;
+  width: 100%;
+}
+
+.profile-page .inline-checkbox .atom-checkbox .text,
+.profile-page .delete-confirm .atom-checkbox .text {
+  line-height: 1.45;
+}
+
+.profile-page .delete-confirm {
+  margin-bottom: 1rem;
+}
+
+.profile-page .delete-confirm .atom-checkbox .box {
+  border-color: #fca5a5;
+}
+
+.profile-page .delete-confirm .atom-checkbox input:checked + .box {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.profile-page .card-actions {
+  margin-top: 0.25rem;
+}
+
+.profile-page .form-error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #dc2626;
+}
+
+.profile-page .profile-edit-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .profile-edit-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.profile-page .profile-edit-actions .cancel-btn {
+  border: none;
+  background: transparent;
+  color: #5c5c5c;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.profile-page .profile-edit-actions .cancel-btn:hover {
+  color: #070707;
+}
+
+.profile-page .profile-edit-actions .cancel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+.profile-page .profile-edit-actions .cancel-icon svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.profile-page .profile-edit-actions .cancel-icon svg * {
+  stroke: currentColor;
+}
+
+.profile-page .profile-edit-actions .save-btn.btn {
+  border-width: 0.0625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  height: 2.25rem;
+  padding: 0 1rem;
+  width: 100%;
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .profile-edit-actions .cancel-btn,
+  .profile-page .profile-edit-actions .save-btn.btn {
+    width: auto;
+  }
+}
+
+.profile-page .delete-card {
+  background: #fef2f2;
+  border: 0.0625rem solid #fee2e2;
+  border-radius: 1.5rem;
+  padding: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .profile-page .delete-card {
+    padding: 1.5rem;
+  }
+}
+
+.profile-page .delete-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.profile-page .delete-text {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: #5c5c5c;
+}
+
+.profile-page .btn--remove {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+  box-shadow: none;
+}
+
+.profile-page .btn--remove:hover,
+.profile-page .btn--remove:focus-visible {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.profile-page .btn--remove:disabled {
+  background: #fef2f2;
+  color: #dc2626;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-page .btn--remove:disabled:hover,
+.profile-page .btn--remove:disabled:focus-visible {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.profile-page .delete-btn.btn--invalid,
+.profile-page .delete-btn.btn--invalid:disabled {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+  box-shadow: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-page .delete-btn.btn--invalid:hover,
+.profile-page .delete-btn.btn--invalid:focus-visible,
+.profile-page .delete-btn.btn--invalid:disabled:hover,
+.profile-page .delete-btn.btn--invalid:disabled:focus-visible {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.profile-page .delete-btn.btn {
+  box-shadow: none;
+  border-width: 0.0625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  height: 2.25rem;
+  padding: 0 1rem;
+  line-height: 1;
+}

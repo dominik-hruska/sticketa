@@ -1,0 +1,21 @@
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M6.75 10.5V7.875C6.75 4.9755 9.1005 2.625 12 2.625C14.8995 2.625 17.25 4.9755 17.25 7.875V10.5"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round" />
+  <rect
+    x="3.75"
+    y="10.5"
+    width="16.5"
+    height="10.875"
+    rx="2.25"
+    stroke="currentColor"
+    stroke-width="1.8" />
+</svg>

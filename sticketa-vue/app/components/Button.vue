@@ -1,5 +1,9 @@
 <template>
-  <NuxtLink v-if="isLink" :to="props.to" :class="buttonClasses">
+  <NuxtLink
+    v-if="isLink"
+    :to="props.to"
+    :class="buttonClasses"
+    :aria-disabled="props.disabled ? 'true' : undefined">
     <span
       v-if="useDetailSvg"
       class="btn-icon btn-icon--svg"
@@ -16,7 +20,11 @@
       <slot />
     </span>
   </NuxtLink>
-  <button v-else :type="props.type" :class="buttonClasses">
+  <button
+    v-else
+    :type="props.type"
+    :class="buttonClasses"
+    :disabled="props.disabled">
     <span
       v-if="useDetailSvg"
       class="btn-icon btn-icon--svg"
@@ -42,8 +50,10 @@ import type { ButtonProps } from "~/types/components";
 const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
   secondary: false,
+  remove: false,
   small: false,
   invalid: false,
+  disabled: false,
   detail: false,
   detailIconAlt: "",
 });
@@ -66,8 +76,10 @@ const buttonClasses = computed(() => {
     "btn",
     {
       "btn--secondary": props.secondary,
+      "btn--remove": props.remove,
       "btn--small": props.small,
       "btn--invalid": props.invalid,
+      "btn--disabled-link": isLink.value && props.disabled,
     },
   ];
 });
@@ -95,9 +107,39 @@ const buttonClasses = computed(() => {
 
   @include focus-ring($color: color(orange-200));
 
+  &:disabled {
+    box-shadow: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   &--secondary {
     background: color(orange-200);
     color: color(white);
+  }
+
+  &--remove {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #dc2626;
+    box-shadow: none;
+
+    &:hover,
+    &:focus-visible {
+      background: #dc2626;
+      color: color(white);
+    }
+
+    &:disabled {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    &:disabled:hover,
+    &:disabled:focus-visible {
+      background: #fef2f2;
+      color: #dc2626;
+    }
   }
 
   &--invalid {
@@ -159,6 +201,12 @@ const buttonClasses = computed(() => {
         display: block;
       }
     }
+  }
+
+  &--disabled-link {
+    box-shadow: none;
+    opacity: 0.5;
+    pointer-events: none;
   }
 }
 </style>

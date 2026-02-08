@@ -4,8 +4,10 @@ export type ButtonProps = {
   to?: RouteLocationRaw;
   type?: "button" | "submit" | "reset";
   secondary?: boolean;
+  remove?: boolean;
   small?: boolean;
   invalid?: boolean;
+  disabled?: boolean;
   detail?: boolean;
   detailIconSrc?: string;
   detailIconSvg?: string;
@@ -145,4 +147,28 @@ export type SummaryRowProps = {
 export type OrderSectionHeaderProps = {
   title: string;
   icon: string;
+};
+
+export type ProfileCardHeaderProps = {
+  title: string;
+  icon: string;
+  compact?: boolean;
+  isEditing?: boolean;
+  editable?: boolean;
+  editLabel?: string;
+};
+
+export type ProfileCardHeaderEmits = {
+  (event: "edit"): void;
+};
+
+export type ProfileEditActionsProps = {
+  saveDisabled?: boolean;
+  saveLabel?: string;
+  cancelLabel?: string;
+};
+
+export type ProfileEditActionsEmits = {
+  (event: "save"): void;
+  (event: "cancel"): void;
 };
