@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Empty Cart</title>
+    <link rel="icon" href="favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="assets/css/empty-cart.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img
+                    src="assets/images/logo-mobile.svg"
+                    alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.svg" alt="Sticketa home" />
+                </a>
+
+                <ul class="nav-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+
+              <div class="nav-actions">
+                <button class="icon-btn" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="auth-modal" data-auth-open>
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+                <a class="icon-btn icon-btn--cart" href="cart.html" aria-label="Cart" data-cart-link>
+                  <img src="assets/images/icons/cart.svg" alt="Shopping cart" />
+                  <span class="cart-badge" data-cart-badge hidden></span>
+                </a>
+
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  aria-label="Menu"
+                  aria-controls="navbar-mobile-menu"
+                  aria-expanded="false">
+                  <span class="hamburger" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-backdrop" aria-hidden="true" hidden></div>
+
+            <aside
+              id="navbar-mobile-menu"
+              class="mobile-drawer"
+              aria-hidden="true">
+              <div class="mobile-drawer-inner">
+                <ul class="mobile-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+            </aside>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                      and
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create account
+                </button>
+              </div>
+            </form>
+
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
+              </button>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="app-content">
+        <div class="py-120">
+          <div class="container empty-cart-content">
+            <div class="empty-cart-icon">
+              <img
+                src="assets/images/empty-cart.png"
+                alt="Empty cart"
+                loading="lazy" />
+            </div>
+            <div class="empty-cart-text">
+              <h1 class="mb-8">Your cart is empty</h1>
+              <p>Start by adding some products that will make you happy.</p>
+            </div>
+            <a class="btn btn--secondary empty-cart-button" href="homepage.html">
+              Go to the homepage
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="top-level">
+            <div class="content">
+              <h5>Create. Upload. Stick it.</h5>
+              <p>
+                Custom stickers and labels made just for you. High-quality
+                printing, fast delivery, and full creative freedom.
+              </p>
+            </div>
+
+            <button class="btn btn--small" type="button">Go editor</button>
+          </div>
+
+          <hr />
+
+          <div class="center-level">
+            <div class="logo-wrapper">
+              <img class="logo" src="assets/images/logo.svg" alt="Sticketa" />
+              <div class="contacts">
+                <a href="mailto:info@sticketa.com">info@sticketa.com</a>
+                <a href="tel:+420777876522">+420 777 876 522</a>
+              </div>
+            </div>
+
+            <div class="column">
+              <p class="title">Help &amp; Guides</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">Shopping Info</p>
+              <ul>
+                <li>Shipping &amp; payment</li>
+                <li>Delivery time</li>
+                <li>
+                  <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+                </li>
+                <li><a href="privacy-policy.html">Privacy policy</a></li>
+                <li>Return &amp; refund policy</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">About &amp; Inspiration</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="payments-level">
+            <img src="assets/images/payments/apple-pay.svg" alt="Apple Pay" />
+            <img src="assets/images/payments/google-pay.svg" alt="Google Pay" />
+            <img src="assets/images/payments/master-card.svg" alt="Mastercard" />
+            <img src="assets/images/payments/paypal.svg" alt="PayPal" />
+            <img src="assets/images/payments/visa.svg" alt="Visa" />
+          </div>
+
+          <hr />
+
+          <div class="low-level">
+            <p>
+              &copy; <span data-current-year></span> Sticketa &mdash; All rights
+              reserved
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+  </body>
+</html>
