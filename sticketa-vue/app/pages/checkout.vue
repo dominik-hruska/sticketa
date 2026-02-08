@@ -46,10 +46,12 @@
 
                 <div class="delivery-options">
                   <div
-                    v-for="group in deliveryGroups"
+                    v-for="group in visibleDeliveryGroups"
                     :key="group.id"
                     class="delivery-group">
-                    <div v-if="group.title" class="delivery-separator">
+                    <div
+                      v-if="group.title && showAllDeliveryOptions"
+                      class="delivery-separator">
                       <span>{{ group.title }}</span>
                     </div>
 
@@ -97,6 +99,14 @@
                     </label>
                   </div>
                 </div>
+
+                <button
+                  v-if="!showAllDeliveryOptions && selectedDeliveryOption"
+                  type="button"
+                  class="change-delivery"
+                  @click="showAllDeliveryOptions = true">
+                  Change delivery
+                </button>
               </div>
 
               <div class="checkout-card">
@@ -634,6 +644,7 @@ const parseStep = (value: unknown) => {
 
 const currentStep = ref(parseStep(route.query.step));
 const showCartItems = ref(true);
+const showAllDeliveryOptions = ref(true);
 const deliveryMethod = ref("");
 const paymentMethod = ref("card");
 const differentBilling = ref(false);
@@ -645,6 +656,23 @@ const isStepOneInvalid = computed(
 const isReviewValid = computed(
   () => termsAccepted.value && designAccepted.value,
 );
+const selectedDeliveryOption = computed(() =>
+  deliveryOptions.find((option) => option.id === deliveryMethod.value),
+);
+const visibleDeliveryGroups = computed<DeliveryGroup[]>(() => {
+  if (showAllDeliveryOptions.value || !selectedDeliveryOption.value) {
+    return deliveryGroups;
+  }
+
+  return deliveryGroups
+    .map((group) => ({
+      ...group,
+      options: group.options.filter(
+        (option) => option.id === deliveryMethod.value,
+      ),
+    }))
+    .filter((group) => group.options.length > 0);
+});
 
 watch(
   () => route.query.step,
@@ -671,6 +699,13 @@ watch(currentStep, (value) => {
       step: nextValue,
     },
   });
+});
+
+watch(deliveryMethod, (value) => {
+  if (!value) return;
+  if (showAllDeliveryOptions.value) {
+    showAllDeliveryOptions.value = false;
+  }
 });
 
 const stepsProgress = computed(() => {
@@ -703,12 +738,19 @@ const shippingLabel = computed(() => {
   return formatPrice(shipping.value);
 });
 
+const scrollToTop = () => {
+  if (typeof window === "undefined") return;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 const goNext = () => {
   currentStep.value = Math.min(maxStep, currentStep.value + 1);
+  scrollToTop();
 };
 
 const goBack = () => {
   currentStep.value = Math.max(1, currentStep.value - 1);
+  scrollToTop();
 };
 </script>
 
@@ -998,6 +1040,26 @@ const goBack = () => {
     cursor: pointer;
     align-self: flex-start;
     text-align: left;
+  }
+
+  .change-delivery {
+    border: none;
+    background: none;
+    padding: space(16) 0 0;
+    margin-top: space(16);
+    width: 100%;
+    text-align: left;
+    display: block;
+    text-decoration: underline;
+    text-decoration-thickness: pxToRem(2);
+    text-underline-offset: pxToRem(3);
+    font-size: pxToRem(14);
+    font-weight: $font-weight-semibold;
+    color: color(black-800);
+    cursor: pointer;
+    border-top: pxToRem(1) solid color(black-50);
+
+    @include focus-ring($color: color(orange-200));
   }
 
   .option-meta {

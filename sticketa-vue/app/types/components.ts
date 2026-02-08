@@ -141,3 +141,8 @@ export type SummaryRowProps = {
   value?: string;
   valueClass?: string;
 };
+
+export type OrderSectionHeaderProps = {
+  title: string;
+  icon: string;
+};

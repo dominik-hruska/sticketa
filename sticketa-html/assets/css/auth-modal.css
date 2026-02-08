@@ -316,6 +316,7 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   color: #3d3d3d;
+  cursor: pointer;
 }
 .atom-checkbox input {
   position: absolute;

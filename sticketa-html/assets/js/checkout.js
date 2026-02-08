@@ -23,6 +23,11 @@ const initCheckout = () => {
   const deliveryRadios = Array.from(
     checkout.querySelectorAll("input[name=\"delivery\"]")
   );
+  const deliveryGroups = Array.from(
+    checkout.querySelectorAll(".delivery-group")
+  );
+  const deliveryOptionsWrapper = checkout.querySelector(".delivery-options");
+  const changeDeliveryButton = checkout.querySelector("[data-change-delivery]");
   const paymentRadios = Array.from(
     checkout.querySelectorAll("input[name=\"payment\"]")
   );
@@ -115,6 +120,56 @@ const initCheckout = () => {
 
   const isReviewValid = () =>
     Boolean(termsCheckbox?.checked) && Boolean(designCheckbox?.checked);
+
+  let showAllDeliveryOptions = true;
+
+  const updateDeliveryVisibility = () => {
+    const selected = deliveryRadios.find((radio) => radio.checked) || null;
+    const shouldCollapse = Boolean(selected) && !showAllDeliveryOptions;
+
+    if (deliveryOptionsWrapper) {
+      deliveryOptionsWrapper.classList.toggle("is-collapsed", shouldCollapse);
+    }
+
+    if (changeDeliveryButton) {
+      if (shouldCollapse) {
+        changeDeliveryButton.removeAttribute("hidden");
+      } else {
+        changeDeliveryButton.setAttribute("hidden", "");
+      }
+    }
+
+    deliveryGroups.forEach((group) => {
+      const options = Array.from(group.querySelectorAll(".delivery-option"));
+      let hasVisible = false;
+
+      options.forEach((option) => {
+        const input = option.querySelector("input[name=\"delivery\"]");
+        const matches =
+          !shouldCollapse || (input && input.value === selected?.value);
+        option.hidden = !matches;
+        option.style.display = matches ? "" : "none";
+        if (matches) hasVisible = true;
+      });
+
+      const separator = group.querySelector(".delivery-separator");
+      if (separator) {
+        if (!hasVisible || shouldCollapse) {
+          separator.setAttribute("hidden", "");
+        } else {
+          separator.removeAttribute("hidden");
+        }
+      }
+
+      if (!hasVisible) {
+        group.setAttribute("hidden", "");
+        group.style.display = "none";
+      } else {
+        group.removeAttribute("hidden");
+        group.style.display = "";
+      }
+    });
+  };
 
   const updateConfirmState = (step) => {
     const valid = isReviewValid();
@@ -209,16 +264,24 @@ const initCheckout = () => {
     updateStepsUI(currentStep);
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   nextButtons.forEach((button) => {
     button.addEventListener("click", () => {
       if (currentStep === 1 && !deliveryRadios.some((radio) => radio.checked)) {
         return;
       }
       setStep(currentStep + 1);
+      scrollToTop();
     });
   });
 
-  backButton?.addEventListener("click", () => setStep(currentStep - 1));
+  backButton?.addEventListener("click", () => {
+    setStep(currentStep - 1);
+    scrollToTop();
+  });
 
   window.addEventListener("popstate", () => {
     const next = getStepFromUrl();
@@ -230,10 +293,14 @@ const initCheckout = () => {
 
   deliveryRadios.forEach((radio) => {
     radio.addEventListener("change", () => {
+      if (showAllDeliveryOptions) {
+        showAllDeliveryOptions = false;
+      }
       updateDeliveryActive();
       updateSummaryTotals(getShipping());
       updateStepOneButton();
       updateSummaryDelivery(currentStep);
+      updateDeliveryVisibility();
     });
   });
 
@@ -259,11 +326,17 @@ const initCheckout = () => {
     });
   }
 
+  changeDeliveryButton?.addEventListener("click", () => {
+    showAllDeliveryOptions = true;
+    updateDeliveryVisibility();
+  });
+
   if (summaryCount) summaryCount.textContent = String(items.length);
   updateSummaryTotals(getShipping());
   updateDeliveryActive();
   updatePaymentActive();
   updateStepOneButton();
+  updateDeliveryVisibility();
   setStepInUrl(currentStep);
   updateStepsUI(currentStep);
   syncCartBadge(items.length);

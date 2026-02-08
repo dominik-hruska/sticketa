@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticketa - Order Confirmation</title>
+    <link rel="icon" href="favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/auth-modal.css" />
+    <link rel="stylesheet" href="assets/css/order-confirmation.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container">
+          <nav data-navbar>
+            <div class="nav-bar">
+              <div class="nav-wrapper">
+                <a href="homepage.html" class="logo logo--mobile">
+                  <img
+                    src="assets/images/logo-mobile.svg"
+                    alt="Sticketa home" />
+                </a>
+                <a href="homepage.html" class="logo logo--desktop">
+                  <img src="assets/images/logo.svg" alt="Sticketa home" />
+                </a>
+
+                <ul class="nav-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+
+              <div class="nav-actions">
+                <button class="icon-btn" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="auth-modal" data-auth-open>
+                  <img src="assets/images/icons/user.svg" alt="User account" />
+                </button>
+                <a class="icon-btn icon-btn--cart" href="cart.html" aria-label="Cart" data-cart-link>
+                  <img src="assets/images/icons/cart.svg" alt="Shopping cart" />
+                  <span class="cart-badge" data-cart-badge hidden></span>
+                </a>
+
+                <button
+                  class="menu-toggle"
+                  type="button"
+                  aria-label="Menu"
+                  aria-controls="navbar-mobile-menu"
+                  aria-expanded="false">
+                  <span class="hamburger" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-backdrop" aria-hidden="true" hidden></div>
+
+            <aside
+              id="navbar-mobile-menu"
+              class="mobile-drawer"
+              aria-hidden="true">
+              <div class="mobile-drawer-inner">
+                <ul class="mobile-links">
+                  <li><a href="stickers.html">Stickers</a></li>
+                  <li><a href="labels.html">Labels</a></li>
+                </ul>
+              </div>
+            </aside>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        class="modal"
+        id="auth-modal"
+        data-auth-modal
+        aria-hidden="true"
+        hidden>
+        <div
+          class="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title">
+          <button
+            class="close"
+            type="button"
+            aria-label="Close"
+            data-auth-close>
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <div class="auth-modal" data-auth>
+            <h5 id="auth-modal-title" class="title" data-auth-title>Log In</h5>
+
+            <div class="sent" data-auth-sent hidden>
+              <img
+                class="sent-icon"
+                src="assets/images/icons/email.svg"
+                alt=""
+                aria-hidden="true" />
+              <div class="sent-copy">
+                <h5 class="sent-title" data-auth-sent-title>
+                  We've sent you an email with a link to reset your password.
+                </h5>
+                <p class="sent-text">
+                  Check your spam and promotions folder if it doesn't appear in your
+                  main inbox.
+                </p>
+              </div>
+            </div>
+
+            <form class="form" data-auth-form>
+              <div data-auth-view="forgot" hidden>
+                <p class="intro">
+                  Not to worry. Enter the email address you used when you joined and
+                  we'll send you instructions to reset your password.
+                </p>
+
+                <label class="atom-input">
+                  <span class="label">Email Address</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Send Reset Instruction
+                </button>
+              </div>
+
+              <div data-auth-view="login">
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="row">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">Remember for 30 days</span>
+                  </label>
+
+                  <button
+                    class="link link-reset"
+                    type="button"
+                    data-auth-toggle="forgot">
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Log In
+                </button>
+              </div>
+
+              <div data-auth-view="signup" hidden>
+                <label class="atom-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email" />
+                </label>
+
+                <label class="atom-input">
+                  <span class="label">Password</span>
+                  <input
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" />
+                </label>
+
+                <div class="checkbox-group">
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      I agree to the
+                      <a
+                        class="accent"
+                        href="terms-and-conditions.html"
+                        data-auth-close>
+                        Terms &amp; Conditions
+                      </a>
+                      and
+                      <a
+                        class="accent"
+                        href="privacy-policy.html"
+                        data-auth-close>
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+
+                  <label class="atom-checkbox">
+                    <input type="checkbox" />
+                    <span class="box" aria-hidden="true"></span>
+                    <span class="text">
+                      Subscribe to newsletter for tips and exclusive offers
+                    </span>
+                  </label>
+                </div>
+
+                <button class="btn btn--secondary submit" type="submit">
+                  Create account
+                </button>
+              </div>
+            </form>
+
+            <div class="back-link-wrapper">
+              <button
+                class="back-link"
+                type="button"
+                data-auth-toggle="login"
+                hidden>
+                Back to Sign In
+              </button>
+            </div>
+
+            <div class="auth-extra" data-auth-extra>
+              <div class="divider">
+                <span>or</span>
+              </div>
+
+              <div class="socials">
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/google.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Google
+                </button>
+                <button class="social" type="button">
+                  <img
+                    src="assets/images/icons/facebook.svg"
+                    alt=""
+                    aria-hidden="true" />
+                  Continue with Facebook
+                </button>
+              </div>
+
+              <p class="footer" data-auth-footer="signup" hidden>
+                Already have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="login">
+                  Log In
+                </button>
+              </p>
+              <p class="footer" data-auth-footer="login">
+                Don't have an account?
+                <button
+                  class="link-button"
+                  type="button"
+                  data-auth-toggle="signup">
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <main class="app-content">
+        <div class="order-confirmation" data-order-confirmation>
+          <div class="order-confirmation-main container">
+            <section class="success">
+              <div class="success-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="success-text">
+                <h1>Thank you for your order, Julie!</h1>
+                <p>
+                  Once your order is handed over to the carrier, we will notify you by
+                  email.
+                </p>
+              </div>
+            </section>
+
+            <section class="order-card order-info">
+              <div class="order-info-row">
+                <div class="order-info-block">
+                  <p class="order-label">Order number</p>
+                  <div class="order-number">
+                    <span class="order-number-value" data-order-number>
+                      STK-2024-78542
+                    </span>
+                    <button
+                      type="button"
+                      class="icon-button"
+                      aria-label="Copy order number"
+                      data-copy-order>
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                    <span class="copy-status" data-copy-status hidden>Copied!</span>
+                  </div>
+                </div>
+                <div class="order-info-block order-info-block--right">
+                  <p class="order-label">Order date</p>
+                  <p class="order-value">January 6, 2026</p>
+                </div>
+              </div>
+              <div class="order-info-row order-info-row--border">
+                <p class="order-label">Estimated Delivery</p>
+                <div class="order-delivery">
+                  <span class="icon" aria-hidden="true">
+                    <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 14V1H1V14H16ZM16 14H23V9L20 6H16V14ZM8 16.5C8 17.8807 6.88071 19 5.5 19C4.11929 19 3 17.8807 3 16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5ZM21 16.5C21 17.8807 19.8807 19 18.5 19C17.1193 19 16 17.8807 16 16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <p class="order-value">Jan 14-18, 2026</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="order-card summary-card">
+              <div class="summary-header">
+                <h5>Order Summary</h5>
+                <button type="button" class="summary-toggle" data-summary-toggle>
+                  <span class="summary-link">
+                    <span data-summary-count>2</span> items in cart
+                  </span>
+                  <span class="toggle-icon is-open" data-toggle-icon aria-hidden="true">
+                    <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.75 6.75L6.75 0.75L0.75 6.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <div class="summary-items" data-summary-items>
+                <article class="summary-item">
+                  <div class="summary-thumb">
+                    <img src="assets/images/products/sticker.png" alt="Square Stickers" loading="lazy" />
+                  </div>
+                  <div class="summary-info">
+                    <p>Square Stickers</p>
+                    <span>Holographic · Premium matte · 3x3 cm · 200 pcs</span>
+                    <strong class="summary-price">€90.00</strong>
+                  </div>
+                </article>
+
+                <article class="summary-item">
+                  <div class="summary-thumb">
+                    <img src="assets/images/products/sticker.png" alt="Rounded Stickers" loading="lazy" />
+                  </div>
+                  <div class="summary-info">
+                    <p>Rounded Stickers</p>
+                    <span>Vinyl · Premium gloss · 4x4 cm · 100 pcs</span>
+                    <strong class="summary-price">€40.00</strong>
+                  </div>
+                </article>
+              </div>
+
+              <div class="summary-section summary-prices">
+                <div class="summary-row">
+                  <div class="summary-label">Subtotal (excl. VAT)</div>
+                  <div class="summary-value" data-subtotal>€107.44</div>
+                </div>
+                <div class="summary-row">
+                  <div class="summary-label">VAT (21 %)</div>
+                  <div class="summary-value" data-vat>€22.56</div>
+                </div>
+
+                <div class="summary-extra">
+                  <div class="summary-row">
+                    <div class="summary-label">
+                      <span>GLS — GLS BOX Cbweed Praha 3</span>
+                      <p>Vinohradská 2341/158, 130 00 Praha, Česko</p>
+                    </div>
+                    <div class="summary-value">
+                      <span data-shipping-value>€6.00</span>
+                    </div>
+                  </div>
+                  <div class="summary-row">
+                    <div class="summary-label">Credit card</div>
+                    <div class="summary-value">
+                      <span class="is-free">Free</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-total">
+                <span class="total-label">Total</span>
+                <div class="total-value">
+                  <span class="total-amount" data-total>€136.00</span>
+                  <small>incl. VAT (21 %)</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="order-card">
+              <div class="section-header">
+                <span class="section-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.23779 19.5C4.5632 17.2892 7.46807 15.7762 12.0001 15.7762C16.5321 15.7762 19.4369 17.2892 20.7623 19.5M15.6001 8.1C15.6001 10.0882 13.9883 11.7 12.0001 11.7C10.0118 11.7 8.40007 10.0882 8.40007 8.1C8.40007 6.11177 10.0118 4.5 12.0001 4.5C13.9883 4.5 15.6001 6.11177 15.6001 8.1Z" stroke="black" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <h3 class="section-title">Contact Details</h3>
+              </div>
+              <div class="contact-details">
+                <p class="contact-details-name">Julie Kirchnerová</p>
+                <p>Main Street 123</p>
+                <p>110 00 Prague</p>
+                <p>Czech Republic</p>
+                <p class="contact-details-phone">+420 602 123 488</p>
+              </div>
+            </section>
+
+            <section class="info-grid">
+              <div class="order-card">
+                <div class="section-header">
+                  <span class="section-icon" aria-hidden="true">
+                    <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 14V1H1V14H16ZM16 14H23V9L20 6H16V14ZM8 16.5C8 17.8807 6.88071 19 5.5 19C4.11929 19 3 17.8807 3 16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5ZM21 16.5C21 17.8807 19.8807 19 18.5 19C17.1193 19 16 17.8807 16 16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <h3 class="section-title">Delivery Method</h3>
+                </div>
+                <p class="muted-text">Same as contact details</p>
+              </div>
+
+              <div class="order-card">
+                <div class="section-header">
+                  <span class="section-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2.99968 9.29995H20.9997M4.80015 5.1001H19.1998C20.5252 5.1001 21.5997 6.17377 21.5998 7.49923L21.6 16.5011C21.6001 17.8266 20.5255 18.9001 19.2001 18.9001L4.80038 18.8999C3.47493 18.8999 2.40044 17.8254 2.4004 16.5L2.40015 7.50016C2.40011 6.17465 3.47464 5.1001 4.80015 5.1001Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <h3 class="section-title">Payment Method</h3>
+                </div>
+                <div class="payment-details">
+                  <p class="payment-details-name">Credit Card</p>
+                  <p class="muted-text">— — — — 4242</p>
+                  <div class="payment-details-status">
+                    <span class="muted-text">Payment status</span>
+                    <span class="status status--success">Paid</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="order-card">
+              <div class="cta-header">
+                <p class="cta-title">Create an account to track your order</p>
+                <p class="cta-text">
+                  Save your designs, track orders, and reorder easily. We'll use your
+                  order email.
+                </p>
+              </div>
+              <div class="cta-row">
+                <label class="atom-input email-input">
+                  <span class="label">E-mail</span>
+                  <input
+                    type="email"
+                    placeholder="your@mail.com"
+                    autocomplete="email"
+                    id="order-email" />
+                </label>
+                <button class="btn cta-apply" type="button">Create Account</button>
+              </div>
+            </section>
+
+            <section class="action-row">
+              <button class="btn" type="button">Download invoice</button>
+              <a class="btn btn--secondary" href="homepage.html">Continue shopping</a>
+            </section>
+
+            <section class="support">
+              <p>
+                Questions about your order? Contact us at
+                <a href="mailto:info@sticketa.com">info@sticketa.com</a>
+                or call
+                <a href="tel:+420777876522">+420 777 876 522</a>
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="top-level">
+            <div class="content">
+              <h5>Create. Upload. Stick it.</h5>
+              <p>
+                Custom stickers and labels made just for you. High-quality
+                printing, fast delivery, and full creative freedom.
+              </p>
+            </div>
+
+            <button class="btn btn--small" type="button">Go editor</button>
+          </div>
+
+          <hr />
+
+          <div class="center-level">
+            <div class="logo-wrapper">
+              <img class="logo" src="assets/images/logo.svg" alt="Sticketa" />
+              <div class="contacts">
+                <a href="mailto:info@sticketa.com">info@sticketa.com</a>
+                <a href="tel:+420777876522">+420 777 876 522</a>
+              </div>
+            </div>
+
+            <div class="column">
+              <p class="title">Help &amp; Guides</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">Shopping Info</p>
+              <ul>
+                <li>Shipping &amp; payment</li>
+                <li>Delivery time</li>
+                <li><a href="terms-and-conditions.html">Terms &amp; conditions</a></li>
+                <li><a href="privacy-policy.html">Privacy policy</a></li>
+                <li>Return &amp; refund policy</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="title">About &amp; Inspiration</p>
+              <ul>
+                <li>About stickers</li>
+                <li>About labels</li>
+                <li>Video tutorials</li>
+                <li><a href="faqs.html">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="payments-level">
+            <img src="assets/images/payments/apple-pay.svg" alt="Apple Pay" />
+            <img src="assets/images/payments/google-pay.svg" alt="Google Pay" />
+            <img
+              src="assets/images/payments/master-card.svg"
+              alt="Mastercard" />
+            <img src="assets/images/payments/paypal.svg" alt="PayPal" />
+            <img src="assets/images/payments/visa.svg" alt="Visa" />
+          </div>
+
+          <hr />
+
+          <div class="low-level">
+            <p>
+              &copy; <span data-current-year></span> Sticketa &mdash; All rights
+              reserved
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/order-confirmation.js" defer></script>
+  </body>
+</html>

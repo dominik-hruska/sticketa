@@ -448,11 +448,19 @@
                               <span class="meta-price">€6.00</span>
                             </div>
                           </label>
-                        </div>
                       </div>
                     </div>
 
-                    <div class="checkout-card">
+                    <button
+                      type="button"
+                      class="change-delivery"
+                      data-change-delivery
+                      hidden>
+                      Change delivery
+                    </button>
+                  </div>
+
+                  <div class="checkout-card">
                       <div class="checkout-card__header">
                         <h3>Payment Method</h3>
                       </div>
@@ -773,7 +781,7 @@
                     </button>
                     <a
                       class="summary-link-btn"
-                      href="/order-confirmation"
+                      href="order-confirmation.html"
                       data-step-action="3"
                       data-confirm-link
                       hidden>

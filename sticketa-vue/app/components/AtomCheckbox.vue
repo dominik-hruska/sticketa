@@ -36,6 +36,7 @@ const onChange = (event: Event) => {
   gap: space(8);
   font-size: pxToRem(14);
   color: color(black-400);
+  cursor: pointer;
 
   input {
     position: absolute;
